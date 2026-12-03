@@ -13,7 +13,7 @@ export default function Header() {
       <nav className="mx-auto flex max-w-[81.5rem] flex-wrap items-center justify-between gap-x-4 px-4 py-1 sm:px-8">
         <Wordmark />
         <div className="flex items-center gap-x-4 text-[0.9375rem] sm:gap-x-7 sm:text-base">
-          <Link href="/tools" className={navLink}>
+          <Link href="/#tools" className={navLink}>
             Tools
           </Link>
           <Link href="/about" className={navLink}>

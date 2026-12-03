@@ -17,7 +17,7 @@ test.describe("coming-soon card text contrast", () => {
       test.skip(firstComingSoonIndex === -1, "no coming-soon tools");
 
       await page.emulateMedia({ colorScheme });
-      await page.goto("/tools");
+      await page.goto("/");
 
       const card = page.getByTestId("coming_soon").first();
       await card.scrollIntoViewIfNeeded();

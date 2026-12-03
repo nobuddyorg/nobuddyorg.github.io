@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { tools, hasOwnPage } from "../src/app/tools/tools";
 
 const readyTools = tools.filter(hasOwnPage);
-const paths = ["/", "/tools", "/about", ...readyTools.map((t) => `/tools/${t.slug}`)];
+const paths = ["/", "/about", ...readyTools.map((t) => `/tools/${t.slug}`)];
 
 test("every page ships a unique <title>", async ({ page }) => {
   const titles = new Set<string>();
@@ -17,16 +17,17 @@ test("every page ships a unique <title>", async ({ page }) => {
   }
 });
 
-test("only the homepage declares a WebSite JSON-LD entity", async ({
+test("the homepage declares the WebSite entity and the catalog's CollectionPage", async ({
   page,
 }) => {
-  await page.goto("/tools");
-  const jsonLd = await page
+  await page.goto("/");
+  const blocks = await page
     .locator('script[type="application/ld+json"]')
-    .first()
-    .textContent();
-  const parsed = JSON.parse(jsonLd ?? "{}");
+    .allTextContents();
+  const types = blocks.map((block) => JSON.parse(block)["@type"]);
 
-  expect(parsed["@type"]).not.toBe("WebSite");
-  expect(parsed["@type"]).toBe("CollectionPage");
+  expect(types).toEqual(["WebSite", "CollectionPage"]);
+
+  const catalog = JSON.parse(blocks[1]);
+  expect(catalog.mainEntity.itemListElement).toHaveLength(readyTools.length);
 });

@@ -111,7 +111,7 @@ export const tools: Tool[] = [
     name: "PowerTrailBuddy",
     tagline: "Find and walk power trails",
     description:
-      "Finds the geocache power trails hiding in your own Pocket Query, ranks them by caches per hour and guides you through one on foot. Installable, works offline, and your data never leaves the device.",
+      "Finds the geocache power trails hiding in your own Pocket Query, ranks them by caches per hour and guides you through one on foot. Installable, works offline, and nothing leaves your device unasked.",
     logo: "/logos/powertrail.webp",
     previewImage: "/logos/powertrail_preview.webp",
     previewImageWidth: 1024,
@@ -268,7 +268,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "ridemergebuddy",
-    summary: "Merged GPX tracks from several cycling sessions into one ride.",
+    summary: "Merged several Strava activities into one new activity.",
     runs: "browser",
     platform: "Web app",
     name: "RideMergeBuddy",
@@ -370,7 +370,7 @@ function offShelfBlurb(group: Tool[]): string {
     count("coming_soon") > 0 && `${count("coming_soon")} in development`,
     count("discontinued") > 0 && `${count("discontinued")} discontinued`,
   ].filter(Boolean);
-  return `${parts.join(", ")}. The code is public either way.`;
+  return `${parts.join(", ")}.`;
 }
 
 export function getCatalog(): CatalogGroup[] {

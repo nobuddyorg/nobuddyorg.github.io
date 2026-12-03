@@ -8,7 +8,7 @@ test("every coming-soon card links out to its GitHub repo", async ({
 }) => {
   test.skip(comingSoon.length === 0, "no coming-soon tools");
 
-  await page.goto("/tools");
+  await page.goto("/");
 
   await expect(page.getByTestId("coming_soon")).toHaveCount(comingSoon.length);
 

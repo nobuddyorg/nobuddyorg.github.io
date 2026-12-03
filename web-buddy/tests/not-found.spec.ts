@@ -11,6 +11,6 @@ test.describe("404 page", () => {
     ).toHaveAttribute("href", "/");
     await expect(
       page.getByRole("link", { name: "Browse the Tools" })
-    ).toHaveAttribute("href", "/tools");
+    ).toHaveAttribute("href", "/#tools");
   });
 });

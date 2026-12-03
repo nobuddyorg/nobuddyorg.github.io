@@ -126,7 +126,7 @@ function Group({ id, title, blurb, entries }: CatalogGroup) {
 }
 
 // The whole collection, grouped by where a Buddy runs. Rendered on the home
-// page (under the hero) and on /tools.
+// page, under the hero. Its id is what "/#tools" links jump to.
 export default function Catalog() {
   return (
     <div id="tools">

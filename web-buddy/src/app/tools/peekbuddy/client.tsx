@@ -1,4 +1,7 @@
-import ToolClientPage from "../../components/ToolClientPage";
+import ToolClientPage, {
+  type ToolStep,
+  type ToolHighlight,
+} from "../../components/ToolClientPage";
 import { ToolScreenshot } from "../../components/ToolScreenshots";
 import { TechStackItem } from "../../components/ToolTechStack";
 
@@ -39,6 +42,68 @@ const techStack: TechStackItem[] = [
   { name: "GitHub Actions", url: "https://github.com/features/actions" },
 ];
 
+const needs: string[] = [
+  "Windows 11, x64 or arm64 (Windows 10 22H2 on a best-effort basis)",
+  "The release zip from GitHub",
+  "Folders on local drives: network shares are not supported",
+  "No admin rights and no account",
+];
+
+const steps: ToolStep[] = [
+  {
+    title: "Download and verify",
+    text: (
+      <>Get the zip from the <a href="https://github.com/nobuddyorg/PeekBuddy/releases" target="_blank" rel="noopener noreferrer">releases page</a> and compare its SHA-256 with the SHA256SUMS file of that release.</>
+    ),
+    code: "Get-FileHash .\\peekbuddy-v<version>-x86_64-pc-windows-msvc.zip -Algorithm SHA256",
+  },
+  {
+    title: "Unpack and start",
+    text: "Unpack the zip anywhere and run peekbuddy.exe. If SmartScreen warns, choose \"More info\", then \"Run anyway\".",
+  },
+  {
+    title: "Pick your folders",
+    text: "In the welcome screens, type a path or press Browse. The chosen folders start recording at once.",
+  },
+  {
+    title: "Read the log",
+    text: "On the Log tab, search by name and narrow the list by kind of change and time span. The engine keeps recording when the window is closed.",
+  },
+];
+
+const highlights: ToolHighlight[] = [
+  {
+    title: "Rules and notifications",
+    text: "A rule shows a notification, or runs a program you chose, when matching changes reach a threshold within a time window.",
+  },
+  {
+    title: "What changed since",
+    text: "Press Ctrl+M to set a marker. \"Changes since\" folds the raw rows into created, deleted, modified and renamed files.",
+  },
+  {
+    title: "CSV and JSON Lines export",
+    text: "The Export menu writes the rows of the current filter. The command line does the same without opening a window.",
+  },
+  {
+    title: "Portable mode",
+    text: "An empty file named peekbuddy.portable next to the program keeps the data in a folder beside it, for example on a USB stick.",
+  },
+  {
+    title: "Glob and regex filters",
+    text: "The advanced row matches paths by gitignore-style glob or by regex, and the whole filter is one line you can copy.",
+  },
+  {
+    title: "Clean removal",
+    text: "No installer, no service, no driver and no scheduled task. The uninstall page lists the few things left behind.",
+  },
+];
+
+const notes: string[] = [
+  "It stores paths, names, sizes, attributes and timestamps, never the contents of your files.",
+  "A file that is created and deleted again while the engine is not running is found by neither the log nor the rescan.",
+  "By default it keeps 30 days and 2048 MB of history. Older entries are deleted.",
+];
+
 export default function PeekBuddyClient({
   title,
   githubUrl,
@@ -59,6 +124,10 @@ export default function PeekBuddyClient({
       screenshots={screenshots}
       media="image"
       techStack={techStack}
+      needs={needs}
+      steps={steps}
+      highlights={highlights}
+      notes={notes}
       description={
         <>
           <p><strong>PeekBuddy</strong> silently watches your folders and logs every change in real time, so you can see what changed, when, and whether anything was missed. It is a single portable program for Windows 11 (x64 and arm64; Windows 10 22H2 on a best-effort basis): no installer, no login, no server, no tracking. The log never leaves your disk.</p>

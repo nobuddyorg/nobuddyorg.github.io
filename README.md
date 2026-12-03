@@ -28,7 +28,7 @@ exported and deployed to GitHub Pages.
 Every tool has its own repo under the [nobuddyorg](https://github.com/nobuddyorg)
 org and its own README — this one doesn't keep a duplicate list, since that
 list would only ever drift out of sync. The current, accurate catalog lives
-on the site itself: [nobuddy.org/tools](https://nobuddy.org/tools).
+on the site itself: [nobuddy.org](https://nobuddy.org/#tools).
 
 ![Tools & Libraries Overview](logo_tools_libs_small.png)
 

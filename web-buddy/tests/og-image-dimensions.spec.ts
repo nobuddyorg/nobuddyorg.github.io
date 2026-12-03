@@ -6,7 +6,7 @@ import { tools, hasOwnPage } from "../src/app/tools/tools";
 
 const publicDir = path.join(__dirname, "..", "public");
 const readyTools = tools.filter(hasOwnPage);
-const paths = ["/", "/tools", ...readyTools.map((t) => `/tools/${t.slug}`)];
+const paths = ["/", ...readyTools.map((t) => `/tools/${t.slug}`)];
 
 for (const urlPath of paths) {
   test(`${urlPath} declares og:image width/height matching the real file`, async ({

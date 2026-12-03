@@ -1,4 +1,7 @@
-import ToolClientPage from "../../components/ToolClientPage";
+import ToolClientPage, {
+  type ToolStep,
+  type ToolHighlight,
+} from "../../components/ToolClientPage";
 import { ToolScreenshot } from "../../components/ToolScreenshots";
 import { TechStackItem } from "../../components/ToolTechStack";
 
@@ -33,6 +36,63 @@ const techStack: TechStackItem[] = [
   { name: "GitHub Pages", url: "https://pages.github.com/" },
 ];
 
+const needs: string[] = [
+  "A web browser",
+  "A sign-in through Microsoft: the account is created on first sign-in",
+  "One or more .gpx files, each at most 10 MB",
+  "Optional: JPEG or PNG photos from the ride",
+];
+
+const steps: ToolStep[] = [
+  {
+    title: "Open the app and sign in",
+    text: (
+      <>Open <a href="https://nobuddy.org/BikeBuddy" target="_blank" rel="noopener noreferrer">BikeBuddy</a> and click &quot;Sign In&quot;. You can pick the language first.</>
+    ),
+  },
+  {
+    title: "Upload a tour",
+    text: "Click \"Upload GPX\", enter a name, drop or choose a .gpx file and click Upload.",
+  },
+  {
+    title: "Open the tour",
+    text: "Click the tour in the sidebar to focus its route and open the detail panel.",
+  },
+  {
+    title: "Attach photos",
+    text: "Drop or choose JPEG or PNG photos in the detail panel.",
+  },
+];
+
+const highlights: ToolHighlight[] = [
+  {
+    title: "Upload a whole ride history",
+    text: "Drop several .gpx files at once. Each becomes its own tour with its own progress, and one failure does not stop the rest.",
+  },
+  {
+    title: "Search and sort",
+    text: "The sidebar search finds tours by name and description. Sort by date, name or length.",
+  },
+  {
+    title: "Photo pins where you took them",
+    text: "With \"Photo pins\" on, geotagged photos appear on the map where they were taken. Photos from the same spot fan out so each can be clicked.",
+  },
+  {
+    title: "Your data, your call",
+    text: "From your avatar you can set a display name, switch language, export your data, or delete your account with everything in it.",
+  },
+  {
+    title: "Gaps are not riding",
+    text: "Distance, moving time and climb add up within each track segment, never across the gap between two.",
+  },
+];
+
+const notes: string[] = [
+  "Anyone can sign up. Sign-in runs through Microsoft.",
+  "Each rider can keep up to 1,000 tours. Very long tracks are thinned out before they are stored.",
+  "Map tiles come from OpenStreetMap, which sees the areas you look at. A photo's position is read from the photo file itself.",
+];
+
 export default function BikeBuddyClient({
   title,
   githubUrl,
@@ -53,6 +113,10 @@ export default function BikeBuddyClient({
       screenshots={screenshots}
       media="image"
       techStack={techStack}
+      needs={needs}
+      steps={steps}
+      highlights={highlights}
+      notes={notes}
       description={
         <p><strong>BikeBuddy</strong> turns your GPX tours, cycling or motorcycling, into a map of every road you&apos;ve ever ridden. Upload a track, attach photos from along the way, and watch your personal riding history build up on the map.</p>
       }

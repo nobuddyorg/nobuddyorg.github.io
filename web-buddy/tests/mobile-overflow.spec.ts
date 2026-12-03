@@ -6,7 +6,6 @@ import { tools, hasOwnPage } from "../src/app/tools/tools";
 // name in the middle of a word.
 const paths = [
   "/",
-  "/tools",
   "/about",
   "/this-page-does-not-exist",
   ...tools.filter(hasOwnPage).map((t) => `/tools/${t.slug}`),
@@ -43,6 +42,22 @@ for (const width of widths) {
             );
           }
 
+          // True when the element lives in a box that scrolls sideways on
+          // purpose (a command to copy). Such a box is itself checked like
+          // everything else; what it holds may be wider than the screen.
+          const insideScroller = (el: Element) => {
+            for (
+              let box = el.parentElement;
+              box && box !== document.body;
+              box = box.parentElement
+            ) {
+              if (["auto", "scroll"].includes(getComputedStyle(box).overflowX)) {
+                return true;
+              }
+            }
+            return false;
+          };
+
           const describe = (el: Element) =>
             `<${el.tagName.toLowerCase()}> "${(el.textContent ?? "").trim().slice(0, 40)}"`;
 
@@ -51,6 +66,7 @@ for (const width of widths) {
           )) {
             const rect = el.getBoundingClientRect();
             if (rect.width === 0 || rect.height === 0) continue;
+            if (insideScroller(el)) continue;
 
             // Sticks out past either edge of the screen.
             if (rect.right > viewport + 0.5 || rect.left < -0.5) {
@@ -66,7 +82,10 @@ for (const width of widths) {
             );
             if (hasOwnText && el.scrollWidth > el.clientWidth + 1) {
               const style = getComputedStyle(el);
-              if (style.display !== "inline") {
+              // A box that scrolls sideways on purpose (a command to copy)
+              // is allowed to hold content wider than itself.
+              const scrolls = ["auto", "scroll"].includes(style.overflowX);
+              if (style.display !== "inline" && !scrolls) {
                 found.push(`text overflows its box: ${describe(el)}`);
               }
             }
@@ -81,7 +100,7 @@ for (const width of widths) {
     test("tool names only wrap in front of \"Buddy\", never mid-word", async ({
       page,
     }) => {
-      await page.goto("/tools");
+      await page.goto("/");
 
       const broken = await page.evaluate(() => {
         const found: string[] = [];

@@ -3,7 +3,6 @@ import { contrastRatio } from "./utils/contrast";
 
 const cases = [
   { path: "/", label: "homepage hero subtitle", testId: "hero-subtitle" },
-  { path: "/tools", label: "tools hub subtitle", testId: "tools-subtitle" },
 ];
 
 test.describe("subtitle text contrast", () => {

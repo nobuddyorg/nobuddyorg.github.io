@@ -13,8 +13,14 @@ export interface ToolScreenshot {
 const frame =
   "block h-auto w-full rounded-[0.875rem] border-2 border-line bg-surface";
 
+export function shotTitle(shot: ToolScreenshot): string {
+  return shot.title ?? shot.alt;
+}
+
 // One screenshot or clip, shown whole: the pictures come in many aspect
-// ratios, so nothing is cropped to a fixed frame.
+// ratios, so nothing is cropped to a fixed frame. A still picture links to
+// its full-size file, because a screenshot scaled down to fit beside its
+// text is often too small to read.
 export function ToolMedia({
   shot,
   imageDir,
@@ -38,39 +44,42 @@ export function ToolMedia({
       />
     );
   }
+  const file = `${imageDir}/${shot.src}`;
   return (
-    <Image
-      src={`${imageDir}/${shot.src}`}
-      // Decorative: the heading and text next to it already say what the
-      // picture shows, so a screen reader shouldn't hear it twice.
-      alt=""
-      width={1280}
-      height={800}
-      loading={eager ? "eager" : "lazy"}
-      className={`${frame} ${className}`}
-    />
+    <a
+      href={file}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Open the full-size picture: ${shotTitle(shot)}`}
+      className="block"
+    >
+      <Image
+        src={file}
+        // Decorative: the heading and text next to it already say what the
+        // picture shows, so a screen reader shouldn't hear it twice.
+        alt=""
+        width={1280}
+        height={800}
+        loading={eager ? "eager" : "lazy"}
+        className={`${frame} ${className}`}
+      />
+    </a>
   );
 }
 
-export function shotTitle(shot: ToolScreenshot): string {
-  return shot.title ?? shot.alt;
-}
-
+// The features, one per row: picture on one side, text on the other, so
+// the text carries as much weight as the picture. On a phone the picture
+// sits on top.
 export default function ToolScreenshots({
   screenshots,
   imageDir,
   media,
-  children,
 }: {
   screenshots: ToolScreenshot[];
   imageDir: string;
   media: "image" | "video";
-  // The "Built with" card, placed as the grid's last cell.
-  children: React.ReactNode;
 }) {
-  // An odd number of cells would leave a hole next to the last one, so the
-  // closing card takes the full row instead.
-  const stackSpansRow = screenshots.length % 2 === 0;
+  if (screenshots.length === 0) return null;
 
   return (
     <section aria-labelledby="features-heading">
@@ -81,31 +90,23 @@ export default function ToolScreenshots({
         >
           What it does
         </h2>
-        <div className="grid grid-cols-1 items-start gap-7 md:grid-cols-2">
+        <div className="flex flex-col gap-6">
           {screenshots.map((shot) => (
             <article
               key={shot.src}
-              className="flex min-w-0 flex-col overflow-hidden rounded-[1.125rem] border-2 border-line bg-surface"
+              className="grid min-w-0 grid-cols-1 items-center gap-x-10 gap-y-5 rounded-[1.125rem] border-2 border-line bg-surface p-4 sm:p-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
             >
-              <ToolMedia
-                shot={shot}
-                imageDir={imageDir}
-                media={media}
-                className="rounded-none border-0 border-b-2"
-              />
-              <div className="flex flex-col gap-2 p-5 sm:p-6">
-                <h3 className="font-display text-[1.375rem] font-extrabold leading-tight tracking-[-0.01em] [overflow-wrap:break-word] sm:text-2xl">
+              <ToolMedia shot={shot} imageDir={imageDir} media={media} />
+              <div className="flex min-w-0 flex-col gap-2.5 md:pr-4">
+                <h3 className="font-display text-[1.375rem] font-extrabold leading-tight tracking-[-0.01em] [overflow-wrap:break-word] sm:text-[1.625rem]">
                   {shotTitle(shot)}
                 </h3>
-                <p className="leading-relaxed text-muted [overflow-wrap:break-word] text-pretty">
+                <p className="text-base leading-relaxed text-muted [overflow-wrap:break-word] text-pretty sm:text-[1.0625rem]">
                   {shot.text}
                 </p>
               </div>
             </article>
           ))}
-          <div className={`min-w-0 ${stackSpansRow ? "md:col-span-2" : ""}`}>
-            {children}
-          </div>
         </div>
       </div>
     </section>

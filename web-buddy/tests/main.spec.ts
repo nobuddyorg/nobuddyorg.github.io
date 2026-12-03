@@ -12,8 +12,8 @@ const firstReadyTool = getCatalogEntries()[0].tool;
 
 test.describe("NoBuddy catalog - cards section", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/tools");
-    await expect(page.getByTestId("tools-heading")).toBeVisible();
+    await page.goto("/");
+    await expect(page.getByTestId("hero-heading")).toBeVisible();
     await expect(page.locator("#tools article")).toHaveCount(tools.length);
   });
 

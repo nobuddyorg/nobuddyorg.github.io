@@ -11,16 +11,18 @@ test.describe("marketing copy stays in sync across surfaces", () => {
     expect(metaDescription).toBe(SITE_DESCRIPTION);
   });
 
-  test("tools meta description matches the manifest description", async ({
+  test("the catalog's structured data and the manifest share one description", async ({
     page,
     request,
   }) => {
-    await page.goto("/tools");
+    await page.goto("/");
 
-    const metaDescription = await page
-      .locator('meta[name="description"]')
-      .getAttribute("content");
-    expect(metaDescription).toBe(TOOLS_DESCRIPTION);
+    const catalogJsonLd = await page
+      .locator("script#jsonld-catalog")
+      .textContent();
+    expect(JSON.parse(catalogJsonLd ?? "{}").description).toBe(
+      TOOLS_DESCRIPTION
+    );
 
     const manifestResponse = await request.get("/manifest.webmanifest");
     const manifestJson = await manifestResponse.json();
