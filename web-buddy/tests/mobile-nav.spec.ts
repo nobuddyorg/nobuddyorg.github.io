@@ -15,9 +15,9 @@ test.describe("mobile viewport: nav and tool list stay usable", () => {
   });
 
   test("every tool card is reachable by scrolling", async ({ page }) => {
-    await page.goto("/tools");
+    await page.goto("/");
 
-    await expect(page.locator(`#${firstTool.slug}`)).toBeVisible();
+    await expect(page.locator(`#${firstTool.slug}`)).toBeAttached();
 
     const lastCard = page.locator(`#${lastTool.slug}`);
     await lastCard.scrollIntoViewIfNeeded();

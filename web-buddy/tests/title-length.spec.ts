@@ -5,7 +5,6 @@ import { MAX_TITLE_LENGTH } from "../src/app/metadata";
 const readyTools = tools.filter(hasOwnPage);
 const paths = [
   "/",
-  "/tools",
   "/about",
   ...readyTools.map((t) => `/tools/${t.slug}`),
 ];

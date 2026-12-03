@@ -19,7 +19,7 @@ export default function Footer() {
           aria-label="Footer"
           className="flex flex-wrap items-center gap-x-7 text-[0.9375rem]"
         >
-          <Link href="/tools" className={navLink}>
+          <Link href="/#tools" className={navLink}>
             Tools
           </Link>
           <Link href="/about" className={navLink}>

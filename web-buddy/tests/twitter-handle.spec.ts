@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("no fabricated X/Twitter handle is attributed to pages", () => {
-  for (const path of ["/", "/about", "/tools"]) {
+  for (const path of ["/", "/about"]) {
     test(`${path} emits no twitter:site or twitter:creator meta`, async ({
       request,
       baseURL,

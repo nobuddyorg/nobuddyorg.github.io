@@ -6,7 +6,6 @@ import { tools, hasOwnPage } from "../src/app/tools/tools";
 // name in the middle of a word.
 const paths = [
   "/",
-  "/tools",
   "/about",
   "/this-page-does-not-exist",
   ...tools.filter(hasOwnPage).map((t) => `/tools/${t.slug}`),
@@ -81,7 +80,7 @@ for (const width of widths) {
     test("tool names only wrap in front of \"Buddy\", never mid-word", async ({
       page,
     }) => {
-      await page.goto("/tools");
+      await page.goto("/");
 
       const broken = await page.evaluate(() => {
         const found: string[] = [];

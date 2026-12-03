@@ -3,7 +3,7 @@ import { tools, hasOwnPage } from "../src/app/tools/tools";
 import { SITE_URL } from "../src/app/constants";
 
 test.describe("sitemap.xml", () => {
-  test("lists every real route: home, /tools hub, /about, and ready tool pages", async ({
+  test("lists every real route: home, /about, and ready tool pages", async ({
     request,
   }) => {
     const response = await request.get("/sitemap.xml");
@@ -11,7 +11,6 @@ test.describe("sitemap.xml", () => {
 
     const expectedRoutes = [
       SITE_URL,
-      `${SITE_URL}/tools`,
       `${SITE_URL}/about`,
       ...tools
         .filter(hasOwnPage)
@@ -21,5 +20,14 @@ test.describe("sitemap.xml", () => {
     for (const route of expectedRoutes) {
       expect(body).toContain(`<loc>${route}</loc>`);
     }
+  });
+
+  test("leaves out /tools, which only forwards to the home page", async ({
+    request,
+  }) => {
+    const response = await request.get("/sitemap.xml");
+    const body = await response.text();
+
+    expect(body).not.toContain(`<loc>${SITE_URL}/tools</loc>`);
   });
 });

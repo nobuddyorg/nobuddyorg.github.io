@@ -1,64 +1,46 @@
-import { SITE_URL, TOOLS_DESCRIPTION } from "../constants";
-import Catalog from "../components/Catalog";
-import { createMetadata } from "../metadata";
-import JsonLd, { type JsonLdData } from "../components/JsonLd";
-import { tools, hasOwnPage } from "./tools";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { SITE_URL } from "../constants";
 
-const title = "The Buddy Compendium";
-const slug = "/tools";
-const url = `${SITE_URL}${slug}`;
+// The catalog used to live here; it is the home page now. This address is
+// kept only so old links and bookmarks still land on the catalog.
+//
+// The site is a static export on GitHub Pages, so there is no server to
+// answer with a redirect. A meta refresh in the page itself is the one
+// thing that works without JavaScript; Next has no metadata field for
+// http-equiv, so the tag is rendered below and React hoists it to <head>.
+const CATALOG_PATH = "/#tools";
 
-const description = TOOLS_DESCRIPTION;
-
-export const metadata = createMetadata({
-  title,
-  description,
-  slug,
-});
-
-const pagedTools = tools.filter(hasOwnPage);
-
-const jsonLd: JsonLdData = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  name: title,
-  description,
-  url,
-  mainEntity: {
-    "@type": "ItemList",
-    itemListElement: pagedTools.map((tool, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      url: `${SITE_URL}/tools/${tool.slug}`,
-      name: tool.name,
-    })),
-  },
+export const metadata: Metadata = {
+  title: "The Buddy Compendium | nobuddy.org",
+  description: "The Buddy Compendium has moved to the nobuddy.org home page.",
+  metadataBase: new URL(SITE_URL),
+  // Tell search engines the home page is the real one.
+  alternates: { canonical: `${SITE_URL}/` },
+  robots: { index: false, follow: true },
 };
 
-export default function ToolsPage() {
+export default function ToolsMovedPage() {
   return (
     <>
-      <JsonLd id="jsonld-tools" data={jsonLd} />
-      <main>
-        <div className="mx-auto max-w-[81.5rem] px-4 pb-10 pt-10 sm:px-8 sm:pb-12 sm:pt-14">
-          <p className="mb-4 font-mono text-[0.8125rem] uppercase tracking-[0.08em] text-accent">
-            {tools.length} entries
-          </p>
-          <h1
-            data-testid="tools-heading"
-            className="mb-4 font-display text-[clamp(1.875rem,8vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.025em]"
-          >
-            The Buddy Compendium
-          </h1>
-          <p
-            data-testid="tools-subtitle"
-            className="max-w-[38.75rem] text-[1.0625rem] leading-normal text-muted text-pretty sm:text-[1.1875rem]"
-          >
-            Every Buddy, sorted by where it runs: in your browser, on your
-            device, or on your own infrastructure.
-          </p>
-        </div>
-        <Catalog />
+      <meta httpEquiv="refresh" content={`0; url=${CATALOG_PATH}`} />
+      <main className="mx-auto flex max-w-[81.5rem] flex-col items-start px-4 py-16 sm:px-8 sm:py-24">
+        <p className="mb-4 font-mono text-[0.8125rem] uppercase tracking-[0.08em] text-accent">
+          Moved
+        </p>
+        <h1
+          data-testid="tools-moved-heading"
+          className="mb-4 font-display text-[clamp(1.875rem,8vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.025em]"
+        >
+          The Buddy Compendium is on the home page now
+        </h1>
+        <p className="mb-8 max-w-xl text-lg leading-normal text-muted">
+          You should be taken there automatically. If nothing happens, use
+          the button.
+        </p>
+        <Link href={CATALOG_PATH} className="btn-primary btn-lg">
+          Go to the catalog
+        </Link>
       </main>
     </>
   );
