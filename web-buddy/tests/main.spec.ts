@@ -1,55 +1,62 @@
 import { test, expect } from "@playwright/test";
-import { tools } from "../src/app/tools/tools";
+import {
+  tools,
+  getCatalogEntries,
+  primaryAction,
+} from "../src/app/tools/tools";
 
 const readyTools = tools.filter((t) => t.status === "ready");
 const comingSoonTools = tools.filter((t) => t.status === "coming_soon");
 const discontinuedTools = tools.filter((t) => t.status === "discontinued");
-const firstReadyTool = readyTools[0];
+const firstReadyTool = getCatalogEntries()[0].tool;
 
-test.describe("NoBuddy main page - cards section", () => {
+test.describe("NoBuddy catalog - cards section", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/tools");
-    await expect(
-      page.getByTestId("tools-heading")
-    ).toBeVisible();
-    await expect(page.locator("#tools a")).toHaveCount(tools.length);
+    await expect(page.getByTestId("tools-heading")).toBeVisible();
+    await expect(page.locator("#tools article")).toHaveCount(tools.length);
   });
 
-  test(`has exactly ${readyTools.length} enabled card(s) in #tools`, async ({
+  test(`has exactly ${readyTools.length} ready card(s) in #tools`, async ({
     page,
   }) => {
-    const enabledCards = page.getByTestId("ready");
-    await expect(enabledCards).toHaveCount(readyTools.length);
-    await expect(enabledCards.first()).toBeVisible();
+    const readyCards = page.getByTestId("ready");
+    await expect(readyCards).toHaveCount(readyTools.length);
+    await expect(readyCards.first()).toBeVisible();
   });
 
-  test("first enabled card has correct href", async ({ page }) => {
-    const firstEnabledCardLink = page.getByRole("link", {
-      name: new RegExp(firstReadyTool.name),
-    });
-    await expect(firstEnabledCardLink).toBeVisible();
-    await expect(firstEnabledCardLink).toHaveAttribute(
-      "href",
-      `/tools/${firstReadyTool.slug}`
-    );
+  test("every ready card carries its primary action and a details link", async ({
+    page,
+  }) => {
+    for (const tool of readyTools) {
+      const card = page.locator(`#${tool.slug}`);
+      const action = primaryAction(tool);
+
+      const actionLink = card.getByRole("link", {
+        name: `${action.label}: ${tool.name}`,
+      });
+      await expect(actionLink).toHaveAttribute("href", action.href);
+      await expect(actionLink).toHaveAttribute("target", "_blank");
+
+      await expect(
+        card.getByRole("link", { name: `${tool.name} details` })
+      ).toHaveAttribute("href", `/tools/${tool.slug}`);
+    }
   });
 
   test("coming-soon cards link out to their GitHub repo, not an internal route", async ({
     page,
   }) => {
-    const disabledCards = page.getByTestId("coming_soon");
-    await expect(disabledCards).toHaveCount(comingSoonTools.length);
+    const comingSoonCards = page.getByTestId("coming_soon");
+    await expect(comingSoonCards).toHaveCount(comingSoonTools.length);
 
-    test.skip(
-      comingSoonTools.length === 0,
-      "no coming-soon tools"
-    );
+    test.skip(comingSoonTools.length === 0, "no coming-soon tools");
 
     const firstComingSoon = comingSoonTools[0];
-    const cardLink = disabledCards.first().locator("xpath=ancestor::a");
-    await expect(cardLink).toHaveCount(1);
-    await expect(cardLink).toHaveAttribute("href", firstComingSoon.github);
-    await expect(cardLink).toHaveAttribute("target", "_blank");
+    const links = page.locator(`#${firstComingSoon.slug}`).getByRole("link");
+    await expect(links).toHaveCount(1);
+    await expect(links).toHaveAttribute("href", firstComingSoon.github);
+    await expect(links).toHaveAttribute("target", "_blank");
   });
 
   test("discontinued cards link to their own tool page, not GitHub", async ({
@@ -58,28 +65,26 @@ test.describe("NoBuddy main page - cards section", () => {
     const discontinuedCards = page.getByTestId("discontinued");
     await expect(discontinuedCards).toHaveCount(discontinuedTools.length);
 
-    test.skip(
-      discontinuedTools.length === 0,
-      "no discontinued tools"
-    );
+    test.skip(discontinuedTools.length === 0, "no discontinued tools");
 
     const firstDiscontinued = discontinuedTools[0];
-    const cardLink = discontinuedCards.first().locator("xpath=ancestor::a");
-    await expect(cardLink).toHaveAttribute(
+    const links = page.locator(`#${firstDiscontinued.slug}`).getByRole("link");
+    await expect(links).toHaveCount(1);
+    await expect(links).toHaveAttribute(
       "href",
       `/tools/${firstDiscontinued.slug}`
     );
   });
 
-  test("clicking the first enabled card navigates and shows content", async ({
+  test("the first card's details link navigates and shows content", async ({
     page,
   }) => {
-    const firstEnabledCardLink = page.getByRole("link", {
-      name: new RegExp(firstReadyTool.name),
+    const details = page.getByRole("link", {
+      name: `${firstReadyTool.name} details`,
     });
-    await expect(firstEnabledCardLink).toBeVisible();
+    await expect(details).toBeVisible();
 
-    await firstEnabledCardLink.click();
+    await details.click();
     await page.waitForLoadState("networkidle");
 
     await expect(page).toHaveURL(new RegExp(`/tools/${firstReadyTool.slug}`));
@@ -88,17 +93,28 @@ test.describe("NoBuddy main page - cards section", () => {
     );
   });
 
-  test("lists every tool on one page, in tools.ts order", async ({ page }) => {
+  test("lists every tool once, grouped, numbered in catalog order", async ({
+    page,
+  }) => {
+    const entries = getCatalogEntries();
+    expect(entries.map((e) => e.tool.slug).sort()).toEqual(
+      tools.map((t) => t.slug).sort()
+    );
+
     const names = page.locator("#tools h3");
     await expect(names).toHaveCount(tools.length);
     const rendered = (await names.allTextContents()).map((text) =>
-      // Drop the "$" prompt, and the zero-width space BuddyName puts
-      // before "Buddy" as a line-break hint.
-      text.replace(/[$\u200b]/g, "").trim().toLowerCase()
+      // Drop the zero-width space BuddyName puts before "Buddy" as a
+      // line-break hint.
+      text.replace(/​/g, "").trim()
     );
-    expect(rendered).toEqual(tools.map((t) => t.name.toLowerCase()));
-    await expect(
-      page.getByRole("navigation", { name: "Tools pagination" })
-    ).toHaveCount(0);
+    expect(rendered).toEqual(entries.map((e) => e.tool.name));
+
+    const numbers = await page
+      .locator("#tools article")
+      .evaluateAll((cards) =>
+        cards.map((card) => card.textContent?.match(/No\. (\d\d)/)?.[1])
+      );
+    expect(numbers).toEqual(entries.map((e) => e.no));
   });
 });

@@ -1,67 +1,78 @@
 import { test, expect } from "@playwright/test";
-import { terminalOutputText } from "./utils/terminal";
+import { tools, getCatalog } from "../src/app/tools/tools";
 
-test.describe("homepage hero and manifesto content", () => {
-  test("renders the terminal intro hero", async ({ page }) => {
+test.describe("homepage: hero, catalog and house rules", () => {
+  test("states what the site is and offers one primary action", async ({
+    page,
+  }) => {
     await page.goto("/");
 
     await expect(page.getByTestId("hero-heading")).toContainText(
-      "nobuddy init"
+      "mildly overengineered"
     );
-    await expect(
-      page.getByRole("link", { name: "Follow Nobuddyorg on GitHub" })
-    ).toBeVisible();
+    await expect(page.getByTestId("hero-subtitle")).toBeVisible();
+
+    const cta = page.getByRole("link", { name: "Pick a Buddy" });
+    await expect(cta).toBeVisible();
+    await expect(cta).toHaveAttribute("href", "#tools");
   });
 
-  test("terminal intro plays the script lines", async ({ page }) => {
+  test("the catalog is on the home page itself, not a click away", async ({
+    page,
+  }) => {
     await page.goto("/");
 
-    await expect(
-      terminalOutputText(page, "You’ve reached The Buddy Compendium.")
-    ).toBeVisible({ timeout: 15000 });
+    await expect(page.locator("#tools article")).toHaveCount(tools.length);
+    for (const group of getCatalog()) {
+      await expect(
+        page.getByRole("heading", { level: 2, name: group.title })
+      ).toBeVisible();
+    }
   });
 
-  test("shows the value proposition and primary CTA on a mobile viewport", async ({
+  test("every icon in the hero tray jumps to that Buddy's card", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const tray = page.getByRole("navigation", { name: "All Buddies" });
+    await expect(tray.getByRole("link")).toHaveCount(tools.length);
+
+    const lastTool = tools[tools.length - 1];
+    await tray.getByRole("link", { name: lastTool.name }).click();
+    await expect(page).toHaveURL(new RegExp(`#${lastTool.slug}$`));
+    await expect(page.locator(`#${lastTool.slug}`)).toBeInViewport();
+  });
+
+  test("shows the value proposition and the primary action on a phone", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto("/");
 
-    await expect(page.getByTestId("hero-subtitle")).toBeVisible();
-    // Hidden on mobile portrait to keep the intro compact (#541) — still
-    // one tap away via the header's own GitHub link.
+    await expect(page.getByTestId("hero-subtitle")).toBeInViewport();
     await expect(
-      page.getByRole("link", { name: "Follow Nobuddyorg on GitHub" })
-    ).not.toBeVisible();
+      page.getByRole("link", { name: "Pick a Buddy" })
+    ).toBeInViewport();
   });
 
-  test("manifesto sections are reachable via keyboard scrolling", async ({
+  test("renders the house rules", async ({ page }) => {
+    await page.goto("/");
+
+    await expect(
+      page.getByRole("heading", { name: "House rules" })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Still a hobby." })
+    ).toBeVisible();
+  });
+
+  test("the header scrolls away with the page instead of staying fixed", async ({
     page,
   }) => {
     await page.goto("/");
 
-    const cta = page.getByRole("link", { name: "Launch /tools →" });
-    await expect(cta).not.toBeInViewport();
-
-    // The manifesto is its own scroll container (see scroll-snap.spec.ts),
-    // so keyboard scrolling reaches it the same way any keyboard user
-    // would: Tab until it's focused, then scroll it directly.
-    await page.locator(".manifesto-slider").focus();
-    await page.keyboard.press("End");
-    await expect(cta).toBeInViewport({ timeout: 3000 });
-  });
-
-  test("renders the manifesto sections", async ({ page }) => {
-    await page.goto("/");
-
-    await expect(
-      page.getByRole("heading", { name: "Software can be useful and weird" })
-    ).toBeAttached();
-    await expect(
-      page.getByRole("heading", { name: "This is a hobby project" })
-    ).toBeAttached();
-    await expect(
-      page.getByRole("link", { name: "Launch /tools →" })
-    ).toBeAttached();
+    await expect(page.locator("header")).not.toHaveCSS("position", "fixed");
+    await expect(page.locator("footer")).not.toHaveCSS("position", "fixed");
   });
 });

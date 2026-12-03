@@ -1,27 +1,40 @@
 import { test, expect } from "@playwright/test";
-import { terminalOutputText } from "./utils/terminal";
 
 test.describe("prefers-reduced-motion", () => {
-  test("terminal intro pulse animation is disabled", async ({ page }) => {
+  test("in-page jumps scroll smoothly by default", async ({ page }) => {
+    await page.goto("/");
+
+    const scrollBehavior = await page.evaluate(
+      () => getComputedStyle(document.documentElement).scrollBehavior
+    );
+    expect(scrollBehavior).toBe("smooth");
+  });
+
+  test("in-page jumps are instant under reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
 
-    const pulse = terminalOutputText(page, "Scroll down to continue...");
-    await expect(pulse).toBeVisible({ timeout: 15000 });
-    await expect(pulse).toHaveCSS("animation-name", "none");
+    const scrollBehavior = await page.evaluate(
+      () => getComputedStyle(document.documentElement).scrollBehavior
+    );
+    expect(scrollBehavior).toBe("auto");
   });
 
-  test("homepage scroll container uses auto scroll behavior", async ({
+  test("buttons and tray tiles don't move on hover under reduced motion", async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
 
-    const scrollBehavior = await page.evaluate(() => {
-      const main = document.querySelector("main");
-      return main ? getComputedStyle(main).scrollBehavior : null;
-    });
+    const cta = page.getByRole("link", { name: "Pick a Buddy" });
+    await cta.hover();
+    await expect(cta).toHaveCSS("transform", "none");
 
-    expect(scrollBehavior).toBe("auto");
+    const tile = page
+      .getByRole("navigation", { name: "All Buddies" })
+      .getByRole("link")
+      .first();
+    await tile.hover();
+    await expect(tile).toHaveCSS("transform", "none");
   });
 });

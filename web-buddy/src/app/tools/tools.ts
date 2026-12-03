@@ -18,6 +18,19 @@ export interface Tool {
   // /tools/{slug} page here. Omit rather than link a stale/broken deploy.
   liveUrl?: string;
   status: "ready" | "coming_soon" | "discontinued";
+  // One line for the catalog card. Kept short on purpose: it has to fit a
+  // phone-width card without pushing the action row off the first screen.
+  summary: string;
+  // Where a ready tool runs; decides its catalog group. Tools that are not
+  // "ready" are grouped by status instead (see getCatalog).
+  runs: "browser" | "device" | "selfhost";
+  // Short platform label for the card chip and the tool page's fact strip.
+  platform: string;
+  // Overrides the default primary action (liveUrl -> "Open app", otherwise
+  // "View on GitHub") for tools that are downloaded rather than opened.
+  action?: { label: string; href: string };
+  // Extra label/value pairs for the tool page's fact strip.
+  facts?: { label: string; value: string }[];
 }
 
 // True for any tool with a real /tools/{slug} page that should be tested,
@@ -31,6 +44,9 @@ export function hasOwnPage(tool: Tool): boolean {
 export const tools: Tool[] = [
   {
     slug: "collectionbuddy",
+    summary: "A catalog for the things you collect: stamps, coins, anything.",
+    runs: "browser",
+    platform: "Web app",
     name: "CollectionBuddy",
     tagline: "A tool to organize and track your collected items",
     description:
@@ -52,6 +68,20 @@ export const tools: Tool[] = [
   },
   {
     slug: "pixelbuddy",
+    summary:
+      "An Android launcher that turns your home screen into a calm pixel-art game screen.",
+    runs: "device",
+    platform: "Android 10+",
+    action: {
+      label: "Get the APK",
+      href: `${GITHUB_URL}/PixelBuddy/releases/latest`,
+    },
+    facts: [
+      { label: "Price", value: "Free" },
+      { label: "Privacy", value: "No ads, no tracking, no accounts" },
+      { label: "Network", value: "Only the optional weather" },
+      { label: "Languages", value: "English, German" },
+    ],
     name: "PixelBuddy",
     tagline: "A calm, retro pixel-art home screen",
     description:
@@ -74,6 +104,10 @@ export const tools: Tool[] = [
   },
   {
     slug: "powertrailbuddy",
+    summary:
+      "Finds geocache power trails in your Pocket Query and guides you along one.",
+    runs: "browser",
+    platform: "Web app · offline",
     name: "PowerTrailBuddy",
     tagline: "Find and walk power trails",
     description:
@@ -97,6 +131,13 @@ export const tools: Tool[] = [
   },
   {
     slug: "peekbuddy",
+    summary: "Watches your folders and logs every change in real time.",
+    runs: "device",
+    platform: "Windows 11",
+    action: {
+      label: "Get it on GitHub",
+      href: `${GITHUB_URL}/PeekBuddy/releases`,
+    },
     name: "PeekBuddy",
     tagline: "See every change in your folders",
     description:
@@ -120,6 +161,9 @@ export const tools: Tool[] = [
   },
   {
     slug: "bikebuddy",
+    summary: "Upload GPX tours, see them on a map and attach your photos.",
+    runs: "browser",
+    platform: "Web app",
     name: "BikeBuddy",
     tagline: "Your ride, your routes, your memories",
     description:
@@ -135,6 +179,10 @@ export const tools: Tool[] = [
   },
   {
     slug: "exposurebuddy",
+    summary:
+      "Stacks a burst of phone photos into one long exposure, right in your browser.",
+    runs: "browser",
+    platform: "Web app · no upload",
     name: "ExposureBuddy",
     tagline: "Long exposures from a burst of phone photos",
     description:
@@ -158,9 +206,12 @@ export const tools: Tool[] = [
   },
   {
     slug: "thrashbuddy",
+    summary: "Load-tests your apps at scale with k6, Grafana and Prometheus.",
+    runs: "selfhost",
+    platform: "Kubernetes",
     name: "ThrashBuddy",
     tagline:
-      "A tool to push your web api/app to it's limits with load and performance testing",
+      "Push your web app or API to its limits",
     description:
       "Load-test your apps at scale using k6, Grafana, Prometheus, and AWS EKS. Fully cloud-native and containerized with Docker and Helm.",
     logo: "/logos/thrash.svg",
@@ -173,6 +224,10 @@ export const tools: Tool[] = [
   },
   {
     slug: "procrastinationbuddy",
+    summary:
+      "Generates delightfully useless tasks, so you can avoid the real ones.",
+    runs: "selfhost",
+    platform: "Docker",
     name: "ProcrastinationBuddy",
     tagline: "A tool to help you embrace procrastination",
     description:
@@ -187,8 +242,11 @@ export const tools: Tool[] = [
   },
   {
     slug: "gamegallerybuddy",
+    summary: "Turns a BoardGameGeek collection into a wallpaper for your screen.",
+    runs: "browser",
+    platform: "Web app",
     name: "GameGalleryBuddy",
-    tagline: "A spring boot app for managing game galleries",
+    tagline: "Your board game collection as a wallpaper",
     description:
       "Generates a wallpaper using all board games from a BoardGameGeek user's collection. Customizable layout with many options.",
     logo: "/logos/gamegallery.svg",
@@ -210,6 +268,9 @@ export const tools: Tool[] = [
   },
   {
     slug: "ridemergebuddy",
+    summary: "Merged GPX tracks from several cycling sessions into one ride.",
+    runs: "browser",
+    platform: "Web app",
     name: "RideMergeBuddy",
     tagline: "View and merge your Strava activities",
     description:
@@ -224,6 +285,9 @@ export const tools: Tool[] = [
   },
   {
     slug: "karmabuddy",
+    summary: "Track karma points and compete with friends for the highest score.",
+    runs: "device",
+    platform: "Mobile",
     name: "KarmaBuddy",
     description:
       "Track your karma points with a fun and engaging app. Compete with friends and see who has the highest karma score.",
@@ -243,6 +307,9 @@ export const tools: Tool[] = [
   },
   {
     slug: "fairbuddy",
+    summary: "Split costs with friends, effortlessly and fairly.",
+    runs: "device",
+    platform: "Mobile",
     name: "FairBuddy",
     description:
       "Effortlessly split costs with friends. A social-friendly app for fair finance, powered by DynamoDB and designed for group sharing.",
@@ -263,3 +330,93 @@ export const tools: Tool[] = [
     status: "coming_soon",
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Catalog: the grouped, numbered view the home page and /tools both render.
+// ---------------------------------------------------------------------------
+
+export type CatalogGroupId = "browser" | "device" | "selfhost" | "offshelf";
+
+export interface CatalogEntry {
+  tool: Tool;
+  // Two-digit display number, in catalog order. Derived, so it never has to
+  // be maintained by hand; it shifts when a tool changes group.
+  no: string;
+  group: CatalogGroupId;
+}
+
+export interface CatalogGroup {
+  id: CatalogGroupId;
+  title: string;
+  blurb: string;
+  entries: CatalogEntry[];
+}
+
+const GROUPS: { id: CatalogGroupId; title: string }[] = [
+  { id: "browser", title: "In your browser" },
+  { id: "device", title: "On your device" },
+  { id: "selfhost", title: "On your own infrastructure" },
+  { id: "offshelf", title: "Not on the shelf" },
+];
+
+function groupOf(tool: Tool): CatalogGroupId {
+  return tool.status === "ready" ? tool.runs : "offshelf";
+}
+
+function offShelfBlurb(group: Tool[]): string {
+  const count = (status: Tool["status"]) =>
+    group.filter((tool) => tool.status === status).length;
+  const parts = [
+    count("coming_soon") > 0 && `${count("coming_soon")} in development`,
+    count("discontinued") > 0 && `${count("discontinued")} discontinued`,
+  ].filter(Boolean);
+  return `${parts.join(", ")}. The code is public either way.`;
+}
+
+export function getCatalog(): CatalogGroup[] {
+  let counter = 0;
+  return GROUPS.map(({ id, title }) => {
+    const members = tools.filter((tool) => groupOf(tool) === id);
+    const blurb =
+      id === "browser"
+        ? "Nothing to install."
+        : id === "device"
+          ? "Download it and run it locally."
+          : id === "selfhost"
+            ? "Clone the repo and run it with Docker or Kubernetes."
+            : offShelfBlurb(members);
+    return {
+      id,
+      title,
+      blurb,
+      entries: members.map((tool) => ({
+        tool,
+        no: String(++counter).padStart(2, "0"),
+        group: id,
+      })),
+    };
+  }).filter((group) => group.entries.length > 0);
+}
+
+export function getCatalogEntries(): CatalogEntry[] {
+  return getCatalog().flatMap((group) => group.entries);
+}
+
+export function getCatalogEntry(slug: string): CatalogEntry | undefined {
+  return getCatalogEntries().find((entry) => entry.tool.slug === slug);
+}
+
+export function statusLabel(tool: Tool): string {
+  return tool.status === "coming_soon"
+    ? "In development"
+    : tool.status === "discontinued"
+      ? "Discontinued"
+      : "Ready";
+}
+
+// The one thing a visitor most likely wants to do with this tool.
+export function primaryAction(tool: Tool): { label: string; href: string } {
+  if (tool.action) return tool.action;
+  if (tool.liveUrl) return { label: "Open app", href: tool.liveUrl };
+  return { label: "View on GitHub", href: tool.github };
+}

@@ -3,9 +3,8 @@ import { tools, hasOwnPage } from "../src/app/tools/tools";
 
 const readyTools = tools.filter(hasOwnPage);
 
-// Each ready tool page always renders a "Tech Stack" section; "Screenshots"
-// is only present for tools whose client component defines one.
-const sectionsWithoutScreenshots = new Set(["gamegallerybuddy"]);
+// Each tool page always renders the "Built with" card inside the "What it
+// does" section, plus the fact strip and the way back to the catalog.
 
 for (const tool of readyTools) {
   test.describe(`/tools/${tool.slug}`, () => {
@@ -18,14 +17,15 @@ for (const tool of readyTools) {
         tool.name
       );
       await expect(
-        page.getByRole("heading", { name: "Tech Stack" })
+        page.getByRole("heading", { name: "What it does" })
       ).toBeVisible();
-
-      if (!sectionsWithoutScreenshots.has(tool.slug)) {
-        await expect(
-          page.getByRole("heading", { name: "Screenshots" })
-        ).toBeVisible();
-      }
+      await expect(
+        page.getByRole("heading", { name: "Built with" })
+      ).toBeVisible();
+      await expect(page.getByText("Works on", { exact: true })).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: "← The Buddy Compendium" })
+      ).toHaveAttribute("href", `/#${tool.slug}`);
     });
   });
 }

@@ -50,8 +50,8 @@ export default function RideMergeBuddyClient({
       techStack={techStack}
       description={
         <>
-          <p className="mb-3 rounded-lg border border-neutral-400 dark:border-neutral-600 bg-gray-100 dark:bg-neutral-800 px-4 py-3 text-neutral-700 dark:text-neutral-300">
-            <strong>⚠ Discontinued:</strong> Strava restricted API access to
+          <p className="rounded-xl border-2 border-dashed border-dash px-4 py-3 text-foreground">
+            <strong>Discontinued:</strong> Strava restricted API access to
             subscription accounts, so RideMergeBuddy can no longer
             authenticate or read activities. Development has stopped and
             the hosted app is no longer running.
