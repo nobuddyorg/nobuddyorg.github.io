@@ -92,8 +92,9 @@ test.describe("NoBuddy main page - cards section", () => {
     const names = page.locator("#tools h3");
     await expect(names).toHaveCount(tools.length);
     const rendered = (await names.allTextContents()).map((text) =>
-      // BuddyName puts a zero-width space before "Buddy" as a line-break hint.
-      text.replace("$", "").replace(/\u200b/g, "").trim().toLowerCase()
+      // Drop the "$" prompt, and the zero-width space BuddyName puts
+      // before "Buddy" as a line-break hint.
+      text.replace(/[$\u200b]/g, "").trim().toLowerCase()
     );
     expect(rendered).toEqual(tools.map((t) => t.name.toLowerCase()));
     await expect(
