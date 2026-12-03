@@ -12,8 +12,8 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     // The site's own paper colour (see --background in globals.css). The
     // two must match, or the splash screen and the status bar disagree.
-    background_color: "#faf3e7",
-    theme_color: "#faf3e7",
+    background_color: "#fbf6ed",
+    theme_color: "#fbf6ed",
     icons: [
       {
         src: "/icon-192.png",

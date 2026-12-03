@@ -5,7 +5,7 @@
    labels. Every surface reads these tokens, so the dark theme below is a
    swap of values rather than a second set of utility classes. */
 :root {
-  --background: #faf3e7;
+  --background: #fbf6ed;
   --foreground: #2d2410;
   --surface: #fffaf0;
   --muted: #5f5546;
@@ -58,22 +58,25 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #1b160e;
+    /* Close to neutral, with only a hint of the paper's warmth: a brown
+       page turns the amber and rust into sepia, and it clashes with the
+       tools' own screenshots, which are neutral black or navy. */
+    --background: #181614;
     --foreground: #f3e9d6;
-    --surface: #241e13;
+    --surface: #211f1c;
     --muted: #b9ad97;
     /* A full-strength cream outline is harsh on a dark ground; this still
        clears 3:1 against --background for a UI boundary. */
-    --line: #8a7a5c;
-    --hairline: #3a3122;
-    --dash: #8a7a5c;
+    --line: #857c6b;
+    --hairline: #34312c;
+    --dash: #857c6b;
     --amber-soft: #3b2f14;
     --accent: #e9a070;
     /* One step lighter than the page, so the band still reads as a band. */
-    --panel: #2c2517;
+    --panel: #282521;
     --panel-ink: #f3e9d6;
     --panel-muted: #c9bda6;
-    --panel-line: #4a3f2a;
+    --panel-line: #454039;
     --plate: #f6ecd9;
     --shadow: #000000;
     --cta-line: #f9b62b;
