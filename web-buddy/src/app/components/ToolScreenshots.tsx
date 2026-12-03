@@ -106,7 +106,7 @@ export default function ToolScreenshots({
                 media={media}
                 className="rounded-none border-0 border-b-2"
               />
-              <div className="flex flex-col gap-2 p-5 sm:p-6">
+              <div className="flex flex-col gap-2 p-4 sm:p-6">
                 <h3 className="font-display text-[1.375rem] font-extrabold leading-tight tracking-[-0.01em] [overflow-wrap:break-word]">
                   {shotTitle(shot)}
                 </h3>
