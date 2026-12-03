@@ -1,5 +1,7 @@
 import "./globals.css";
 import { Inter, Archivo, JetBrains_Mono } from "next/font/google";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -8,7 +10,8 @@ const inter = Inter({
 
 const archivo = Archivo({
   subsets: ["latin"],
-  weight: "700",
+  // 700 for the wordmark, 800 for headings.
+  weight: ["700", "800"],
   variable: "--font-archivo",
 });
 
@@ -27,10 +30,10 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${archivo.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="relative overflow-x-hidden">
-        <div className="relative">
-          <div className="relative z-10">{children}</div>
-        </div>
+      <body className="flex min-h-dvh flex-col">
+        <Header />
+        <div className="flex-1">{children}</div>
+        <Footer />
       </body>
     </html>
   );

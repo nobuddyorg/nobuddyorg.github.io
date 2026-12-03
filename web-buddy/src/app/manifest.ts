@@ -10,11 +10,10 @@ export default function manifest(): MetadataRoute.Manifest {
     description: TOOLS_DESCRIPTION,
     start_url: "/",
     display: "standalone",
-    // The UI is dark-first (every surface ships a dark: variant driven by
-    // prefers-color-scheme); white here gave dark-mode users a jarring
-    // white splash screen and status bar on launch.
-    background_color: "#0a0a0a",
-    theme_color: "#0a0a0a",
+    // The site's own paper colour (see --background in globals.css). The
+    // two must match, or the splash screen and the status bar disagree.
+    background_color: "#faf3e7",
+    theme_color: "#faf3e7",
     icons: [
       {
         src: "/icon-192.png",

@@ -17,14 +17,11 @@ test.describe("mobile viewport: nav and tool list stay usable", () => {
   test("every tool card is reachable by scrolling", async ({ page }) => {
     await page.goto("/tools");
 
-    await expect(
-      page.getByRole("link", { name: new RegExp(firstTool.name) })
-    ).toBeVisible();
+    await expect(page.locator(`#${firstTool.slug}`)).toBeVisible();
 
-    const lastCard = page.getByRole("link", {
-      name: new RegExp(lastTool.name),
-    });
+    const lastCard = page.locator(`#${lastTool.slug}`);
     await lastCard.scrollIntoViewIfNeeded();
-    await expect(lastCard).toBeVisible();
+    await expect(lastCard).toBeInViewport();
+    await expect(lastCard.getByRole("link")).toHaveCount(1);
   });
 });

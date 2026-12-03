@@ -1,4 +1,3 @@
-import Header from "../components/Header";
 import { createMetadata } from "../metadata";
 import JsonLd, { type JsonLdData } from "../components/JsonLd";
 import { SITE_URL, LEGAL_AUTHOR, AUTHOR_NAME } from "../constants";
@@ -40,10 +39,12 @@ function Option({
 }) {
   return (
     <div>
-      <dt className="text-accent">{flag}</dt>
+      <dt className="font-mono text-xs uppercase tracking-[0.06em] text-accent">
+        {flag}
+      </dt>
       <dd
         data-testid={testId}
-        className="pl-4 text-gray-700 dark:text-gray-300"
+        className="mt-1 leading-relaxed [overflow-wrap:break-word]"
       >
         {children}
       </dd>
@@ -51,48 +52,47 @@ function Option({
   );
 }
 
-function TerminalPanel({
+function Panel({
   lang,
   usage,
+  title,
   children,
 }: {
   lang?: string;
   usage: string;
+  title: string;
   children: React.ReactNode;
 }) {
   return (
-    <div
+    <section
       lang={lang}
-      className="rounded-2xl overflow-hidden border border-neutral-400 dark:border-neutral-600 bg-white dark:bg-black shadow-sm dark:shadow-[0_2px_8px_rgba(255,255,255,0.05)]"
+      className="flex min-w-0 flex-col gap-5 rounded-2xl border-2 border-line bg-surface p-5 sm:p-7"
     >
-      <div className="flex items-center gap-1.5 px-3 py-2 bg-[#2d2d2d] border-b border-neutral-700">
-        <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
-        <span className="w-2.5 h-2.5 rounded-full bg-yellow-500" />
-        <span className="w-2.5 h-2.5 rounded-full bg-green-500" />
-      </div>
-      <div className="p-6 font-mono space-y-4">
-        <p data-testid="about-usage" className="text-black dark:text-white">
-          <span className="text-gray-500 dark:text-gray-400">Usage:</span>{" "}
-          {usage}
+      <div className="flex flex-col gap-2">
+        {/* The one place the old CLI voice stays: each language is a flag. */}
+        <p
+          data-testid="about-usage"
+          className="font-mono text-[0.8125rem] text-muted [overflow-wrap:anywhere]"
+        >
+          <span className="text-accent">$</span> {usage}
         </p>
-        <div className="pt-1 border-t border-gray-200 dark:border-gray-800">
-          <p className="text-gray-500 dark:text-gray-400 mt-3 mb-3">
-            Options:
-          </p>
-          <dl className="space-y-3">{children}</dl>
-        </div>
+        <h2 className="font-display text-[1.625rem] font-extrabold leading-tight tracking-[-0.015em]">
+          {title}
+        </h2>
       </div>
-    </div>
+      <dl className="flex flex-col gap-5">{children}</dl>
+    </section>
   );
 }
 
+const contactLink =
+  "font-semibold underline underline-offset-[3px] transition-colors [overflow-wrap:anywhere] hover:text-accent";
+
 function EnglishSection() {
   return (
-    <TerminalPanel usage="nobuddy about --lang=en">
-      <Option flag="--responsible">
-        {LEGAL_AUTHOR}, Germany
-      </Option>
-      <Option flag="--contact" testId="about-contact">
+    <Panel usage="nobuddy about --lang=en" title="Legal notice">
+      <Option flag="Responsible">{LEGAL_AUTHOR}, Germany</Option>
+      <Option flag="Contact" testId="about-contact">
         E-mail: info@nobuddy.org
         <br />
         Contact form:{" "}
@@ -100,32 +100,29 @@ function EnglishSection() {
           href="https://domaincontact.cloudflareregistrar.com/nobuddy.org"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline hover:text-black dark:hover:text-white"
-          title="contact"
+          className={contactLink}
         >
           domaincontact.cloudflareregistrar.com
         </a>
       </Option>
-      <Option flag="--purpose" testId="about-purpose">
+      <Option flag="Purpose" testId="about-purpose">
         This project is purely private and does not pursue any commercial
         interests.
       </Option>
-      <Option flag="--disclaimer" testId="about-disclaimer">
+      <Option flag="Disclaimer" testId="about-disclaimer">
         The contents of this site have been created with the greatest care.
         However, we assume no liability for the accuracy, completeness or
         up-to-dateness of the content.
       </Option>
-    </TerminalPanel>
+    </Panel>
   );
 }
 
 function GermanSection() {
   return (
-    <TerminalPanel lang="de" usage="nobuddy about --lang=de">
-      <Option flag="--verantwortlich">
-        {LEGAL_AUTHOR}, Deutschland
-      </Option>
-      <Option flag="--kontakt" testId="about-contact">
+    <Panel lang="de" usage="nobuddy about --lang=de" title="Impressum">
+      <Option flag="Verantwortlich">{LEGAL_AUTHOR}, Deutschland</Option>
+      <Option flag="Kontakt" testId="about-contact">
         E-Mail: info@nobuddy.org
         <br />
         Kontaktformular:{" "}
@@ -133,22 +130,21 @@ function GermanSection() {
           href="https://domaincontact.cloudflareregistrar.com/nobuddy.org"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline hover:text-black dark:hover:text-white"
-          title="kontakt"
+          className={contactLink}
         >
           domaincontact.cloudflareregistrar.com
         </a>
       </Option>
-      <Option flag="--zweck" testId="about-purpose">
+      <Option flag="Zweck" testId="about-purpose">
         Dieses Projekt ist rein privat und verfolgt keine kommerziellen
         Interessen.
       </Option>
-      <Option flag="--haftungsausschluss" testId="about-disclaimer">
+      <Option flag="Haftungsausschluss" testId="about-disclaimer">
         Die Inhalte dieser Seite wurden mit größter Sorgfalt erstellt. Für die
         Richtigkeit, Vollständigkeit und Aktualität der Inhalte übernehmen wir
         jedoch keine Gewähr.
       </Option>
-    </TerminalPanel>
+    </Panel>
   );
 }
 
@@ -156,24 +152,25 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd id="jsonld-about" data={jsonLd} />
-      <Header />
-      <main className="relative">
-        <div className="pt-20 md:pt-28 px-4 md:px-6">
+      <main>
+        <div className="mx-auto max-w-[81.5rem] px-4 pb-14 pt-10 sm:px-8 sm:pb-[4.5rem] sm:pt-14">
+          <p className="mb-4 font-mono text-[0.8125rem] uppercase tracking-[0.08em] text-accent">
+            Who is behind this
+          </p>
           <h1
             data-testid="about-heading"
-            className="text-center relative z-10 font-mono text-xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight text-black dark:text-white"
+            className="mb-4 font-display text-[clamp(1.875rem,8vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.025em]"
           >
-            <span className="text-accent">$</span> nobuddy about --help
-            <span className="cmd-cursor text-accent" aria-hidden="true">
-              _
-            </span>
+            About &amp; Impressum
           </h1>
-        </div>
-        <div className="max-w-5xl mx-auto px-4 md:px-6 pt-10 md:pt-12 pb-6">
-          <section className="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm leading-relaxed">
+          <p className="mb-10 max-w-[38.75rem] text-[1.0625rem] leading-normal text-muted text-pretty sm:text-[1.1875rem]">
+            nobuddy.org is a private hobby project: small open-source tools,
+            built out of curiosity and shipped when they are fun.
+          </p>
+          <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
             <EnglishSection />
             <GermanSection />
-          </section>
+          </div>
         </div>
       </main>
     </>

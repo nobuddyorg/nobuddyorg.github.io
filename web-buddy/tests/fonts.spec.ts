@@ -13,7 +13,7 @@ test.describe("font wiring", () => {
     expect(bodyFont.toLowerCase()).toContain("inter");
   });
 
-  test("terminal intro renders in a real monospace stack", async ({
+  test("mono labels render in a real monospace stack", async ({
     page,
   }) => {
     await page.goto("/");

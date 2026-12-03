@@ -10,11 +10,12 @@ test("every coming-soon card links out to its GitHub repo", async ({
 
   await page.goto("/tools");
 
-  const comingSoonCards = page.getByTestId("coming_soon");
-  await expect(comingSoonCards).toHaveCount(comingSoon.length);
+  await expect(page.getByTestId("coming_soon")).toHaveCount(comingSoon.length);
 
-  for (const [i, tool] of comingSoon.entries()) {
-    const link = comingSoonCards.nth(i).locator("xpath=ancestor::a");
+  for (const tool of comingSoon) {
+    const link = page
+      .locator(`#${tool.slug}`)
+      .getByRole("link", { name: `Follow ${tool.name} on GitHub` });
     await expect(link).toHaveCount(1);
     await expect(link).toHaveAttribute("href", tool.github);
   }

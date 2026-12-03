@@ -1,29 +1,55 @@
 @import "tailwindcss";
 
+/* The palette comes from the Buddy icons: cream paper, the icons' dark-brown
+   outline, their amber fill, and a rust accent for the wordmark and small
+   labels. Every surface reads these tokens, so the dark theme below is a
+   swap of values rather than a second set of utility classes. */
 :root {
   --background: #faf3e7;
-  --foreground: #171717;
-  /* Wordmark accent only (issue #625) — deliberately not reused for
-     buttons/links, since text at this size needs 4.5:1 while UI chrome
-     only needs 3:1, and the two thresholds usually want different shades. */
-  --accent: #ad5725;
-  --accent-hero: #ad5725;
-  --manifesto-gradient: linear-gradient(
-    180deg,
-    #ffd580 0%,
-    #fee2e2 16.7%,
-    #ecf5c0 37.5%,
-    #e0f2fe 58.3%,
-    #ffe4e6 79.2%,
-    #ecfccb 100%
-  );
-  --manifesto-dot: #d4d4d8;
+  --foreground: #2d2410;
+  --surface: #fffaf0;
+  --muted: #5f5546;
+  /* 2px outlines on cards, buttons and section rules. */
+  --line: #2d2410;
+  --hairline: #e2d5bd;
+  --dash: #8a7d68;
+  --amber: #f9b62b;
+  --amber-soft: #fde9b8;
+  /* Rust. Used as text, so it has to clear 4.5:1 on --background and
+     --surface; #ad5725 (the logo's shade) only just did. */
+  --accent: #9c4a1c;
+  /* Inverted band ("House rules", "Under the hood"). */
+  --panel: #2d2410;
+  --panel-ink: #faf3e7;
+  --panel-muted: #d9ccb0;
+  --panel-line: #5a4d33;
+  /* Tile behind a Buddy icon. The icons carry their own dark outline, so
+     they always sit on a light plate, in both themes. */
+  --plate: #fffaf0;
+  --shadow: #2d2410;
+  --cta-line: #2d2410;
+  /* Text on an amber fill; the same in both themes. */
+  --on-amber: #2d2410;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-hairline: var(--hairline);
+  --color-dash: var(--dash);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
   --color-accent: var(--accent);
+  --color-panel: var(--panel);
+  --color-panel-ink: var(--panel-ink);
+  --color-panel-muted: var(--panel-muted);
+  --color-panel-line: var(--panel-line);
+  --color-plate: var(--plate);
+  --color-cta-line: var(--cta-line);
+  --color-on-amber: var(--on-amber);
   --font-sans: var(--font-inter);
   --font-display: var(--font-archivo);
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular,
@@ -32,22 +58,25 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #1e1e1e;
-    --foreground: #ededed;
-    /* Lighter than the light-theme shade — #ad5725 falls under 4.5:1 on
-       this theme's near-black surfaces. */
-    --accent: #e0954f;
-    --accent-hero: #7a4321;
-    --manifesto-gradient: linear-gradient(
-      180deg,
-      var(--accent) 0%,
-      #7f1d1d 16.7%,
-      #713f12 37.5%,
-      #0c4a6e 58.3%,
-      #4c0519 79.2%,
-      #365314 100%
-    );
-    --manifesto-dot: #3f3f46;
+    --background: #1b160e;
+    --foreground: #f3e9d6;
+    --surface: #241e13;
+    --muted: #b9ad97;
+    /* A full-strength cream outline is harsh on a dark ground; this still
+       clears 3:1 against --background for a UI boundary. */
+    --line: #8a7a5c;
+    --hairline: #3a3122;
+    --dash: #8a7a5c;
+    --amber-soft: #3b2f14;
+    --accent: #e9a070;
+    /* One step lighter than the page, so the band still reads as a band. */
+    --panel: #2c2517;
+    --panel-ink: #f3e9d6;
+    --panel-muted: #c9bda6;
+    --panel-line: #4a3f2a;
+    --plate: #f6ecd9;
+    --shadow: #000000;
+    --cta-line: #f9b62b;
   }
 }
 
@@ -57,254 +86,146 @@ body {
   font-family: var(--font-sans);
 }
 
-html,
-body {
-  overflow-x: hidden;
-}
-
 /* Keeps viewport width stable across pages regardless of scrollbar
-   presence, so the fixed header/footer don't visibly shift. */
+   presence, so the centered header doesn't visibly shift. */
 html {
   scrollbar-gutter: stable;
-}
-
-/* Own scroll container (not the document) for reliable scroll-snap.
-   overflow-x: hidden is required, not cosmetic — overflow-y: auto alone
-   promotes the other axis to auto too. */
-.manifesto-slider {
-  height: 100dvh;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scroll-snap-type: y mandatory;
-  scrollbar-width: none;
-}
-.manifesto-slider::-webkit-scrollbar {
-  display: none;
+  scroll-behavior: smooth;
 }
 @media (prefers-reduced-motion: reduce) {
-  .manifesto-slider {
-    scroll-snap-type: none;
+  html {
+    scroll-behavior: auto;
   }
 }
 
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(var(--fade-y, 20px));
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+:focus-visible {
+  outline: 3px solid var(--foreground);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* On the inverted band the page's foreground colour is the band's own
+   background in the light theme, so the ring needs the band's ink. */
+.on-panel :focus-visible {
+  outline-color: var(--panel-ink);
 }
 
-.fade-in-up {
-  animation-name: fade-in-up;
-  animation-timing-function: ease-out;
-  animation-fill-mode: both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fade-in-up {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.manifesto-gradient {
-  position: relative;
-  z-index: 0;
-}
-.manifesto-gradient::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: var(--manifesto-gradient);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-}
-
-.cmd-cursor {
-  display: inline-block;
-  margin-left: 0.05em;
-  animation: cmd-cursor-blink 1s steps(1, end) infinite;
-}
-@keyframes cmd-cursor-blink {
-  50% {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cmd-cursor {
-    animation: none;
-  }
-}
-
-.hero-glow {
-  position: relative;
-  z-index: 0;
-}
-.hero-glow::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(
-    45% 40% at 70% 38%,
-    rgba(255, 255, 255, 0.2),
-    transparent 70%
-  );
-  pointer-events: none;
-}
-
-.manifesto-section h2,
-.manifesto-section p {
-  opacity: 0;
-  translate: 0 26px;
-  scale: 0.94;
-  transition:
-    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    translate 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    scale 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.manifesto-section.in-view h2 {
-  opacity: 1;
-  translate: 0 0;
-  scale: 1;
-  transition-delay: 0.06s;
-}
-.manifesto-section.in-view p {
-  opacity: 1;
-  translate: 0 0;
-  scale: 1;
-  transition-delay: 0.16s;
-}
-
-.manifesto-emoji {
-  opacity: 0;
-  transition: opacity 0.5s ease-out;
-}
-.manifesto-section.in-view .manifesto-emoji {
-  opacity: 1;
-}
-
-.manifesto-cta-text {
-  opacity: 0;
-  translate: 0 26px;
-  scale: 0.94;
-  transition:
-    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    translate 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    scale 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.manifesto-section.in-view .manifesto-cta-text {
-  opacity: 1;
-  translate: 0 0;
-  scale: 1;
-}
-
-/* Decorative parallax; degrades to a static emoji if unsupported. */
-@supports (animation-timeline: view()) {
-  @keyframes manifesto-emoji-drift {
-    from {
-      translate: 0 56px;
-    }
-    to {
-      translate: 0 -56px;
-    }
-  }
-  .manifesto-emoji {
-    animation: manifesto-emoji-drift linear both;
-    animation-timeline: view();
-    animation-range: cover 0% cover 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .manifesto-emoji,
-  .manifesto-cta-text,
-  .manifesto-section h2,
-  .manifesto-section p {
-    transition: none !important;
-    animation: none !important;
-    opacity: 1 !important;
-    translate: 0 !important;
-    scale: 1 !important;
-  }
-}
-
-/* Right-side rail showing which manifesto section is active. */
-.manifesto-dots {
-  position: fixed;
-  right: 18px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.manifesto-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--manifesto-dot);
-  transition:
-    background 0.2s,
-    scale 0.2s;
-}
-.manifesto-dot.active {
-  background: var(--foreground);
-  scale: 1.35;
-}
-@media (max-width: 640px) {
-  .manifesto-dots {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .manifesto-dot {
-    transition: none;
-  }
-}
-
-/* Scroll-hint chevron: fixed, shown only on the intro page. Advances the
-   snap slider on click — see TerminalIntro.tsx. Colors are Tailwind
-   classes there too (matches the Hero's "Follow on GitHub" pill), not
-   here.
-
-   opacity lives in this rule's own transition, not a Tailwind utility, so
-   it can't be silently overridden by a later same-specificity rule.
-
-   @layer components keeps Tailwind's utility classes (a higher layer)
-   always winning here, even if this rule later gains a background/color
-   property. */
 @layer components {
-  .scroll-hint {
-    display: flex;
+  /* The one filled button per screen: amber, outlined, hard offset shadow. */
+  .btn-primary {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 999px;
-    cursor: pointer;
-    opacity: 1;
-    /* Above Footer's z-50; bottom-* offset (JSX) already clears it. */
-    z-index: 60;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border: 2px solid var(--cta-line);
+    border-radius: 0.625rem;
+    background: var(--amber);
+    color: var(--on-amber);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow: 3px 3px 0 var(--shadow);
     transition:
-      opacity 0.15s ease-out,
-      background 0.15s,
-      color 0.15s;
+      transform 0.12s ease,
+      box-shadow 0.12s ease;
   }
-  .scroll-hint.scroll-hint-hidden {
-    opacity: 0;
-    pointer-events: none;
+  .btn-primary:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--shadow);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .scroll-hint {
-      transition: none;
-    }
+  .btn-primary:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--shadow);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border: 2px solid var(--line);
+    border-radius: 0.625rem;
+    background: var(--surface);
+    color: var(--foreground);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    text-align: center;
+    transition: background-color 0.12s ease;
+  }
+  .btn-secondary:hover {
+    background: var(--amber-soft);
+  }
+
+  .btn-lg {
+    min-height: 3.125rem;
+    padding: 0 1.375rem;
+    font-size: 1rem;
+  }
+
+  /* A link that sits next to a button: same height, so the row lines up
+     and the tap target stays 44px tall. */
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color 0.12s ease;
+  }
+  .text-link:hover {
+    color: var(--accent);
+  }
+
+  /* Running text that comes from a tool's own description (it may contain
+     links and several paragraphs). */
+  .prose-buddy {
+    overflow-wrap: break-word;
+  }
+  .prose-buddy > * + * {
+    margin-top: 0.75rem;
+  }
+  .prose-buddy > br {
+    display: none;
+  }
+  .prose-buddy a {
+    color: var(--foreground);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-buddy a:hover {
+    color: var(--accent);
+  }
+  .prose-buddy strong {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+}
+
+/* A tile in the home page's icon tray. */
+.tray-tile {
+  transition: transform 0.12s ease;
+}
+.tray-tile:hover {
+  transform: translate(-2px, -2px);
+}
+
+/* Has to stay below every hover rule it switches off. */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .btn-secondary,
+  .text-link,
+  .tray-tile {
+    transition: none;
+  }
+  .btn-primary:hover,
+  .btn-primary:active,
+  .tray-tile:hover {
+    transform: none;
   }
 }

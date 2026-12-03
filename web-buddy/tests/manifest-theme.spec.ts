@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { tools } from "../src/app/tools/tools";
 
 test.describe("manifest.webmanifest", () => {
-  test("background_color and theme_color match the dark-first UI, not white", async ({
+  test("background_color and theme_color match the site's paper colour, not white", async ({
     request,
   }) => {
     const response = await request.get("/manifest.webmanifest");

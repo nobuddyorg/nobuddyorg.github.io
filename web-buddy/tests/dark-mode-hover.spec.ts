@@ -1,9 +1,9 @@
 import { test, expect, type Page } from "@playwright/test";
 import { contrastRatio } from "./utils/contrast";
 
-// These elements use the `transition` utility, so getComputedStyle
-// immediately after hover() can catch an interpolated mid-transition color
-// rather than the final hover value.
+// These elements transition their colors, so getComputedStyle immediately
+// after hover() can catch an interpolated mid-transition color rather than
+// the final hover value.
 const TRANSITION_SETTLE_MS = 300;
 
 async function hoverColors(page: Page, locator: string) {
@@ -23,12 +23,17 @@ test.describe("dark mode hover contrast", () => {
 
   test("hero CTA stays readable on hover in dark mode", async ({ page }) => {
     await page.goto("/");
-    await page.mouse.click(10, 10); // skip terminal animation
 
-    const { bg, color } = await hoverColors(
-      page,
-      'a[aria-label="Follow Nobuddyorg on GitHub"]'
-    );
+    const { bg, color } = await hoverColors(page, 'a[href="#tools"]');
+    expect(await contrastRatio(page, bg, color)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test("a card's secondary button stays readable on hover in dark mode", async ({
+    page,
+  }) => {
+    await page.goto("/this-page-does-not-exist");
+
+    const { bg, color } = await hoverColors(page, "a.btn-secondary");
     expect(await contrastRatio(page, bg, color)).toBeGreaterThanOrEqual(4.5);
   });
 
