@@ -164,6 +164,28 @@ export const tools: Tool[] = [
     status: "ready",
   },
   {
+    slug: "pixelbuddy",
+    name: "PixelBuddy",
+    tagline: "A calm, retro pixel-art home screen",
+    description:
+      "An Android launcher that turns your home screen into a calm, retro pixel-art game screen: a pixel clock, your battery as an HP bar, a dithered sky and every app icon redrawn in pixels or neon lines. No ads, no tracking, no accounts.",
+    logo: "/logos/pixel.svg",
+    previewImage: "/logos/pixel_preview.webp",
+    previewImageWidth: 1200,
+    previewImageHeight: 630,
+    tags: [
+      "Android",
+      "Launcher",
+      "Pixel Art",
+      "Kotlin",
+      "Jetpack Compose",
+      "Privacy",
+      "Mobile",
+    ],
+    github: `${GITHUB_URL}/PixelBuddy`,
+    status: "ready",
+  },
+  {
     slug: "ridemergebuddy",
     name: "RideMergeBuddy",
     tagline: "View and merge your Strava activities",
