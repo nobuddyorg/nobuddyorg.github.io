@@ -109,7 +109,7 @@ function Group({ id, title, blurb, entries }: CatalogGroup) {
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className="scroll-mt-4 border-t-2 border-line"
+      className="scroll-mt-4 border-t-2 border-rule"
     >
       <div className="mx-auto flex max-w-[81.5rem] flex-col gap-x-12 gap-y-5 px-4 py-8 sm:gap-y-6 sm:px-8 sm:py-12 lg:flex-row">
         <div className="flex flex-col gap-2 lg:w-[15.625rem] lg:shrink-0">
