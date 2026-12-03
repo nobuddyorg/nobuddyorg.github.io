@@ -1,10 +1,8 @@
 import { test, expect } from "@playwright/test";
 import { contrastRatio } from "./utils/contrast";
 import { tools } from "../src/app/tools/tools";
-import { ITEMS_PER_PAGE } from "../src/app/components/ToolGrid";
 
 const firstComingSoonIndex = tools.findIndex((t) => t.status === "coming_soon");
-const comingSoonPage = Math.floor(firstComingSoonIndex / ITEMS_PER_PAGE) + 1;
 
 // CSS `opacity` on an ancestor doesn't change a descendant's computed
 // `color`/`background-color` — it's a paint-time compositing effect: the
@@ -23,13 +21,9 @@ test.describe("coming-soon card text contrast", () => {
 
       await page.emulateMedia({ colorScheme });
       await page.goto("/tools");
-      if (comingSoonPage > 1) {
-        await page
-          .getByRole("button", { name: `Page ${comingSoonPage}` })
-          .click();
-      }
 
       const card = page.getByTestId("coming_soon").first().locator("..");
+      await card.scrollIntoViewIfNeeded();
       // Cards mount with a fade-in-up entrance animation; wait for it to
       // finish so the styles read below reflect the steady state.
       await page.waitForTimeout(700);

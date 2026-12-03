@@ -1,9 +1,10 @@
 import { test, expect } from "@playwright/test";
 import { tools } from "../src/app/tools/tools";
 
-const firstPageOneTool = tools[0];
+const firstTool = tools[0];
+const lastTool = tools[tools.length - 1];
 
-test.describe("mobile viewport: nav and pagination stay usable", () => {
+test.describe("mobile viewport: nav and tool list stay usable", () => {
   test("header nav links are visible", async ({ page }) => {
     await page.goto("/");
 
@@ -13,18 +14,17 @@ test.describe("mobile viewport: nav and pagination stay usable", () => {
     await expect(nav.getByRole("link", { name: "GitHub" })).toBeVisible();
   });
 
-  test("tools pagination is visible and usable", async ({ page }) => {
+  test("every tool card is reachable by scrolling", async ({ page }) => {
     await page.goto("/tools");
 
-    const firstPageLink = page.getByRole("link", {
-      name: new RegExp(firstPageOneTool.name),
+    await expect(
+      page.getByRole("link", { name: new RegExp(firstTool.name) })
+    ).toBeVisible();
+
+    const lastCard = page.getByRole("link", {
+      name: new RegExp(lastTool.name),
     });
-    await expect(firstPageLink).toBeVisible();
-
-    const pageTwo = page.getByRole("button", { name: "2" });
-    await expect(pageTwo).toBeVisible();
-    await pageTwo.click();
-
-    await expect(firstPageLink).toHaveCount(0);
+    await lastCard.scrollIntoViewIfNeeded();
+    await expect(lastCard).toBeVisible();
   });
 });
