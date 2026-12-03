@@ -38,16 +38,16 @@ const techStack: TechStackItem[] = [
 
 const needs: string[] = [
   "A web browser",
-  "A sign-in through Microsoft: the account is created on first sign-in",
+  "A Microsoft sign-in that has been given access: the hosted app is invite-only",
   "One or more .gpx files, each at most 10 MB",
   "Optional: JPEG or PNG photos from the ride",
 ];
 
 const steps: ToolStep[] = [
   {
-    title: "Open the app and sign in",
+    title: "Sign in with an invited account",
     text: (
-      <>Open <a href="https://nobuddy.org/BikeBuddy" target="_blank" rel="noopener noreferrer">BikeBuddy</a> and click &quot;Sign In&quot;. You can pick the language first.</>
+      <>The hosted app only lets in accounts that have been given access. With one, open <a href="https://nobuddy.org/BikeBuddy" target="_blank" rel="noopener noreferrer">BikeBuddy</a> and click &quot;Sign In&quot;. You can pick the language first.</>
     ),
   },
   {
@@ -88,7 +88,7 @@ const highlights: ToolHighlight[] = [
 ];
 
 const notes: string[] = [
-  "Anyone can sign up. Sign-in runs through Microsoft.",
+  "The hosted app is invite-only. A Microsoft sign-in alone is not enough: the account has to be given access first. Without an invitation you can run your own copy from the code on GitHub.",
   "Each rider can keep up to 1,000 tours. Very long tracks are thinned out before they are stored.",
   "Map tiles come from OpenStreetMap, which sees the areas you look at. A photo's position is read from the photo file itself.",
 ];

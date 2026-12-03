@@ -88,6 +88,9 @@ export default function ToolClientPage({
   const facts = [
     { label: "Works on", value: tool.platform },
     { label: "Status", value: statusLabel(tool) },
+    ...(tool.access === "invite"
+      ? [{ label: "Access", value: "Invite only" }]
+      : []),
     { label: "Source", value: "Open source" },
     ...(tool.facts ?? []),
   ];
