@@ -24,4 +24,23 @@ test.describe("mobile viewport: nav and tool list stay usable", () => {
     await expect(lastCard).toBeInViewport();
     await expect(lastCard.getByRole("link")).toHaveCount(1);
   });
+
+  test("catalog cards keep the icon beside the name, not on a row of its own", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    for (const tool of [firstTool, lastTool]) {
+      const card = page.locator(`#${tool.slug}`);
+      const icon = await card.locator("img").first().boundingBox();
+      const name = await card.locator("h3").boundingBox();
+      expect(icon).not.toBeNull();
+      expect(name).not.toBeNull();
+      // Side by side: the icon starts left of the name and the two
+      // overlap vertically.
+      expect(icon!.x + icon!.width).toBeLessThanOrEqual(name!.x);
+      expect(icon!.y).toBeLessThan(name!.y + name!.height);
+      expect(icon!.y + icon!.height).toBeGreaterThan(name!.y);
+    }
+  });
 });
