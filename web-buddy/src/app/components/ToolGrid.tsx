@@ -1,13 +1,8 @@
-"use client";
-
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { tools, hasOwnPage } from "../tools/tools";
-import { useState, useEffect } from "react";
 import BuddyName from "./BuddyName";
-
-export const ITEMS_PER_PAGE = 6;
 
 function toFlag(tag: string): string {
   return tag
@@ -25,20 +20,6 @@ function staggerStyle(index: number): CSSProperties {
 }
 
 export default function ToolGrid() {
-  const [currentPage, setCurrentPage] = useState(1);
-  const [renderedPage, setRenderedPage] = useState(1);
-
-  useEffect(() => {
-    const id = setTimeout(() => setRenderedPage(currentPage), 0);
-    return () => clearTimeout(id);
-  }, [currentPage]);
-
-  const totalPages = Math.ceil(tools.length / ITEMS_PER_PAGE);
-  const paginatedTools = tools.slice(
-    (renderedPage - 1) * ITEMS_PER_PAGE,
-    renderedPage * ITEMS_PER_PAGE
-  );
-
   return (
     <>
       <div className="relative pt-20 md:pt-28">
@@ -57,12 +38,12 @@ export default function ToolGrid() {
           </h2>
         </div>
       </div>
-      <div className="relative pt-4 md:pt-6 pb-6">
+      <div className="relative pt-4 md:pt-6 pb-16 md:pb-24">
         <section
           id="tools"
           className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto px-4 sm:px-6"
         >
-          {paginatedTools.map((tool, index) => {
+          {tools.map((tool, index) => {
             const isReady = tool.status === "ready";
             const isDiscontinued = tool.status === "discontinued";
             const hasPage = hasOwnPage(tool);
@@ -170,72 +151,9 @@ export default function ToolGrid() {
               </div>
             );
           })}
-          <div
-            key={`page-bar-${currentPage}`}
-            className="fade-in-up col-span-full"
-            style={
-              { animationDuration: "0.4s", "--fade-y": "20px" } as CSSProperties
-            }
-          >
-            <Pagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              onPageChange={setCurrentPage}
-            />
-          </div>
         </section>
       </div>
     </>
   );
 }
 
-function Pagination({
-  currentPage,
-  totalPages,
-  onPageChange,
-}: {
-  currentPage: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
-}) {
-  return (
-    <nav
-      aria-label="Tools pagination"
-      className="w-fit mx-auto rounded-2xl p-4 border bg-white/60 dark:bg-black/60 border-gray-200 dark:border-gray-800 shadow-sm dark:shadow-[0_2px_8px_rgba(255,255,255,0.05)] backdrop-blur-sm"
-    >
-      <div className="flex justify-center gap-2 items-center text-sm">
-        <button
-          onClick={() => onPageChange(Math.max(1, currentPage - 1))}
-          disabled={currentPage === 1}
-          aria-label="Previous page"
-          className="px-2 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40 disabled:pointer-events-none"
-        >
-          ◀
-        </button>
-        {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-          <button
-            key={page}
-            onClick={() => onPageChange(page)}
-            aria-label={`Page ${page}`}
-            aria-current={page === currentPage ? "page" : undefined}
-            className={`px-3 py-1 rounded-full transition ${
-              page === currentPage
-                ? "bg-gray-900 text-white dark:bg-gray-100 dark:text-black ring-2 ring-black dark:ring-white"
-                : "hover:bg-gray-200 dark:hover:bg-gray-700"
-            }`}
-          >
-            {page}
-          </button>
-        ))}
-        <button
-          onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
-          disabled={currentPage === totalPages}
-          aria-label="Next page"
-          className="px-2 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 disabled:opacity-40 disabled:pointer-events-none"
-        >
-          ▶
-        </button>
-      </div>
-    </nav>
-  );
-}

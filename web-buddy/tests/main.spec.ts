@@ -1,15 +1,10 @@
 import { test, expect } from "@playwright/test";
 import { tools } from "../src/app/tools/tools";
-import { ITEMS_PER_PAGE } from "../src/app/components/ToolGrid";
 
-const pageOne = tools.slice(0, ITEMS_PER_PAGE);
-const pageTwo = tools.slice(ITEMS_PER_PAGE);
-const pageOneReady = pageOne.filter((t) => t.status === "ready");
-const pageOneComingSoon = pageOne.filter((t) => t.status === "coming_soon");
-const pageOneDiscontinued = pageOne.filter((t) => t.status === "discontinued");
-const pageTwoReady = pageTwo.filter((t) => t.status === "ready");
-const pageTwoComingSoon = pageTwo.filter((t) => t.status === "coming_soon");
-const firstReadyTool = pageOneReady[0];
+const readyTools = tools.filter((t) => t.status === "ready");
+const comingSoonTools = tools.filter((t) => t.status === "coming_soon");
+const discontinuedTools = tools.filter((t) => t.status === "discontinued");
+const firstReadyTool = readyTools[0];
 
 test.describe("NoBuddy main page - cards section", () => {
   test.beforeEach(async ({ page }) => {
@@ -17,14 +12,14 @@ test.describe("NoBuddy main page - cards section", () => {
     await expect(
       page.getByTestId("tools-heading")
     ).toBeVisible();
-    await expect(page.locator("#tools a")).toHaveCount(pageOne.length);
+    await expect(page.locator("#tools a")).toHaveCount(tools.length);
   });
 
-  test(`has exactly ${pageOneReady.length} enabled card(s) in #tools`, async ({
+  test(`has exactly ${readyTools.length} enabled card(s) in #tools`, async ({
     page,
   }) => {
     const enabledCards = page.getByTestId("ready");
-    await expect(enabledCards).toHaveCount(pageOneReady.length);
+    await expect(enabledCards).toHaveCount(readyTools.length);
     await expect(enabledCards.first()).toBeVisible();
   });
 
@@ -43,14 +38,14 @@ test.describe("NoBuddy main page - cards section", () => {
     page,
   }) => {
     const disabledCards = page.getByTestId("coming_soon");
-    await expect(disabledCards).toHaveCount(pageOneComingSoon.length);
+    await expect(disabledCards).toHaveCount(comingSoonTools.length);
 
     test.skip(
-      pageOneComingSoon.length === 0,
-      "no coming-soon cards on page one"
+      comingSoonTools.length === 0,
+      "no coming-soon tools"
     );
 
-    const firstComingSoon = pageOneComingSoon[0];
+    const firstComingSoon = comingSoonTools[0];
     const cardLink = disabledCards.first().locator("xpath=ancestor::a");
     await expect(cardLink).toHaveCount(1);
     await expect(cardLink).toHaveAttribute("href", firstComingSoon.github);
@@ -61,14 +56,14 @@ test.describe("NoBuddy main page - cards section", () => {
     page,
   }) => {
     const discontinuedCards = page.getByTestId("discontinued");
-    await expect(discontinuedCards).toHaveCount(pageOneDiscontinued.length);
+    await expect(discontinuedCards).toHaveCount(discontinuedTools.length);
 
     test.skip(
-      pageOneDiscontinued.length === 0,
-      "no discontinued cards on page one"
+      discontinuedTools.length === 0,
+      "no discontinued tools"
     );
 
-    const firstDiscontinued = pageOneDiscontinued[0];
+    const firstDiscontinued = discontinuedTools[0];
     const cardLink = discontinuedCards.first().locator("xpath=ancestor::a");
     await expect(cardLink).toHaveAttribute(
       "href",
@@ -93,18 +88,16 @@ test.describe("NoBuddy main page - cards section", () => {
     );
   });
 
-  test("click on pagination 2 navigates to the second page", async ({
-    page,
-  }) => {
-    const paginationLink = page.getByRole("button", { name: "2" });
-    await expect(paginationLink).toBeVisible();
-
-    await paginationLink.click();
-
-    const disabledCards = page.getByTestId("coming_soon");
-    await expect(disabledCards).toHaveCount(pageTwoComingSoon.length);
-
-    const enabledCards = page.getByTestId("ready");
-    await expect(enabledCards).toHaveCount(pageTwoReady.length);
+  test("lists every tool on one page, in tools.ts order", async ({ page }) => {
+    const names = page.locator("#tools h3");
+    await expect(names).toHaveCount(tools.length);
+    const rendered = (await names.allTextContents()).map((text) =>
+      // BuddyName puts a zero-width space before "Buddy" as a line-break hint.
+      text.replace("$", "").replace(/\u200b/g, "").trim().toLowerCase()
+    );
+    expect(rendered).toEqual(tools.map((t) => t.name.toLowerCase()));
+    await expect(
+      page.getByRole("navigation", { name: "Tools pagination" })
+    ).toHaveCount(0);
   });
 });

@@ -1,26 +1,21 @@
 import { test, expect } from "@playwright/test";
 import { tools } from "../src/app/tools/tools";
-import { ITEMS_PER_PAGE } from "../src/app/components/ToolGrid";
 
-const pageTwo = tools.slice(ITEMS_PER_PAGE);
+const comingSoon = tools.filter((t) => t.status === "coming_soon");
 
-test("no pagination page consists solely of dead (unlinked) cards", async ({
+test("every coming-soon card links out to its GitHub repo", async ({
   page,
 }) => {
-  test.skip(pageTwo.length === 0, "no second page to check");
+  test.skip(comingSoon.length === 0, "no coming-soon tools");
 
   await page.goto("/tools");
-  await page.getByRole("button", { name: "Page 2" }).click();
 
   const comingSoonCards = page.getByTestId("coming_soon");
-  const comingSoonCount = pageTwo.filter(
-    (t) => t.status === "coming_soon"
-  ).length;
-  await expect(comingSoonCards).toHaveCount(comingSoonCount);
+  await expect(comingSoonCards).toHaveCount(comingSoon.length);
 
-  for (let i = 0; i < comingSoonCount; i++) {
+  for (const [i, tool] of comingSoon.entries()) {
     const link = comingSoonCards.nth(i).locator("xpath=ancestor::a");
     await expect(link).toHaveCount(1);
-    await expect(link).toHaveAttribute("href", /.+/);
+    await expect(link).toHaveAttribute("href", tool.github);
   }
 });
