@@ -1,4 +1,7 @@
-import ToolClientPage from "../../components/ToolClientPage";
+import ToolClientPage, {
+  type ToolStep,
+  type ToolHighlight,
+} from "../../components/ToolClientPage";
 import { ToolScreenshot } from "../../components/ToolScreenshots";
 import { TechStackItem } from "../../components/ToolTechStack";
 
@@ -48,6 +51,59 @@ const techStack: TechStackItem[] = [
   { name: "uv", url: "https://github.com/astral-sh/uv" },
 ];
 
+const needs: string[] = [
+  "Docker and Docker Compose, or Docker Desktop",
+  "A Bash shell (Git Bash or MSYS on Windows)",
+  "A browser",
+];
+
+const steps: ToolStep[] = [
+  {
+    title: "Clone the repository",
+    text: (
+      <>Get the code from <a href="https://github.com/nobuddyorg/ProcrastinationBuddy" target="_blank" rel="noopener noreferrer">GitHub</a> and open a Bash shell in the project root.</>
+    ),
+  },
+  {
+    title: "Start everything",
+    text: "This pulls the images, starts the services and downloads the first model. It works without any configuration.",
+    code: "./buddy.sh start",
+  },
+  {
+    title: "Open the app",
+    text: "Go to localhost on port 8501 in your browser and start generating tasks.",
+  },
+  {
+    title: "Stop it again",
+    text: "When you have procrastinated enough.",
+    code: "./buddy.sh stop",
+  },
+];
+
+const highlights: ToolHighlight[] = [
+  {
+    title: "Four small services",
+    text: "A Streamlit frontend, a Flask backend, Ollama running the model, and PostgreSQL keeping your settings and tasks.",
+  },
+  {
+    title: "Favourites",
+    text: "Mark tasks as favourites, list only those, and keep them when you clear the rest.",
+  },
+  {
+    title: "Settings that stick",
+    text: "Language, time zone, model and page size are saved between runs.",
+  },
+  {
+    title: "An API of its own",
+    text: "The backend answers JSON requests for settings and tasks, if you would rather procrastinate by script.",
+  },
+];
+
+const notes: string[] = [
+  "How long a task takes to generate depends on your computer. Smaller, faster models work best in English.",
+  "The default database password is meant for local use only. Change it before running this anywhere else.",
+];
+
 export default function ProcrastinationBuddyClient({
   title,
   githubUrl,
@@ -65,6 +121,10 @@ export default function ProcrastinationBuddyClient({
       screenshots={screenshots}
       media="image"
       techStack={techStack}
+      needs={needs}
+      steps={steps}
+      highlights={highlights}
+      notes={notes}
       description={
         <>
           <p>Meet <strong>ProcrastinationBuddy</strong>, the app that gently encourages you to do absolutely nothing important. Instead of pushing you to focus, it invites you to take a breath, relax, and enjoy the art of doing less.</p>

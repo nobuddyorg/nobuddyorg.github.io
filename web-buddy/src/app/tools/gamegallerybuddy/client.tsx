@@ -1,5 +1,8 @@
 import Image from "next/image";
-import ToolClientPage from "../../components/ToolClientPage";
+import ToolClientPage, {
+  type ToolStep,
+  type ToolHighlight,
+} from "../../components/ToolClientPage";
 import { ToolScreenshot } from "../../components/ToolScreenshots";
 import { TechStackItem } from "../../components/ToolTechStack";
 
@@ -25,6 +28,57 @@ const techStack: TechStackItem[] = [
   { name: "Gradle", url: "https://gradle.org/" },
 ];
 
+const needs: string[] = [
+  "A web browser",
+  "A BoardGameGeek username whose collection is public",
+  "No account and no sign-up",
+];
+
+const steps: ToolStep[] = [
+  {
+    title: "Open the site",
+    text: (
+      <>Open <a href="https://gamegallerybuddy.nobuddy.org" target="_blank" rel="noopener noreferrer">GameGalleryBuddy</a>.</>
+    ),
+  },
+  {
+    title: "Enter a username",
+    text: "Type your BoardGameGeek username and adjust the options if you like.",
+  },
+  {
+    title: "Generate",
+    text: "Click \"Generate Wallpaper\".",
+  },
+  {
+    title: "Keep or tweak",
+    text: "Bookmark the result, or open the settings panel, change the options and hit Apply.",
+  },
+];
+
+const highlights: ToolHighlight[] = [
+  {
+    title: "Sensible defaults",
+    text: "Unchanged, covers are 150 pixels wide, names are off, BoardGameGeek links are on and the order is not shuffled.",
+  },
+  {
+    title: "Owned games first",
+    text: "Owned games are always shown. Games marked as previously owned are added only if you turn that option on.",
+  },
+  {
+    title: "Repeat to fill a screen",
+    text: "The repeat option runs through the list of covers again to make the wallpaper longer.",
+  },
+  {
+    title: "Run your own copy",
+    text: "Self-hosting needs Java 21 and a BoardGameGeek API token. The hosted site is the easier way.",
+  },
+];
+
+const notes: string[] = [
+  "Anyone can use the hosted site without signing up. Only the BoardGameGeek username is needed.",
+  "Game data and cover pictures come from BoardGameGeek.",
+];
+
 export default function GameGalleryBuddyClient({
   title,
   githubUrl,
@@ -45,6 +99,10 @@ export default function GameGalleryBuddyClient({
       screenshots={screenshots}
       media="image"
       techStack={techStack}
+      needs={needs}
+      steps={steps}
+      highlights={highlights}
+      notes={notes}
       description={
         <>
           <p>

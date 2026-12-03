@@ -9,7 +9,7 @@ const rules = [
   },
   {
     title: "Fork it, run it, make it weird.",
-    body: "Everything is open source and self-contained. No lock-in, no tracking. Contributions are welcome.",
+    body: "Everything is self-contained and the code is on GitHub. No lock-in, no tracking. Fork it and make it yours.",
   },
   {
     title: "Still a hobby.",

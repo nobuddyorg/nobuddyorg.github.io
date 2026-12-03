@@ -1,4 +1,7 @@
-import ToolClientPage from "../../components/ToolClientPage";
+import ToolClientPage, {
+  type ToolStep,
+  type ToolHighlight,
+} from "../../components/ToolClientPage";
 import { ToolScreenshot } from "../../components/ToolScreenshots";
 import { TechStackItem } from "../../components/ToolTechStack";
 
@@ -42,6 +45,70 @@ const techStack: TechStackItem[] = [
   { name: "Open Street Map", url: "https://www.openstreetmap.org/" },
 ];
 
+const needs: string[] = [
+  "A web browser, on a phone or a desktop",
+  "A Google account for the first sign-in",
+  "Optional: photos of your items, or a phone camera",
+];
+
+const steps: ToolStep[] = [
+  {
+    title: "Open the app and sign in",
+    text: (
+      <>Open <a href="https://nobuddy.org/CollectionBuddy" target="_blank" rel="noopener noreferrer">CollectionBuddy</a> and sign in with Google.</>
+    ),
+  },
+  {
+    title: "Create a category",
+    text: "Type a name such as \"Coins\" into the category picker and click +.",
+  },
+  {
+    title: "Add an item",
+    text: "Click + above the item grid. Only the title is required; description, place and tags are optional.",
+  },
+  {
+    title: "Add photos",
+    text: "Click + at the bottom of the card to pick pictures, or \"Take photo\" on a phone or tablet.",
+  },
+  {
+    title: "Find it again",
+    text: "Type three or more characters into the search box, or click the map icon.",
+  },
+];
+
+const highlights: ToolHighlight[] = [
+  {
+    title: "Background removal",
+    text: "Tick \"Remove backgrounds\" and each photo is offered without its background before upload. It is processed in your browser.",
+  },
+  {
+    title: "Do I already have this?",
+    text: "Tick \"Look up by photo\", then take or choose a photo to find entries that look like it, in your own and in shared collections.",
+  },
+  {
+    title: "Photo editing",
+    text: "Crop, rotate, straighten and adjust brightness, contrast and saturation of a stored photo, with undo.",
+  },
+  {
+    title: "Share a category",
+    text: "Give another account access by e-mail: read-only by default, optionally with editing rights and an expiry date. There is no public link.",
+  },
+  {
+    title: "Import and export",
+    text: "Export a category you own as a .zip with every item's data and photos. Import makes a new category from it.",
+  },
+  {
+    title: "Passkey sign-in",
+    text: "After the first Google sign-in, save a passkey and sign in with fingerprint, face or screen lock.",
+  },
+];
+
+const notes: string[] = [
+  "Anyone with a Google account can sign in. Every account starts with Google; there is no e-mail and password sign-in.",
+  "Storage is limited per account and for all accounts together. When the shared limit is reached, uploads are refused.",
+  "\"Delete account\" has no undo and removes every collection, photo and share, so export first.",
+];
+
 export default function CollectionBuddyClient({
   title,
   githubUrl,
@@ -62,6 +129,10 @@ export default function CollectionBuddyClient({
       screenshots={screenshots}
       media="image"
       techStack={techStack}
+      needs={needs}
+      steps={steps}
+      highlights={highlights}
+      notes={notes}
       description={
         <>
           <p><strong>CollectionBuddy</strong> is your elegant solution for cataloging personal collections. Whether you&apos;re organizing stamps, coins, trading cards, or any other collectibles, CollectionBuddy provides a beautiful and intuitive interface to keep track of your treasures.</p>

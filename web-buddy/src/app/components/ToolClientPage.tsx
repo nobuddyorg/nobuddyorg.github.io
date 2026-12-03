@@ -45,6 +45,8 @@ interface ToolClientPageProps {
   needs?: string[];
   steps?: ToolStep[];
   highlights?: ToolHighlight[];
+  // Heading for the highlights; a retired tool has no "can do".
+  highlightsTitle?: string;
   // Limits, privacy facts and caveats, one per entry.
   notes?: ReactNode[];
 }
@@ -67,6 +69,7 @@ export default function ToolClientPage({
   needs = [],
   steps = [],
   highlights = [],
+  highlightsTitle = "More it can do",
   notes = [],
 }: ToolClientPageProps) {
   const entries = getCatalogEntries();
@@ -260,7 +263,7 @@ export default function ToolClientPage({
         <section aria-labelledby="more-heading">
           <div className="mx-auto max-w-[81.5rem] px-4 pb-14 sm:px-8 sm:pb-[4.5rem]">
             <h2 id="more-heading" className={sectionHeading}>
-              More it can do
+              {highlightsTitle}
             </h2>
             <ul className="grid grid-cols-1 gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
               {highlights.map(({ title: highlightTitle, text }) => (

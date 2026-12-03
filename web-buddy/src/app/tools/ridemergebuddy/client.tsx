@@ -1,4 +1,6 @@
-import ToolClientPage from "../../components/ToolClientPage";
+import ToolClientPage, {
+  type ToolHighlight,
+} from "../../components/ToolClientPage";
 import { ToolScreenshot } from "../../components/ToolScreenshots";
 import { TechStackItem } from "../../components/ToolTechStack";
 
@@ -31,6 +33,30 @@ const techStack: TechStackItem[] = [
   { name: "Gradle", url: "https://gradle.org/" },
 ];
 
+const highlights: ToolHighlight[] = [
+  {
+    title: "Pick two or more",
+    text: "Checkboxes selected activities in the table. The merge button became active as soon as two or more were ticked.",
+  },
+  {
+    title: "One new activity",
+    text: "A merge took a few seconds, then the table reloaded with the new activity marked.",
+  },
+  {
+    title: "How it was hosted",
+    text: "The frontend ran on GitHub Pages, the backend on one small cloud server. Both have been taken down.",
+  },
+  {
+    title: "Bring your own keys",
+    text: "Running it yourself needed your own Strava API application and a Google Maps key.",
+  },
+];
+
+const notes: string[] = [
+  "Strava restricted API access to subscription accounts. Without a Strava subscription the app can no longer sign in or read activities.",
+  "Development has stopped and there is no hosted version any more. The code stays on GitHub.",
+];
+
 export default function RideMergeBuddyClient({
   title,
   githubUrl,
@@ -48,6 +74,9 @@ export default function RideMergeBuddyClient({
       screenshots={screenshots}
       media="video"
       techStack={techStack}
+      highlights={highlights}
+      highlightsTitle="How it worked"
+      notes={notes}
       description={
         <>
           <p className="rounded-xl border-2 border-dashed border-dash px-4 py-3 text-foreground">

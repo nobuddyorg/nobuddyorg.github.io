@@ -111,7 +111,7 @@ export const tools: Tool[] = [
     name: "PowerTrailBuddy",
     tagline: "Find and walk power trails",
     description:
-      "Finds the geocache power trails hiding in your own Pocket Query, ranks them by caches per hour and guides you through one on foot. Installable, works offline, and your data never leaves the device.",
+      "Finds the geocache power trails hiding in your own Pocket Query, ranks them by caches per hour and guides you through one on foot. Installable, works offline, and nothing leaves your device unasked.",
     logo: "/logos/powertrail.webp",
     previewImage: "/logos/powertrail_preview.webp",
     previewImageWidth: 1024,
@@ -268,7 +268,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "ridemergebuddy",
-    summary: "Merged GPX tracks from several cycling sessions into one ride.",
+    summary: "Merged several Strava activities into one new activity.",
     runs: "browser",
     platform: "Web app",
     name: "RideMergeBuddy",

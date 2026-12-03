@@ -1,4 +1,7 @@
-import ToolClientPage from "../../components/ToolClientPage";
+import ToolClientPage, {
+  type ToolStep,
+  type ToolHighlight,
+} from "../../components/ToolClientPage";
 import { ToolScreenshot } from "../../components/ToolScreenshots";
 import { TechStackItem } from "../../components/ToolTechStack";
 
@@ -39,6 +42,66 @@ const techStack: TechStackItem[] = [
   { name: "GitHub Actions", url: "https://github.com/features/actions" },
 ];
 
+const needs: string[] = [
+  "An Android phone with Android 10 or newer",
+  "The APK from the official GitHub releases page",
+  "No account",
+];
+
+const steps: ToolStep[] = [
+  {
+    title: "Download the APK",
+    text: (
+      <>On your phone, open the <a href="https://github.com/nobuddyorg/PixelBuddy/releases/latest" target="_blank" rel="noopener noreferrer">latest release</a> and tap the APK file under Assets.</>
+    ),
+  },
+  {
+    title: "Allow the install",
+    text: "Open the downloaded file. Android asks whether your browser or file manager may install unknown apps: allow it for this install. You can turn it off again afterwards.",
+  },
+  {
+    title: "Install and set up",
+    text: "Tap Install, then Open. A short setup lets you make PixelBuddy your home screen, pick favorites and choose the weather. Every step can be skipped.",
+  },
+  {
+    title: "Switch back any time",
+    text: "Settings → Apps → Choose default apps → Home app, then pick your old launcher.",
+  },
+];
+
+const highlights: ToolHighlight[] = [
+  {
+    title: "App groups",
+    text: "Put apps together under a pixel symbol. Groups open in place, and suggested groups are only added when you tap them.",
+  },
+  {
+    title: "Cartridges",
+    text: "Saved setups such as Work or Night change the home screen at once. Put one in by hand, NFC sticker, Wi-Fi or place.",
+  },
+  {
+    title: "Time limits and focus mode",
+    text: "Opt-in daily limits per app, and a focus mode that pauses chosen apps for 25 minutes to 4 hours or on weekday schedules.",
+  },
+  {
+    title: "A pause before opening",
+    text: "Chosen apps open after a few seconds to breathe, then you decide: open or cancel.",
+  },
+  {
+    title: "Your own gestures",
+    text: "Each swipe, the double tap and the long press can open search, all apps, notifications, settings or a chosen app, or lock the screen.",
+  },
+  {
+    title: "Back up and move",
+    text: "Settings → Back up & move exports everything to one file, so a new phone starts where the old one stopped.",
+  },
+];
+
+const notes: string[] = [
+  "Time limits, the pause and focus mode only act where PixelBuddy opens apps. Apps opened from notifications, widgets or recent apps are not stopped.",
+  "With weather on, PixelBuddy talks only to Open-Meteo, over HTTPS.",
+  "On Samsung phones, Auto Blocker can block the install. On Android 13 and newer, an APK from GitHub may need \"Allow restricted settings\" for notification or usage access.",
+];
+
 export default function PixelBuddyClient({
   title,
   githubUrl,
@@ -59,6 +122,10 @@ export default function PixelBuddyClient({
       screenshots={screenshots}
       media="image"
       techStack={techStack}
+      needs={needs}
+      steps={steps}
+      highlights={highlights}
+      notes={notes}
       description={
         <>
           <p><strong>PixelBuddy</strong> is a free, open-source Android launcher that turns your home screen into a calm, retro pixel-art game screen. Installing it doesn&apos;t remove or change anything else: your apps, data, notifications and lock screen stay as they are, and you can switch back to your old home screen at any time. No ads, no tracking, no accounts; its only network access is the optional weather.</p>
