@@ -65,7 +65,11 @@ for (const width of widths) {
             );
             if (hasOwnText && el.scrollWidth > el.clientWidth + 1) {
               const style = getComputedStyle(el);
-              if (style.display !== "inline") {
+              // A box that scrolls sideways on purpose (a command to copy)
+              // is allowed to hold content wider than itself.
+              const scrolls = ["auto", "scroll"].includes(style.overflowX);
+              const insideScroller = el.closest("pre") !== null;
+              if (style.display !== "inline" && !scrolls && !insideScroller) {
                 found.push(`text overflows its box: ${describe(el)}`);
               }
             }

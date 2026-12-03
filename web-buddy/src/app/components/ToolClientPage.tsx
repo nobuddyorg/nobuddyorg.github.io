@@ -16,6 +16,20 @@ import ToolScreenshots, {
 } from "./ToolScreenshots";
 import ToolTechStack, { type TechStackItem } from "./ToolTechStack";
 
+// One step on the way from nothing to first use. `code` is shown as a
+// copyable block: use it for commands, never for prose.
+export interface ToolStep {
+  title: string;
+  text: ReactNode;
+  code?: string;
+}
+
+// Something the tool can do that has no screenshot of its own.
+export interface ToolHighlight {
+  title: string;
+  text: string;
+}
+
 interface ToolClientPageProps {
   title: string;
   githubUrl: string;
@@ -27,9 +41,18 @@ interface ToolClientPageProps {
   screenshots: ToolScreenshot[];
   media: "image" | "video";
   techStack: TechStackItem[];
+  // What has to be in place before the first step.
+  needs?: string[];
+  steps?: ToolStep[];
+  highlights?: ToolHighlight[];
+  // Limits, privacy facts and caveats, one per entry.
+  notes?: ReactNode[];
 }
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
+
+const sectionHeading =
+  "mb-8 font-display text-[2rem] font-extrabold leading-[1.1] tracking-[-0.02em] sm:text-[2.5rem]";
 
 export default function ToolClientPage({
   title,
@@ -41,6 +64,10 @@ export default function ToolClientPage({
   screenshots,
   media,
   techStack,
+  needs = [],
+  steps = [],
+  highlights = [],
+  notes = [],
 }: ToolClientPageProps) {
   const entries = getCatalogEntries();
   const entry = entries.find(({ tool }) => tool.name === title);
@@ -83,7 +110,7 @@ export default function ToolClientPage({
         <div className="mx-auto flex max-w-[81.5rem] flex-col gap-x-14 gap-y-9 px-4 pb-12 pt-4 sm:px-8 sm:pb-14 lg:flex-row lg:items-center">
           {/* min-w-0 on both columns: without it a long word or a wide
               picture would stretch the row past the screen edge. */}
-          <div className="flex min-w-0 flex-col items-start lg:flex-[1_1_27.5rem]">
+          <div className="flex min-w-0 flex-col items-start lg:flex-[1.15_1_27.5rem]">
             <BuddyIcon src={tool.logo} size={80} className="mb-5" />
             <p className="mb-2.5 font-mono text-[0.8125rem] uppercase tracking-[0.08em] text-accent">
               No. {no} · {groupTitle}
@@ -124,7 +151,7 @@ export default function ToolClientPage({
           </div>
 
           {lead && (
-            <figure className="flex min-w-0 flex-col gap-3.5 lg:flex-[1.25_1_30rem]">
+            <figure className="flex min-w-0 flex-col gap-3.5 lg:flex-[1_1_26rem]">
               <ToolMedia
                 shot={lead}
                 imageDir={imageDir}
@@ -165,18 +192,134 @@ export default function ToolClientPage({
         </div>
       </section>
 
-      <ToolScreenshots screenshots={rest} imageDir={imageDir} media={media}>
-        <ToolTechStack
-          items={techStack}
-          githubUrl={githubUrl}
-          githubLabel={githubLabel}
-          githubText={githubText}
-        />
-      </ToolScreenshots>
+      {(steps.length > 0 || needs.length > 0) && (
+        <section aria-labelledby="start-heading">
+          <div className="mx-auto max-w-[81.5rem] px-4 pb-14 sm:px-8 sm:pb-[4.5rem]">
+            <h2 id="start-heading" className={sectionHeading}>
+              Get started
+            </h2>
+            <div className="grid grid-cols-1 items-start gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]">
+              {steps.length > 0 && (
+                <ol className="flex min-w-0 flex-col gap-6">
+                  {steps.map(({ title: stepTitle, text, code }, i) => (
+                    <li key={stepTitle} className="flex min-w-0 gap-4">
+                      <span
+                        aria-hidden="true"
+                        className="flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-line bg-amber-soft font-mono text-sm font-bold"
+                      >
+                        {i + 1}
+                      </span>
+                      <div className="flex min-w-0 flex-1 flex-col gap-1.5 pt-1">
+                        <h3 className="font-display text-lg font-bold leading-snug [overflow-wrap:break-word] sm:text-xl">
+                          {stepTitle}
+                        </h3>
+                        <div className="prose-buddy leading-relaxed text-muted">
+                          {text}
+                        </div>
+                        {code && <CodeBlock code={code} />}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {needs.length > 0 && (
+                <aside
+                  aria-labelledby="needs-heading"
+                  className="flex min-w-0 flex-col gap-3 rounded-2xl border-2 border-dashed border-dash p-5 sm:p-6"
+                >
+                  <h3
+                    id="needs-heading"
+                    className="font-mono text-xs uppercase tracking-[0.06em] text-accent"
+                  >
+                    What you need
+                  </h3>
+                  <ul className="flex flex-col gap-2.5">
+                    {needs.map((need) => (
+                      <li
+                        key={need}
+                        className="flex gap-3 leading-snug [overflow-wrap:break-word]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-[0.45em] size-2 shrink-0 rounded-full bg-amber"
+                        />
+                        <span className="min-w-0">{need}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </aside>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <ToolScreenshots screenshots={rest} imageDir={imageDir} media={media} />
+
+      {highlights.length > 0 && (
+        <section aria-labelledby="more-heading">
+          <div className="mx-auto max-w-[81.5rem] px-4 pb-14 sm:px-8 sm:pb-[4.5rem]">
+            <h2 id="more-heading" className={sectionHeading}>
+              More it can do
+            </h2>
+            <ul className="grid grid-cols-1 gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+              {highlights.map(({ title: highlightTitle, text }) => (
+                <li
+                  key={highlightTitle}
+                  className="flex min-w-0 flex-col gap-1.5 border-t-2 border-line pt-4"
+                >
+                  <h3 className="font-display text-lg font-bold leading-snug [overflow-wrap:break-word]">
+                    {highlightTitle}
+                  </h3>
+                  <p className="leading-relaxed text-muted [overflow-wrap:break-word] text-pretty">
+                    {text}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {notes.length > 0 && (
+        <section aria-labelledby="notes-heading">
+          <div className="mx-auto max-w-[81.5rem] px-4 pb-14 sm:px-8 sm:pb-[4.5rem]">
+            <div className="flex flex-col gap-4 rounded-2xl border-2 border-dashed border-dash p-5 sm:p-7">
+              <h2
+                id="notes-heading"
+                className="font-display text-[1.375rem] font-extrabold leading-tight tracking-[-0.01em] sm:text-2xl"
+              >
+                Good to know
+              </h2>
+              <ul className="grid grid-cols-1 gap-x-10 gap-y-3 md:grid-cols-2">
+                {notes.map((note, i) => (
+                  <li
+                    key={i}
+                    className="prose-buddy flex min-w-0 gap-3 leading-relaxed"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-[0.6em] size-2 shrink-0 rounded-full bg-amber"
+                    />
+                    <span className="min-w-0">{note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <ToolTechStack
+        items={techStack}
+        githubUrl={githubUrl}
+        githubLabel={githubLabel}
+        githubText={githubText}
+      />
 
       {(previous || next) && (
         <nav aria-label="Neighbouring entries">
-          <div className="mx-auto grid max-w-[81.5rem] grid-cols-1 gap-5 px-4 pb-14 sm:grid-cols-2 sm:px-8 sm:pb-[4.5rem]">
+          <div className="mx-auto grid max-w-[81.5rem] grid-cols-1 gap-5 px-4 py-12 sm:grid-cols-2 sm:px-8 sm:py-14">
             {previous ? (
               <NeighbourLink
                 label={`← No. ${previous.no}`}
@@ -198,6 +341,20 @@ export default function ToolClientPage({
         </nav>
       )}
     </main>
+  );
+}
+
+// A command to copy. Long lines scroll inside the block instead of making
+// the page wider than the screen; tabIndex makes that scroll reachable by
+// keyboard.
+function CodeBlock({ code }: { code: string }) {
+  return (
+    <pre
+      tabIndex={0}
+      className="on-panel mt-1.5 max-w-full overflow-x-auto rounded-xl border-2 border-panel bg-panel px-4 py-3 font-mono text-sm leading-relaxed text-panel-ink"
+    >
+      <code>{code}</code>
+    </pre>
   );
 }
 

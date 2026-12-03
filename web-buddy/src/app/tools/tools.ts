@@ -370,7 +370,7 @@ function offShelfBlurb(group: Tool[]): string {
     count("coming_soon") > 0 && `${count("coming_soon")} in development`,
     count("discontinued") > 0 && `${count("discontinued")} discontinued`,
   ].filter(Boolean);
-  return `${parts.join(", ")}. The code is public either way.`;
+  return `${parts.join(", ")}.`;
 }
 
 export function getCatalog(): CatalogGroup[] {
