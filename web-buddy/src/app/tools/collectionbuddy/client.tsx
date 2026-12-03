@@ -47,15 +47,15 @@ const techStack: TechStackItem[] = [
 
 const needs: string[] = [
   "A web browser, on a phone or a desktop",
-  "A Google account for the first sign-in",
+  "A Google account that has been given access: the hosted app is invite-only",
   "Optional: photos of your items, or a phone camera",
 ];
 
 const steps: ToolStep[] = [
   {
-    title: "Open the app and sign in",
+    title: "Sign in with an invited account",
     text: (
-      <>Open <a href="https://nobuddy.org/CollectionBuddy" target="_blank" rel="noopener noreferrer">CollectionBuddy</a> and sign in with Google.</>
+      <>The hosted app only lets in accounts that have been given access. With one, open <a href="https://nobuddy.org/CollectionBuddy" target="_blank" rel="noopener noreferrer">CollectionBuddy</a> and sign in with Google.</>
     ),
   },
   {
@@ -104,7 +104,8 @@ const highlights: ToolHighlight[] = [
 ];
 
 const notes: string[] = [
-  "Anyone with a Google account can sign in. Every account starts with Google; there is no e-mail and password sign-in.",
+  "The hosted app is invite-only. A Google account alone is not enough: the account has to be given access first. Without an invitation you can run your own copy from the code on GitHub.",
+  "Every account starts with Google; there is no e-mail and password sign-in.",
   "Storage is limited per account and for all accounts together. When the shared limit is reached, uploads are refused.",
   "\"Delete account\" has no undo and removes every collection, photo and share, so export first.",
 ];

@@ -67,9 +67,10 @@ export function ToolMedia({
   );
 }
 
-// The features, one per row: picture on one side, text on the other, so
-// the text carries as much weight as the picture. On a phone the picture
-// sits on top.
+// The features as cards: picture on top, heading and text under it. Three
+// across where the count divides by three, otherwise two, so a row never
+// ends in a hole; narrower cards also keep each picture from outweighing
+// its text. One per row on a phone.
 export default function ToolScreenshots({
   screenshots,
   imageDir,
@@ -81,6 +82,9 @@ export default function ToolScreenshots({
 }) {
   if (screenshots.length === 0) return null;
 
+  const columns =
+    screenshots.length % 3 === 0 ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2";
+
   return (
     <section aria-labelledby="features-heading">
       <div className="mx-auto max-w-[81.5rem] px-4 pb-14 sm:px-8 sm:pb-[4.5rem]">
@@ -90,18 +94,23 @@ export default function ToolScreenshots({
         >
           What it does
         </h2>
-        <div className="flex flex-col gap-6">
+        <div className={`grid grid-cols-1 items-start gap-7 ${columns}`}>
           {screenshots.map((shot) => (
             <article
               key={shot.src}
-              className="grid min-w-0 grid-cols-1 items-center gap-x-10 gap-y-5 rounded-[1.125rem] border-2 border-line bg-surface p-4 sm:p-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+              className="flex min-w-0 flex-col overflow-hidden rounded-[1.125rem] border-2 border-line bg-surface"
             >
-              <ToolMedia shot={shot} imageDir={imageDir} media={media} />
-              <div className="flex min-w-0 flex-col gap-2.5 md:pr-4">
-                <h3 className="font-display text-[1.375rem] font-extrabold leading-tight tracking-[-0.01em] [overflow-wrap:break-word] sm:text-[1.625rem]">
+              <ToolMedia
+                shot={shot}
+                imageDir={imageDir}
+                media={media}
+                className="rounded-none border-0 border-b-2"
+              />
+              <div className="flex flex-col gap-2 p-5 sm:p-6">
+                <h3 className="font-display text-[1.375rem] font-extrabold leading-tight tracking-[-0.01em] [overflow-wrap:break-word]">
                   {shotTitle(shot)}
                 </h3>
-                <p className="text-base leading-relaxed text-muted [overflow-wrap:break-word] text-pretty sm:text-[1.0625rem]">
+                <p className="leading-relaxed text-muted [overflow-wrap:break-word] text-pretty">
                   {shot.text}
                 </p>
               </div>

@@ -29,6 +29,10 @@ export interface Tool {
   // Overrides the default primary action (liveUrl -> "Open app", otherwise
   // "View on GitHub") for tools that are downloaded rather than opened.
   action?: { label: string; href: string };
+  // Who can use the hosted app. "invite" means sign-in only works for
+  // accounts the owner has enabled, whatever the sign-in provider is; say
+  // so wherever the app is offered, or "Open app" promises too much.
+  access?: "invite";
   // Extra label/value pairs for the tool page's fact strip.
   facts?: { label: string; value: string }[];
 }
@@ -47,6 +51,7 @@ export const tools: Tool[] = [
     summary: "A catalog for the things you collect: stamps, coins, anything.",
     runs: "browser",
     platform: "Web app",
+    access: "invite",
     name: "CollectionBuddy",
     tagline: "A tool to organize and track your collected items",
     description:
@@ -164,6 +169,7 @@ export const tools: Tool[] = [
     summary: "Upload GPX tours, see them on a map and attach your photos.",
     runs: "browser",
     platform: "Web app",
+    access: "invite",
     name: "BikeBuddy",
     tagline: "Your ride, your routes, your memories",
     description:
@@ -412,6 +418,14 @@ export function statusLabel(tool: Tool): string {
     : tool.status === "discontinued"
       ? "Discontinued"
       : "Ready";
+}
+
+// The chip on a catalog card: where the tool runs, plus a warning when the
+// hosted app is not open to everyone.
+export function platformLabel(tool: Tool): string {
+  return tool.access === "invite"
+    ? `${tool.platform} · invite only`
+    : tool.platform;
 }
 
 // The one thing a visitor most likely wants to do with this tool.

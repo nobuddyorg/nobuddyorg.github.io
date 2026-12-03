@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   getCatalog,
   hasOwnPage,
+  platformLabel,
   primaryAction,
   statusLabel,
   type CatalogEntry,
@@ -44,7 +45,7 @@ function Card({ tool, no }: CatalogEntry) {
                 : "border-dashed border-dash bg-transparent"
             }`}
           >
-            {ready ? tool.platform : statusLabel(tool)}
+            {ready ? platformLabel(tool) : statusLabel(tool)}
           </span>
         </div>
 
