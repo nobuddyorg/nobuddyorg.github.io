@@ -4,6 +4,12 @@ export interface Tool {
   slug: string;
   name: string;
   tagline?: string;
+  // The words people would type into a search engine to find this tool,
+  // used after the name in the page's <title> in place of the tagline
+  // ("PowerTrailBuddy - Geocache Power Trail Finder | nobuddy.org"). Keep
+  // it short: createMetadata drops it when the title would pass
+  // MAX_TITLE_LENGTH.
+  searchTitle?: string;
   description: string;
   logo: string;
   previewImage?: string;
@@ -53,6 +59,7 @@ export const tools: Tool[] = [
     platform: "Web app",
     access: "invite",
     name: "CollectionBuddy",
+    searchTitle: "Stamp & Coin Catalog App",
     tagline: "A tool to organize and track your collected items",
     description:
       "A web-app catalog for your collected items. Organize and track stamps, coins, or any collectibles with an elegant interface.",
@@ -88,6 +95,7 @@ export const tools: Tool[] = [
       { label: "Languages", value: "English, German" },
     ],
     name: "PixelBuddy",
+    searchTitle: "Pixel Art Android Launcher",
     tagline: "A calm, retro pixel-art home screen",
     description:
       "An Android launcher that turns your home screen into a calm, retro pixel-art game screen: a pixel clock, your battery as an HP bar, a dithered sky and every app icon redrawn in pixels or neon lines. No ads, no tracking, no accounts.",
@@ -114,6 +122,7 @@ export const tools: Tool[] = [
     runs: "browser",
     platform: "Web app · offline",
     name: "PowerTrailBuddy",
+    searchTitle: "Geocache Power Trail Finder",
     tagline: "Find and walk power trails",
     description:
       "Finds the geocache power trails hiding in your own Pocket Query, ranks them by caches per hour and guides you through one on foot. Installable, works offline, and nothing leaves your device unasked.",
@@ -144,6 +153,7 @@ export const tools: Tool[] = [
       href: `${GITHUB_URL}/PeekBuddy/releases`,
     },
     name: "PeekBuddy",
+    searchTitle: "Folder Change Monitor for Windows",
     tagline: "See every change in your folders",
     description:
       "Silently watches your folders and logs every change in real time. This way you detect all changes on your system.",
@@ -171,6 +181,7 @@ export const tools: Tool[] = [
     platform: "Web app",
     access: "invite",
     name: "BikeBuddy",
+    searchTitle: "GPX Ride Map & Photo Log",
     tagline: "Your ride, your routes, your memories",
     description:
       "Upload GPX tours, visualize them on a map, and attach photos. Powered by Azure Functions and Cosmos DB.",
@@ -190,6 +201,7 @@ export const tools: Tool[] = [
     runs: "browser",
     platform: "Web app · no upload",
     name: "ExposureBuddy",
+    searchTitle: "Long Exposure Photo Stacker",
     tagline: "Long exposures from a burst of phone photos",
     description:
       "Aligns a burst of phone photos on the static scene and stacks them into a long exposure with ghosting, motion blur, or light trails. Runs entirely in your browser, no upload and no account.",
@@ -216,6 +228,7 @@ export const tools: Tool[] = [
     runs: "selfhost",
     platform: "Kubernetes",
     name: "ThrashBuddy",
+    searchTitle: "k6 Load Testing on AWS EKS",
     tagline:
       "Push your web app or API to its limits",
     description:
@@ -235,6 +248,7 @@ export const tools: Tool[] = [
     runs: "selfhost",
     platform: "Docker",
     name: "ProcrastinationBuddy",
+    searchTitle: "Useless Task Generator",
     tagline: "A tool to help you embrace procrastination",
     description:
       "Avoid productivity with delightfully useless tasks. Built using Streamlit, Ollama AI, and Docker. Perfect for professional procrastinators.",
@@ -252,6 +266,7 @@ export const tools: Tool[] = [
     runs: "browser",
     platform: "Web app",
     name: "GameGalleryBuddy",
+    searchTitle: "Board Game Wallpaper Maker",
     tagline: "Your board game collection as a wallpaper",
     description:
       "Generates a wallpaper using all board games from a BoardGameGeek user's collection. Customizable layout with many options.",
@@ -278,6 +293,7 @@ export const tools: Tool[] = [
     runs: "browser",
     platform: "Web app",
     name: "RideMergeBuddy",
+    searchTitle: "Merge Strava GPX Rides",
     tagline: "View and merge your Strava activities",
     description:
       "Merge GPX tracks from multiple cycling sessions. Ideal for Strava users, activity aggregators, and route cleanup enthusiasts.",

@@ -7,11 +7,13 @@ import {
   SITE_NAME,
   SITE_DESCRIPTION,
   TOOLS_DESCRIPTION,
+  HOME_TITLE,
+  AUTHOR_NAME,
 } from "./constants";
 import { tools, hasOwnPage } from "./tools/tools";
 import { createMetadata } from "./metadata";
 
-const title = SITE_NAME;
+const title = HOME_TITLE;
 const slug = "/";
 const url = `${SITE_URL}${slug}`;
 
@@ -26,7 +28,10 @@ export const metadata = createMetadata({
 const jsonLd: JsonLdData = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: SITE_NAME,
+  // Google takes the site name it shows above results from here; the
+  // brand every title ends with, not the tagline, so people recognise it.
+  name: "nobuddy.org",
+  alternateName: [AUTHOR_NAME, SITE_NAME],
   description,
   url,
 };

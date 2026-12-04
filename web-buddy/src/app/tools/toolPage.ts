@@ -16,7 +16,7 @@ export function getToolPageData(slug: string) {
 
   const metadata = createMetadata({
     title,
-    subtitle: tool?.tagline,
+    subtitle: tool?.searchTitle ?? tool?.tagline,
     description,
     slug: path,
     image,

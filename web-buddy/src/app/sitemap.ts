@@ -5,13 +5,13 @@ import { SITE_URL } from "./constants";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date().toISOString();
-
+  // No lastModified: the export has no per-page edit date, and stamping
+  // every URL with the build time on each deploy teaches crawlers to
+  // ignore the field altogether.
   const toolPages = tools
     .filter(hasOwnPage)
     .map((tool) => ({
       url: `${SITE_URL}/tools/${tool.slug}`,
-      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     }));
@@ -19,13 +19,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: SITE_URL,
-      lastModified,
       changeFrequency: "yearly" as const,
       priority: 1,
     },
     {
       url: `${SITE_URL}/about`,
-      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.5,
     },
