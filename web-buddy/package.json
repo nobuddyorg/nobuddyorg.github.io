@@ -30,7 +30,7 @@
     "eslint": "^10.15.0",
     "eslint-config-next": "16.4.6",
     "espree": "^11.2.0",
-    "image-size": "^2.1.0",
+    "image-size": "^2.2.0",
     "serve": "^14.2.8",
     "tailwindcss": "^4.3.5",
     "typescript": "6.0.3"
