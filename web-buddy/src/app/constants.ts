@@ -5,7 +5,7 @@ export const AUTHOR_NAME = "nobuddy";
 export const LEGAL_AUTHOR = "Matthias Eggert";
 // The home page's meta description, which is usually the snippet under the
 // result on Google and Bing. It names what the tools actually do, since
-// those are the words people search for; ~155 chars before SERPs cut it.
+// those are the words people search for; results cut it after ~155 chars.
 export const SITE_DESCRIPTION =
   "Free, open-source tools for oddly specific problems: find geocache power trails, stack long-exposure photos, map GPX bike rides, load-test web apps and more.";
 // The home page's <title>, before the " | nobuddy.org" suffix. Says what
