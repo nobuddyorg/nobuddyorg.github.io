@@ -105,7 +105,7 @@ for (const width of widths) {
       const broken = await page.evaluate(() => {
         const found: string[] = [];
         for (const heading of document.querySelectorAll("#tools h3")) {
-          // BuddyName renders "<stem>​<span>Buddy</span>": the stem is
+          // BuddyName renders "<stem><wbr><span>Buddy</span>": the stem is
           // the first text node. If it spans more than one line, the name
           // was broken inside a word.
           const stem = heading.firstChild;

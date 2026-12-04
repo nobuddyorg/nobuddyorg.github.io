@@ -2,6 +2,8 @@ export interface JsonLdData {
   "@context": "https://schema.org";
   "@type": "WebSite" | "WebPage" | "SoftwareApplication" | "CollectionPage";
   name: string;
+  // Other names the site goes by, for Google's site-name pick (WebSite only).
+  alternateName?: string[];
   description: string;
   url: string;
   author?: {
