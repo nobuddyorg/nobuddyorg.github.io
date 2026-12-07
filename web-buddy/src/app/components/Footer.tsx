@@ -7,7 +7,7 @@ const navLink =
 
 export default function Footer() {
   return (
-    <footer className="border-t-2 border-line bg-background text-muted">
+    <footer className="border-t-2 border-rule bg-background text-muted">
       <div className="mx-auto flex max-w-[81.5rem] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-8 sm:px-8">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
           <Wordmark />

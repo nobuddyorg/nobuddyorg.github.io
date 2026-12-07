@@ -272,7 +272,7 @@ export default function ToolClientPage({
               {highlights.map(({ title: highlightTitle, text }) => (
                 <li
                   key={highlightTitle}
-                  className="flex min-w-0 flex-col gap-1.5 border-t-2 border-line pt-4"
+                  className="flex min-w-0 flex-col gap-1.5 border-t-2 border-rule pt-4"
                 >
                   <h3 className="font-display text-lg font-bold leading-snug [overflow-wrap:break-word]">
                     {highlightTitle}

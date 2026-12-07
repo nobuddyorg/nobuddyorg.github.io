@@ -9,19 +9,14 @@
   --foreground: #2d2410;
   --surface: #fffaf0;
   --muted: #5f5546;
-  /* The header's bottom rule: the one strong line on the page. */
-  --line-strong: #2d2410;
-  /* Outlines of cards and panels, and the rules between sections. Kept
-     soft on purpose: they group things, they shouldn't shout. They are
-     decoration, not the only cue for anything interactive. */
-  --line: #d4c4a6;
+  /* 2px outlines on cards, buttons and the header. */
+  --line: #2d2410;
+  /* Rules that only separate sections (between catalog groups, above the
+     footer, between highlights). Soft on purpose: a strong line across
+     the whole page reads as a wall. */
+  --rule: #d4c4a6;
   --hairline: #e2d5bd;
-  /* Dashed outlines ("not on the shelf", "good to know"). A touch
-     stronger than --line, or the gaps would swallow the dashes. */
-  --dash: #bfae90;
-  /* Outline of a secondary button. Unlike a card, a button is found by
-     its outline, so this has to clear 3:1 against the page. */
-  --control: #8a7d68;
+  --dash: #8a7d68;
   --amber: #f9b62b;
   --amber-soft: #fde9b8;
   /* Rust. Used as text, so it has to clear 4.5:1 on --background and
@@ -46,9 +41,8 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-muted: var(--muted);
-  --color-line-strong: var(--line-strong);
   --color-line: var(--line);
-  --color-control: var(--control);
+  --color-rule: var(--rule);
   --color-hairline: var(--hairline);
   --color-dash: var(--dash);
   --color-amber: var(--amber);
@@ -76,12 +70,12 @@
     --foreground: #f3e9d6;
     --surface: #211f1c;
     --muted: #b9ad97;
-    --line-strong: #857c6b;
-    --line: #423d36;
+    /* A full-strength cream outline is harsh on a dark ground; this still
+       clears 3:1 against --background for a UI boundary. */
+    --line: #857c6b;
+    --rule: #423d36;
     --hairline: #34312c;
-    --dash: #5e574b;
-    /* Clears 3:1 against --background, like its light counterpart. */
-    --control: #857c6b;
+    --dash: #857c6b;
     --amber-soft: #3b2f14;
     --accent: #e9a070;
     /* One step lighter than the page, so the band still reads as a band. */
@@ -160,7 +154,7 @@ html {
     justify-content: center;
     min-height: 2.75rem;
     padding: 0 1.125rem;
-    border: 2px solid var(--control);
+    border: 2px solid var(--line);
     border-radius: 0.625rem;
     background: var(--surface);
     color: var(--foreground);
