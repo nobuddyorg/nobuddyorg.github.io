@@ -103,10 +103,10 @@ test.describe("NoBuddy catalog - cards section", () => {
 
     const names = page.locator("#tools h3");
     await expect(names).toHaveCount(tools.length);
+    // BuddyName's line-break hint is a <wbr>, not a character, so the
+    // text is the plain name.
     const rendered = (await names.allTextContents()).map((text) =>
-      // Drop the zero-width space BuddyName puts before "Buddy" as a
-      // line-break hint.
-      text.replace(/​/g, "").trim()
+      text.trim()
     );
     expect(rendered).toEqual(entries.map((e) => e.tool.name));
 
