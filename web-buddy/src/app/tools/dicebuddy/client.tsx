@@ -14,7 +14,7 @@ const screenshots: ToolScreenshot[] = [
   {
     src: "session.webp",
     alt: "How Lucky Was Tonight?",
-    text: "Rolls are collected in a session. The evaluation sets what you rolled against the exact distribution, places your luck on a meter, draws a luck curve with the range random sessions fall into, and points out streaks, droughts and the rarest results, per player if you add players.",
+    text: "Rolls are collected in a session. The evaluation sets what you rolled against the exact distribution, places your luck on a meter, draws a luck curve with the range random sessions fall into, and points out streaks and droughts. Switch on players to compare everyone's luck.",
   },
   {
     src: "calculator.webp",
@@ -24,7 +24,7 @@ const screenshots: ToolScreenshot[] = [
   {
     src: "bench.webp",
     alt: "Learn and Test",
-    text: "Watch the sum of more and more dice turn into a bell curve. On the test bench, tap what your physical die shows: a chi-square test says up front how many rolls it needs, then whether the die is fair or which face comes up too often.",
+    text: "Switch on Learn and the dice workshop in Settings. Learn shows the sum of more and more dice turning into a bell curve. On the workshop's test bench you tap what your physical die shows: a chi-square test says up front how many rolls it needs, then whether the die is fair or which face comes up too often.",
   },
 ];
 
@@ -59,7 +59,7 @@ const steps: ToolStep[] = [
   },
   {
     title: "Keep playing",
-    text: "Every roll lands in the session. Add players if you want luck counted per person.",
+    text: "Every roll lands in the session. To count luck per person, switch on players in Settings, under Features.",
   },
   {
     title: "See how lucky you were",
@@ -69,20 +69,20 @@ const steps: ToolStep[] = [
 
 const highlights: ToolHighlight[] = [
   {
+    title: "Extras when you want them",
+    text: "DiceBuddy starts with the essentials. Under Settings, Features, switch on favourites, hidden rolls, real dice, table mode, players, the session card, long-term statistics, shared sessions, the dice workshop and Learn.",
+  },
+  {
     title: "Provably fair shared sessions",
     text: "Devices connect directly by scanning codes. The host rolls for everyone with a commit-reveal scheme, and every guest checks at the end that no roll was changed.",
   },
   {
-    title: "Real dice too",
-    text: "Switch on \"I roll real dice\" and enter what your physical dice show to get the same odds and statistics.",
+    title: "Real dice, hidden rolls, table mode",
+    text: "Enter what your physical dice show for the same odds and statistics, keep a result covered until tapped, or put a big result in the middle of the table.",
   },
   {
     title: "Custom and named dice",
-    text: "Dice with your own faces or symbols, and named dice of your own whose luck is followed across sessions. A die that keeps letting you down can go to dice jail.",
-  },
-  {
-    title: "Hidden rolls and table mode",
-    text: "Roll hidden to keep a result covered until tapped, or switch to table mode: large dice for the middle of the table, tap anywhere to roll.",
+    text: "Dice with your own faces or symbols. In the dice workshop, name your real dice and follow their luck across sessions; one that keeps letting you down can go to dice jail.",
   },
   {
     title: "The formula behind every figure",
@@ -126,7 +126,7 @@ export default function DiceBuddyClient({
       highlights={highlights}
       notes={notes}
       description={
-        <p><strong>DiceBuddy</strong> is a dice roller that tells you how likely every result was. Roll 2d6+1d8, and next to the total you see the exact chance of rolling exactly that, at least that and at most that. Behind it sits a small statistics lab: a probability calculator, luck statistics for your session, a test bench for loaded dice and provably fair shared rolls. No account, no tracking, everything stays on your device, and it works offline once loaded. Available in English and German.</p>
+        <p><strong>DiceBuddy</strong> is a dice roller that tells you how likely every result was. Roll 2d6+1d8, and next to the total you see the exact chance of rolling exactly that, at least that and at most that. Behind it sits a small statistics lab: a probability calculator, luck statistics for your session, a test bench for loaded dice and provably fair shared rolls. It starts with the essentials, and the extras are switched on in Settings. No account, no tracking, everything stays on your device, and it works offline once loaded. Available in English and German.</p>
       }
     />
   );
