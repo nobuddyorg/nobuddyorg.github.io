@@ -306,6 +306,31 @@ export const tools: Tool[] = [
     status: "discontinued",
   },
   {
+    slug: "dicebuddy",
+    summary:
+      "Rolls dice and shows the exact odds of every result, with luck and fairness stats.",
+    runs: "browser",
+    platform: "Web app · offline",
+    name: "DiceBuddy",
+    searchTitle: "Dice Roller with Probabilities",
+    tagline: "Roll dice and see the odds",
+    description:
+      "A dice roller that shows the exact chance of every result, with a probability calculator, session luck statistics, a test bench for loaded dice and provably fair shared rolls. Works offline, no account, everything stays on your device.",
+    logo: "/logos/dice.svg",
+    previewImage: "",
+    tags: [
+      "Dice",
+      "Probability",
+      "Statistics",
+      "Board Games",
+      "PWA",
+      "Next.js",
+      "TypeScript",
+    ],
+    github: `${GITHUB_URL}/DiceBuddy`,
+    status: "coming_soon",
+  },
+  {
     slug: "karmabuddy",
     summary: "Track karma points and compete with friends for the highest score.",
     runs: "device",
