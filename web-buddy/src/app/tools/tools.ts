@@ -339,6 +339,31 @@ export const tools: Tool[] = [
     status: "discontinued",
   },
   {
+    slug: "tripbuddy",
+    summary:
+      "Plans your trip day by day and warns you before a museum is closed.",
+    runs: "browser",
+    platform: "Web app · offline",
+    name: "TripBuddy",
+    searchTitle: "Day-by-Day Travel Planner",
+    tagline: "Which day, which museum",
+    description:
+      "A travel planner that puts the places you want to see onto days, checks their opening hours, warns you about closed days and overbooked plans, and shows each day on a map. Suggestions come from OpenStreetMap, Wikivoyage and Wikidata, never made up. Works offline, no account, everything stays on your device.",
+    logo: "/logos/trip.svg",
+    previewImage: "",
+    tags: [
+      "Travel",
+      "Planning",
+      "Maps",
+      "OpenStreetMap",
+      "PWA",
+      "Next.js",
+      "TypeScript",
+    ],
+    github: `${GITHUB_URL}/TripBuddy`,
+    status: "coming_soon",
+  },
+  {
     slug: "karmabuddy",
     summary: "Track karma points and compete with friends for the highest score.",
     runs: "device",
