@@ -71,6 +71,8 @@ export function ToolMedia({
 // across where the count divides by three, otherwise two, so a row never
 // ends in a hole; narrower cards also keep each picture from outweighing
 // its text. One per row on a phone.
+// Side by side, every card is the same size: each row takes the height of
+// the tallest card, and the cards stretch to it.
 export default function ToolScreenshots({
   screenshots,
   imageDir,
@@ -94,7 +96,7 @@ export default function ToolScreenshots({
         >
           What it does
         </h2>
-        <div className={`grid grid-cols-1 items-start gap-7 ${columns}`}>
+        <div className={`grid grid-cols-1 items-stretch gap-7 md:auto-rows-fr ${columns}`}>
           {screenshots.map((shot) => (
             <article
               key={shot.src}
