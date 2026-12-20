@@ -26,6 +26,22 @@ const screenshots: ToolScreenshot[] = [
     alt: "Learn and Test",
     text: "Switch on Learn and the dice workshop in Settings. Learn shows the sum of more and more dice turning into a bell curve. On the workshop's test bench you tap what your physical die shows: a chi-square test says up front how many rolls it needs, then whether the die is fair or which face comes up too often.",
   },
+  {
+    src: "desktop-roll.webp",
+    alt: "Roll on a Big Screen",
+    text: "On a computer the dice, 3D ones included, land in a tray: the total and its odds on top, the dice large in the middle, and below them a button per die and a big Roll button (Space rolls too). Beside the tray: whose turn it is, favourites and the session so far.",
+  },
+
+  {
+    src: "desktop-session.webp",
+    alt: "The Session as a Dashboard",
+    text: "The session at a glance: luck, the number of rolls and the rarest roll along the top, rolled vs. expected and notable results next to the luck curve and every player's luck, and the full roll log below.",
+  },
+  {
+    src: "desktop-calculator.webp",
+    alt: "The Question as One Sentence",
+    text: "On a computer the calculator reads like a question you edit in place: the dice, the comparison and the value. Join pools with \"or\" to compare them, and click a bar of the chart or a row of the table of every total to ask about that total.",
+  },
 ];
 
 const techStack: TechStackItem[] = [
