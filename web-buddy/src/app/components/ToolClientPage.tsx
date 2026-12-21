@@ -133,10 +133,12 @@ export default function ToolClientPage({
                 {tool.tagline}.
               </p>
             )}
-            <div className="prose-buddy mb-7 max-w-full text-base leading-relaxed text-muted sm:text-[1.0625rem]">
+            {/* Below the desktop breakpoint the text goes under the buttons:
+                a long description would push them off a phone's screen. */}
+            <div className="prose-buddy max-w-full text-base leading-relaxed text-muted max-lg:order-1 sm:text-[1.0625rem] lg:mb-7">
               {description}
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3 max-lg:mb-7">
               <a
                 href={action.href}
                 {...external}
@@ -163,7 +165,7 @@ export default function ToolClientPage({
                 imageDir={imageDir}
                 media={media}
                 eager
-                className="rounded-[1.125rem] shadow-[6px_6px_0_var(--amber)] sm:shadow-[8px_8px_0_var(--amber)]"
+                className="rounded-[1.125rem] border-2 shadow-[6px_6px_0_var(--amber)] sm:shadow-[8px_8px_0_var(--amber)]"
               />
               <figcaption className="pr-2 text-[0.9375rem] leading-normal text-muted [overflow-wrap:break-word]">
                 <h2 className="mb-1 font-display text-lg font-bold leading-snug text-foreground">
@@ -301,13 +303,13 @@ export default function ToolClientPage({
                 {notes.map((note, i) => (
                   <li
                     key={i}
-                    className="prose-buddy flex min-w-0 gap-3 leading-relaxed"
+                    className="flex min-w-0 gap-3 leading-relaxed"
                   >
                     <span
                       aria-hidden="true"
                       className="mt-[0.6em] size-2 shrink-0 rounded-full bg-amber"
                     />
-                    <span className="min-w-0">{note}</span>
+                    <span className="prose-buddy min-w-0">{note}</span>
                   </li>
                 ))}
               </ul>
