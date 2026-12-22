@@ -36,6 +36,9 @@ interface ToolClientPageProps {
   githubLabel: string;
   githubText: string;
   liveUrl?: string;
+  // Something to know before pressing the button, such as "Discontinued".
+  // Stays above the button on every screen size.
+  notice?: ReactNode;
   description: ReactNode;
   imageDir: string;
   screenshots: ToolScreenshot[];
@@ -61,6 +64,7 @@ export default function ToolClientPage({
   githubUrl,
   githubLabel,
   githubText,
+  notice,
   description,
   imageDir,
   screenshots,
@@ -131,6 +135,11 @@ export default function ToolClientPage({
             {tool.tagline && (
               <p className="mb-4 font-display text-xl font-bold leading-snug [overflow-wrap:break-word] sm:text-2xl">
                 {tool.tagline}.
+              </p>
+            )}
+            {notice && (
+              <p className="mb-5 max-w-full rounded-xl border-2 border-dashed border-dash px-4 py-3 text-base leading-relaxed [overflow-wrap:break-word] sm:text-[1.0625rem] lg:mb-3 [&_strong]:font-semibold">
+                {notice}
               </p>
             )}
             {/* Below the desktop breakpoint the text goes under the buttons:
