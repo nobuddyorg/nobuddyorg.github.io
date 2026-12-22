@@ -77,14 +77,16 @@ export default function RideMergeBuddyClient({
       highlights={highlights}
       highlightsTitle="How it worked"
       notes={notes}
+      notice={
+        <>
+          <strong>Discontinued:</strong> Strava restricted API access to
+          subscription accounts, so RideMergeBuddy can no longer
+          authenticate or read activities. Development has stopped and
+          the hosted app is no longer running.
+        </>
+      }
       description={
         <>
-          <p className="rounded-xl border-2 border-dashed border-dash px-4 py-3 text-foreground">
-            <strong>Discontinued:</strong> Strava restricted API access to
-            subscription accounts, so RideMergeBuddy can no longer
-            authenticate or read activities. Development has stopped and
-            the hosted app is no longer running.
-          </p>
           <p><strong>RideMergeBuddy</strong> lets you view and merge your Strava activities seamlessly. Select multiple rides or runs, merge them into a new activity, and track everything in one place.</p>
         </>
       }

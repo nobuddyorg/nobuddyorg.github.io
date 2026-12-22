@@ -10,8 +10,10 @@ export interface ToolScreenshot {
   text: string;
 }
 
-const frame =
-  "block h-auto w-full rounded-[0.875rem] border-2 border-line bg-surface";
+// Shared by every picture. Border widths and radius are left to the caller:
+// of two classes for the same property, the later one in the stylesheet
+// wins, so a caller could not reliably override them.
+const frame = "block h-auto w-full border-line bg-surface";
 
 export function shotTitle(shot: ToolScreenshot): string {
   return shot.title ?? shot.alt;
@@ -106,7 +108,7 @@ export default function ToolScreenshots({
                 shot={shot}
                 imageDir={imageDir}
                 media={media}
-                className="rounded-none border-0 border-b-2"
+                className="border-b-2"
               />
               <div className="flex flex-col gap-2 p-4 sm:p-6">
                 <h3 className="font-display text-[1.375rem] font-extrabold leading-tight tracking-[-0.01em] [overflow-wrap:break-word]">
