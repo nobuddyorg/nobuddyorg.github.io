@@ -128,7 +128,7 @@ export default function ToolClientPage({
             <h1
               id="tool-heading"
               data-testid="tool-heading"
-              className="mb-3.5 max-w-full font-display text-[clamp(2.25rem,11vw,4.5rem)] font-extrabold leading-none tracking-[-0.03em] [overflow-wrap:break-word] lg:text-[clamp(2.75rem,5vw,4.5rem)]"
+              className="mb-3.5 max-w-full font-display text-[clamp(2.25rem,10.6vw,4.5rem)] font-extrabold leading-none tracking-[-0.03em] [overflow-wrap:break-word] lg:text-[clamp(2.75rem,5vw,4.5rem)]"
             >
               <BuddyName name={title} accent />
             </h1>
