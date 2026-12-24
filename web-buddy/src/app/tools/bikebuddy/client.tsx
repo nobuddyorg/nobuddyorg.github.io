@@ -14,6 +14,11 @@ const screenshots: ToolScreenshot[] = [
     text: "See every tour you've ever ridden drawn as routes on a single map. Filter to what's currently in view, toggle photo pins, and jump straight into any tour from the sidebar.",
   },
   {
+    src: "plan.webp",
+    alt: "Plan a Motorbike Route",
+    text: "Search for places or click the map, set how many kilometres of motorway you accept to get out of the city, and ask for curvier roads or a round trip. Save the plan, change it later, or take it along as a GPX file.",
+  },
+  {
     src: "upload.webp",
     alt: "Upload a GPX Tour",
     text: "Drag and drop a .gpx file straight from your bike computer or phone, give it a name and optional description, and BikeBuddy takes care of the rest, parsing the track and adding it to your map in seconds.",
@@ -30,6 +35,8 @@ const techStack: TechStackItem[] = [
   { name: "Cosmos DB", url: "https://azure.microsoft.com/en-us/products/cosmos-db" },
   { name: "Azure Blob Storage", url: "https://azure.microsoft.com/en-us/products/storage/blobs" },
   { name: "Leaflet", url: "https://leafletjs.com/" },
+  { name: "Valhalla", url: "https://valhalla.github.io/valhalla/" },
+  { name: "Nominatim", url: "https://nominatim.org/" },
   { name: "TypeScript", url: "https://www.typescriptlang.org/" },
   { name: "OpenTofu", url: "https://opentofu.org/" },
   { name: "Docker", url: "https://www.docker.com/" },
@@ -39,7 +46,7 @@ const techStack: TechStackItem[] = [
 const needs: string[] = [
   "A web browser",
   "A Microsoft sign-in that has been given access: the hosted app is invite-only",
-  "One or more .gpx files, each at most 10 MB",
+  "For ridden tours: one or more .gpx files, each at most 10 MB",
   "Optional: JPEG or PNG photos from the ride",
 ];
 
@@ -62,9 +69,17 @@ const steps: ToolStep[] = [
     title: "Attach photos",
     text: "Drop or choose JPEG or PNG photos in the detail panel.",
   },
+  {
+    title: "Plan the next one",
+    text: "Click \"Plan a route\", add your stops by search or on the map, and save the plan. After the ride, open it and upload the track.",
+  },
 ];
 
 const highlights: ToolHighlight[] = [
+  {
+    title: "Planned and ridden, side by side",
+    text: "Saved plans have their own tab next to your tours. Once ridden, a plan turns into a tour, with your recorded track or the planned route.",
+  },
   {
     title: "Upload a whole ride history",
     text: "Drop several .gpx files at once. Each becomes its own tour with its own progress, and one failure does not stop the rest.",
@@ -89,7 +104,8 @@ const highlights: ToolHighlight[] = [
 
 const notes: string[] = [
   "The hosted app is invite-only. A Microsoft sign-in alone is not enough: the account has to be given access first. Without an invitation you can run your own copy from the code on GitHub.",
-  "Each rider can keep up to 1,000 tours. Very long tracks are thinned out before they are stored.",
+  "Each rider can keep up to 1,000 tours and 100 plans. Very long tracks are thinned out before they are stored.",
+  "Routes come from FOSSGIS's public Valhalla server and places from OpenStreetMap's Nominatim. They receive your stops and searches, but not who you are.",
   "Map tiles come from OpenStreetMap, which sees the areas you look at. A photo's position is read from the photo file itself.",
 ];
 
@@ -118,7 +134,7 @@ export default function BikeBuddyClient({
       highlights={highlights}
       notes={notes}
       description={
-        <p><strong>BikeBuddy</strong> turns your GPX tours, cycling or motorcycling, into a map of every road you&apos;ve ever ridden. Upload a track, attach photos from along the way, and watch your personal riding history build up on the map.</p>
+        <p><strong>BikeBuddy</strong> turns your GPX tours, cycling or motorcycling, into a map of every road you&apos;ve ever ridden. Upload a track, attach photos from along the way, and watch your personal riding history build up on the map. Then plan the next motorbike route right there.</p>
       }
     />
   );
