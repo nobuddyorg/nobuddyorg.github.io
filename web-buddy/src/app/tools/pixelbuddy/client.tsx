@@ -8,27 +8,45 @@ import { TechStackItem } from "../../components/ToolTechStack";
 const screenshots: ToolScreenshot[] = [
   {
     src: "home.webp",
-    alt: "PixelBuddy home screen with pixel icons and the same home with neon-line icons",
+    alt: "Three PixelBuddy home screens: a pirate island by day, a synthwave highway at dusk with neon-line icons, and Arabian nights after dark",
     title: "A home screen that looks like a game",
-    text: "A big pixel clock, the date, your battery as a game-style HP bar and the weather above your favorite apps, on a dithered sunset sky. Every app icon is redrawn in pixels or as glowing neon lines, and a compact alphabet sits by the screen edge, where your thumb is.",
+    text: "A big pixel clock, the date, your battery as a game-style HP bar and the weather above your favorite apps. Every app icon is redrawn in pixels or as glowing neon lines, a retro world can lie behind them, and a compact alphabet sits by the screen edge, where your thumb is.",
   },
   {
-    src: "world.webp",
-    alt: "A real phone running PixelBuddy with the pixel pet, next to four skies that follow the day",
+    src: "worlds.webp",
+    alt: "Nine of the thirteen retro worlds by day, at dusk and at night",
+    title: "Thirteen retro worlds",
+    text: "Put a world inspired by classic games behind your apps: a pirate island, a haunted mansion, a lava castle, deep space and more. Each is lit by the time of day and most keep rare surprises, like a dragon or a genie. World of the day shows another one every day, and your wallpaper can follow.",
+  },
+  {
+    src: "pets.webp",
+    alt: "The thirteen kinds of pixel pet in four colors",
+    title: "A pixel pet by the search",
+    text: "Choose one of 13 kinds, from critter, pup and bunny to baby dragon, ghost and octopus. It sleeps at night, snacks while the phone charges and says hello when you tap it. Long-press it for a treat, a wash or a game of ball. It never asks for anything.",
+  },
+  {
+    src: "sky.webp",
+    alt: "Home on a calm evening with stars and a sleeping pet, next to the settings that explain the skies",
     title: "A sky that calms down with you",
-    text: "If you like, home becomes a calm pixel world that gets quieter the less you use your phone. Clouds gather while you use apps and clear when you put the phone down, a storm cloud hints that a time limit is near, and the stars come out after a calm evening. A small pixel pet naps when it is calm. It is all off until you turn it on, and what it reads stays on your phone.",
+    text: "Clouds gather while you use apps and clear when you put the phone down. A storm cloud hints that a time limit is near, and the stars come out after a calm evening. It is off until you turn it on, shows no numbers unless you ask, and what it reads stays on your phone.",
   },
   {
     src: "find.webp",
     alt: "Dragging along the alphabet rail and searching for apps",
     title: "Any app in one drag",
-    text: "Drag along the alphabet to jump to any letter, with a small vibration per letter, or swipe up and type. The search finds apps, their shortcuts, your groups and settings pages, forgives missing accents and matches initials. Nothing found? It searches the web instead.",
+    text: "Drag along the alphabet to jump to any letter, with a small vibration per letter, or swipe up and type. The search finds apps, their shortcuts, your groups, settings pages and, if you allow it, contacts. Nothing found? Search the web, the map or the Play Store instead.",
   },
   {
     src: "icon-editor.webp",
-    alt: "The icon style editor with a live preview and presets",
+    alt: "The icon style editor with neon lines and with 16-bit pixels",
     title: "Your icons, your style",
-    text: "Pick one of the presets or make your own style in the live editor: pixels or neon lines, colours and more. Single apps can get their own style, a picture of your choice or a name of your own.",
+    text: "Pick a preset or make your own style in the live editor: pixels, neon lines or the apps' own icons, colors, shapes and more. Icon packs made for other launchers work too, and single apps can get their own style, picture or name.",
+  },
+  {
+    src: "cartridge.webp",
+    alt: "Preview of a shared cartridge with its look on a small home, next to the list of what is shared",
+    title: "Setups you can swap and share",
+    text: "Cartridges are saved setups, such as Work or Night, that change the home screen at once. Put one in by hand, or let an NFC sticker, your Wi-Fi or a place do it. Share one with a friend, who sees a preview first; your apps and limits stay out unless you tick them.",
   },
 ];
 
@@ -71,20 +89,20 @@ const steps: ToolStep[] = [
 
 const highlights: ToolHighlight[] = [
   {
+    title: "As retro as you like",
+    text: "One tap on Retro, Mixed or Clean sets it all. Or choose each yourself: a pixel, slim or analog clock, the phone's own font, or your own picture as the background.",
+  },
+  {
     title: "App groups",
     text: "Put apps together under a pixel symbol. Groups open in place, and suggested groups are only added when you tap them.",
   },
   {
-    title: "Cartridges",
-    text: "Saved setups such as Work or Night change the home screen at once. Put one in by hand, NFC sticker, Wi-Fi or place.",
-  },
-  {
     title: "Time limits and focus mode",
-    text: "Opt-in daily limits per app, and a focus mode that pauses chosen apps for 25 minutes to 4 hours or on weekday schedules.",
+    text: "Opt-in daily limits per app, a focus mode that pauses chosen apps for a while or on a schedule, and a few seconds to breathe before chosen apps open.",
   },
   {
-    title: "A pause before opening",
-    text: "Chosen apps open after a few seconds to breathe, then you decide: open or cancel.",
+    title: "More on home, if you want it",
+    text: "Notification dots, music controls, your next calendar event and one widget. All of it is off until you turn it on.",
   },
   {
     title: "Your own gestures",
@@ -98,6 +116,7 @@ const highlights: ToolHighlight[] = [
 
 const notes: string[] = [
   "Time limits, the pause and focus mode only act where PixelBuddy opens apps. Apps opened from notifications, widgets or recent apps are not stopped.",
+  "To update, install the new release's APK over the old one; your settings stay. PixelBuddy never checks for new versions itself, but the open-source app Obtainium can do it for you.",
   "With weather on, PixelBuddy talks only to Open-Meteo, over HTTPS.",
   "On Samsung phones, Auto Blocker can block the install. On Android 13 and newer, an APK from GitHub may need \"Allow restricted settings\" for notification or usage access.",
 ];
@@ -132,7 +151,7 @@ export default function PixelBuddyClient({
           <br />
           <p><strong>Download.</strong> PixelBuddy isn&apos;t in Google Play yet. Get the APK for Android 10 or newer from the <a href="https://github.com/nobuddyorg/PixelBuddy/releases/latest" target="_blank" rel="noopener noreferrer" title="PixelBuddy releases">latest release on GitHub</a>; the <a href="https://github.com/nobuddyorg/PixelBuddy#install" target="_blank" rel="noopener noreferrer" title="How to install PixelBuddy">README explains how to install it</a>. Available in English and German.</p>
           <br />
-          <p className="text-sm">The screenshots show real apps. Their names and icons belong to their owners; PixelBuddy isn&apos;t affiliated with them.</p>
+          <p className="text-sm">The pictures are drawn by PixelBuddy&apos;s own code, with sample apps in place of real ones.</p>
         </>
       }
     />

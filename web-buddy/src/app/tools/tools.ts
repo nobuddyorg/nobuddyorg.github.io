@@ -88,7 +88,7 @@ export const tools: Tool[] = [
   {
     slug: "pixelbuddy",
     summary:
-      "An Android launcher that turns your home screen into a calm pixel-art game screen.",
+      "An Android launcher that turns your home screen into a calm pixel-art game, with retro worlds and a pet.",
     runs: "device",
     platform: "Android 10+",
     action: {
@@ -105,7 +105,7 @@ export const tools: Tool[] = [
     searchTitle: "Pixel Art Android Launcher",
     tagline: "A calm, retro pixel-art home screen",
     description:
-      "An Android launcher that turns your home screen into a calm, retro pixel-art game screen: a pixel clock, your battery as an HP bar, a dithered sky and every app icon redrawn in pixels or neon lines. No ads, no tracking, no accounts.",
+      "An Android launcher that turns your home screen into a calm, retro pixel-art game screen: a pixel clock, your battery as an HP bar, icons redrawn in pixels or neon lines, 13 retro worlds and a pixel pet. No ads, no tracking, no accounts.",
     logo: "/logos/pixel.svg",
     previewImage: "/logos/pixel_preview.webp",
     previewImageWidth: 1200,
