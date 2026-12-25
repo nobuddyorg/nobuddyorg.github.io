@@ -40,7 +40,7 @@ export interface Tool {
   // Who can use the hosted app. "invite" means sign-in only works for
   // accounts the owner has enabled, whatever the sign-in provider is; say
   // so wherever the app is offered, or "Open app" promises too much.
-  // "limited" means anyone can sign in while places last.
+  // "limited" means anyone can sign in while accounts last.
   access?: Access;
   // Extra label/value pairs for the tool page's fact strip.
   facts?: { label: string; value: string }[];
@@ -520,7 +520,7 @@ export function statusLabel(tool: Tool): string {
 
 export const accessLabels: Record<Access, string> = {
   invite: "Invite only",
-  limited: "Limited places",
+  limited: "Limited accounts",
 };
 
 // The chip on a catalog card: where the tool runs, plus a warning when the
