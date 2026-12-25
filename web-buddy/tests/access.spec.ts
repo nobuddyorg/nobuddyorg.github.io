@@ -38,21 +38,21 @@ test("at least one tool is marked as limited, or the tests below check nothing",
 });
 
 for (const tool of limited) {
-  test(`${tool.name}: the catalog card says that places are limited`, async ({
+  test(`${tool.name}: the catalog card says that accounts are limited`, async ({
     page,
   }) => {
     await page.goto("/");
 
-    await expect(page.locator(`#${tool.slug}`)).toContainText(/limited places/i);
+    await expect(page.locator(`#${tool.slug}`)).toContainText(/limited accounts/i);
   });
 
-  test(`${tool.name}: its page says that places are limited and how to host a copy`, async ({
+  test(`${tool.name}: its page says that accounts are limited and how to host a copy`, async ({
     page,
   }) => {
     await page.goto(`/tools/${tool.slug}`);
     const main = page.locator("main");
 
-    await expect(main.getByText("Limited places", { exact: true })).toBeVisible();
+    await expect(main.getByText("Limited accounts", { exact: true })).toBeVisible();
     await expect(
       main.getByRole("link", { name: "host your own copy" }),
     ).toHaveAttribute("href", /\/docs\/how-to\/host-your-own\.md$/);

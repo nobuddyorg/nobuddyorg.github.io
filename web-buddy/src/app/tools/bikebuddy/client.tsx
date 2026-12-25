@@ -46,7 +46,7 @@ const techStack: TechStackItem[] = [
 
 const needs: string[] = [
   "A web browser",
-  "A Microsoft sign-in, and a free place: the hosted app has a limited number of them",
+  "A Microsoft sign-in, and a free account: the hosted app has a limited number of them",
   "For ridden tours: one or more .gpx files, each at most 10 MB",
   "Optional: JPEG or PNG photos from the ride",
 ];
@@ -104,7 +104,7 @@ const highlights: ToolHighlight[] = [
 ];
 
 const notes: ReactNode[] = [
-  <>The hosted app is open to everyone, but places and storage space are limited. If all places are taken or you need more space, you can <a href="https://github.com/nobuddyorg/BikeBuddy/blob/main/docs/how-to/host-your-own.md" target="_blank" rel="noopener noreferrer">host your own copy</a>: the code is free to use and change (MIT License).</>,
+  <>The hosted app is open to everyone, but accounts and storage space are limited. If all accounts are taken or you need more space, you can <a href="https://github.com/nobuddyorg/BikeBuddy/blob/main/docs/how-to/host-your-own.md" target="_blank" rel="noopener noreferrer">host your own copy</a>: the code is free to use and change (MIT License).</>,
   "Each rider can keep up to 1,000 tours and 100 plans. Very long tracks are thinned out before they are stored.",
   "Routes come from FOSSGIS's public Valhalla server and places from OpenStreetMap's Nominatim. They receive your stops and searches, but not who you are.",
   "Map tiles come from OpenStreetMap, which sees the areas you look at. A photo's position is read from the photo file itself.",
