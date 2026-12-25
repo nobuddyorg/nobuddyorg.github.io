@@ -1,5 +1,7 @@
 import { GITHUB_URL } from "../constants";
 
+type Access = "invite" | "limited";
+
 export interface Tool {
   slug: string;
   name: string;
@@ -38,7 +40,8 @@ export interface Tool {
   // Who can use the hosted app. "invite" means sign-in only works for
   // accounts the owner has enabled, whatever the sign-in provider is; say
   // so wherever the app is offered, or "Open app" promises too much.
-  access?: "invite";
+  // "limited" means anyone can sign in while places last.
+  access?: Access;
   // Extra label/value pairs for the tool page's fact strip.
   facts?: { label: string; value: string }[];
 }
@@ -196,7 +199,7 @@ export const tools: Tool[] = [
     summary: "Your GPX tours and photos on a map, plus a motorbike route planner.",
     runs: "browser",
     platform: "Web app",
-    access: "invite",
+    access: "limited",
     facts: [
       { label: "Sign-in", value: "Microsoft account" },
       { label: "Your data", value: "Export it, or delete your account" },
@@ -515,11 +518,16 @@ export function statusLabel(tool: Tool): string {
       : "Ready";
 }
 
+export const accessLabels: Record<Access, string> = {
+  invite: "Invite only",
+  limited: "Limited places",
+};
+
 // The chip on a catalog card: where the tool runs, plus a warning when the
 // hosted app is not open to everyone.
 export function platformLabel(tool: Tool): string {
-  return tool.access === "invite"
-    ? `${tool.platform} · invite only`
+  return tool.access
+    ? `${tool.platform} · ${accessLabels[tool.access].toLowerCase()}`
     : tool.platform;
 }
 

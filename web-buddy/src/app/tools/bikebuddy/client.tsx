@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import ToolClientPage, {
   type ToolStep,
   type ToolHighlight,
@@ -45,16 +46,16 @@ const techStack: TechStackItem[] = [
 
 const needs: string[] = [
   "A web browser",
-  "A Microsoft sign-in that has been given access: the hosted app is invite-only",
+  "A Microsoft sign-in, and a free place: the hosted app has a limited number of them",
   "For ridden tours: one or more .gpx files, each at most 10 MB",
   "Optional: JPEG or PNG photos from the ride",
 ];
 
 const steps: ToolStep[] = [
   {
-    title: "Sign in with an invited account",
+    title: "Sign in",
     text: (
-      <>The hosted app only lets in accounts that have been given access. With one, open <a href="https://nobuddy.org/BikeBuddy" target="_blank" rel="noopener noreferrer">BikeBuddy</a> and click &quot;Sign In&quot;. You can pick the language first.</>
+      <>Open <a href="https://nobuddy.org/BikeBuddy" target="_blank" rel="noopener noreferrer">BikeBuddy</a> and click &quot;Sign In&quot;. You can pick the language first.</>
     ),
   },
   {
@@ -102,8 +103,8 @@ const highlights: ToolHighlight[] = [
   },
 ];
 
-const notes: string[] = [
-  "The hosted app is invite-only. A Microsoft sign-in alone is not enough: the account has to be given access first. Without an invitation you can run your own copy from the code on GitHub.",
+const notes: ReactNode[] = [
+  <>The hosted app is open to everyone, but places and storage space are limited. If all places are taken or you need more space, you can <a href="https://github.com/nobuddyorg/BikeBuddy/blob/main/docs/how-to/host-your-own.md" target="_blank" rel="noopener noreferrer">host your own copy</a>: the code is free to use and change (MIT License).</>,
   "Each rider can keep up to 1,000 tours and 100 plans. Very long tracks are thinned out before they are stored.",
   "Routes come from FOSSGIS's public Valhalla server and places from OpenStreetMap's Nominatim. They receive your stops and searches, but not who you are.",
   "Map tiles come from OpenStreetMap, which sees the areas you look at. A photo's position is read from the photo file itself.",

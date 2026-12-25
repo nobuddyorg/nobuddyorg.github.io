@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import {
+  accessLabels,
   getCatalog,
   getCatalogEntries,
   hasOwnPage,
@@ -92,8 +93,8 @@ export default function ToolClientPage({
   const facts = [
     { label: "Works on", value: tool.platform },
     { label: "Status", value: statusLabel(tool) },
-    ...(tool.access === "invite"
-      ? [{ label: "Access", value: "Invite only" }]
+    ...(tool.access
+      ? [{ label: "Access", value: accessLabels[tool.access] }]
       : []),
     { label: "Source", value: "Open source" },
     ...(tool.facts ?? []),
