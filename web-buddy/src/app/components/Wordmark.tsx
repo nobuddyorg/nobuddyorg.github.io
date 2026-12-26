@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 
-// The "no" is underlined, the "buddy" is rust: the same two-tone split the
-// tool names use (PixelBuddy, PeekBuddy, ...).
+// The "buddy" is rust: the same two-tone split the tool names use
+// (PixelBuddy, PeekBuddy, ...).
 export default function Wordmark() {
   return (
     <Link
@@ -28,8 +28,7 @@ export default function Wordmark() {
         className="hidden shrink-0 dark:block"
       />
       <span>
-        <span className="border-b-[3px] border-foreground">no</span>
-        <span className="text-accent">buddy</span>
+        no<span className="text-accent">buddy</span>
       </span>
     </Link>
   );
