@@ -3,6 +3,9 @@ export const GITHUB_URL = "https://github.com/nobuddyorg";
 export const SITE_NAME = "Creative Tools for Nerds";
 export const AUTHOR_NAME = "nobuddy";
 export const LEGAL_AUTHOR = "Matthias Eggert";
+// The postal address § 5 DDG and § 18 MStV require in the Impressum.
+export const LEGAL_STREET = "Oeserstr. 107";
+export const LEGAL_CITY = "65934 Frankfurt";
 // The home page's meta description, which is usually the snippet under the
 // result on Google and Bing. It names what the tools actually do, since
 // those are the words people search for; results cut it after ~155 chars.
