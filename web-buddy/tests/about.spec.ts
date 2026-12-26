@@ -26,6 +26,20 @@ test("navigate to About page and verify content", async ({ page }) => {
   await expect(purposeText).toContainText("purely private");
 });
 
+test("both languages name the operator with a postal address", async ({
+  page,
+}) => {
+  await page.goto("/about");
+
+  const responsible = page.getByTestId("about-responsible");
+  await expect(responsible).toHaveCount(2);
+  for (const section of await responsible.all()) {
+    await expect(section).toContainText("Matthias Eggert");
+    await expect(section).toContainText("Oeserstr. 107");
+    await expect(section).toContainText("65934 Frankfurt");
+  }
+});
+
 test("German Impressum section is marked lang=\"de\"", async ({ page }) => {
   await page.goto("/about");
 

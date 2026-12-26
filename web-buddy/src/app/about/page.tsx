@@ -1,6 +1,12 @@
 import { createMetadata } from "../metadata";
 import JsonLd, { type JsonLdData } from "../components/JsonLd";
-import { SITE_URL, LEGAL_AUTHOR, AUTHOR_NAME } from "../constants";
+import {
+  SITE_URL,
+  LEGAL_AUTHOR,
+  LEGAL_STREET,
+  LEGAL_CITY,
+  AUTHOR_NAME,
+} from "../constants";
 
 const title = "About / Impressum";
 const description =
@@ -91,7 +97,17 @@ const contactLink =
 function EnglishSection() {
   return (
     <Panel usage="nobuddy about --lang=en" title="Legal notice">
-      <Option flag="Responsible">{LEGAL_AUTHOR}, Germany</Option>
+      <Option flag="Responsible" testId="about-responsible">
+        <address className="not-italic">
+          {LEGAL_AUTHOR}
+          <br />
+          {LEGAL_STREET}
+          <br />
+          {LEGAL_CITY}
+          <br />
+          Germany
+        </address>
+      </Option>
       <Option flag="Contact" testId="about-contact">
         E-mail: info@nobuddy.org
         <br />
@@ -121,7 +137,17 @@ function EnglishSection() {
 function GermanSection() {
   return (
     <Panel lang="de" usage="nobuddy about --lang=de" title="Impressum">
-      <Option flag="Verantwortlich">{LEGAL_AUTHOR}, Deutschland</Option>
+      <Option flag="Verantwortlich" testId="about-responsible">
+        <address className="not-italic">
+          {LEGAL_AUTHOR}
+          <br />
+          {LEGAL_STREET}
+          <br />
+          {LEGAL_CITY}
+          <br />
+          Deutschland
+        </address>
+      </Option>
       <Option flag="Kontakt" testId="about-contact">
         E-Mail: info@nobuddy.org
         <br />
