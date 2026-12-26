@@ -42,7 +42,7 @@ test.describe("dark mode hover contrast", () => {
   }) => {
     await page.goto("/");
 
-    const link = page.locator("footer a", { hasText: "nobuddy" }).first();
+    const link = page.locator("footer a", { hasText: "About" });
     await link.hover();
     await page.waitForTimeout(TRANSITION_SETTLE_MS);
     const color = await link.evaluate((node) => getComputedStyle(node).color);

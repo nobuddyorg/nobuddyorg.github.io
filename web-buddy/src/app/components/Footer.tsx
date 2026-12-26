@@ -1,23 +1,20 @@
 import Link from "next/link";
 import { GITHUB_URL } from "../constants";
-import Wordmark from "./Wordmark";
 
+// Quieter than the header's links, but still 44px tall for touch.
 const navLink =
-  "inline-flex min-h-11 items-center font-semibold text-foreground transition-colors hover:text-accent";
+  "inline-flex min-h-11 items-center transition-colors hover:text-accent";
 
 export default function Footer() {
   return (
     <footer className="border-t-2 border-rule bg-background text-muted">
-      <div className="mx-auto flex max-w-[81.5rem] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-8 sm:px-8">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-          <Wordmark />
-          <p className="text-[0.9375rem] leading-normal">
-            A private, non-commercial project.
-          </p>
-        </div>
+      <div className="mx-auto flex max-w-[81.5rem] flex-wrap items-center justify-between gap-x-8 px-4 py-4 sm:px-8">
+        <p className="text-sm leading-normal">
+          A private, non-commercial project.
+        </p>
         <nav
           aria-label="Footer"
-          className="flex flex-wrap items-center gap-x-7 text-[0.9375rem]"
+          className="flex flex-wrap items-center gap-x-5 text-sm"
         >
           <Link href="/#tools" className={navLink}>
             Tools

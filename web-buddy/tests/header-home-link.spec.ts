@@ -1,10 +1,10 @@
 import { test, expect } from "@playwright/test";
 
-test.describe("footer home link", () => {
+test.describe("header home link", () => {
   test("navigates in the same tab, not target=_blank", async ({ page }) => {
     await page.goto("/");
 
-    const homeLink = page.getByRole("contentinfo").getByRole("link", {
+    const homeLink = page.getByRole("banner").getByRole("link", {
       name: "nobuddy",
     });
     await expect(homeLink).toHaveAttribute("href", "/");
