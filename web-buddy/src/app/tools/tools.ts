@@ -196,7 +196,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "bikebuddy",
-    summary: "Your GPX tours and photos on a map, plus a motorbike route planner.",
+    summary: "Your GPX tours and photos on a map, plus a planner for motorbike routes and trips.",
     runs: "browser",
     platform: "Web app",
     access: "limited",
@@ -209,12 +209,12 @@ export const tools: Tool[] = [
     searchTitle: "GPX Ride Map & Route Planner",
     tagline: "Your ride, your routes, your memories",
     description:
-      "Upload GPX tours, visualize them on a map, attach photos, and plan motorbike routes. Powered by Azure Functions and Cosmos DB.",
+      "Upload GPX tours, see them on a map with your photos, and plan motorbike routes and multi-day trips with weather. Powered by Azure Functions and Cosmos DB.",
     logo: "/logos/bike.svg",
     previewImage: "/logos/bike_preview.webp",
     previewImageWidth: 1280,
     previewImageHeight: 800,
-    tags: ["Cycling", "Motorcycling", "Route planner", "GPX", "Heatmaps", "Azure", "Serverless"],
+    tags: ["Cycling", "Motorcycling", "Route planner", "Trip planner", "GPX", "Azure", "Serverless"],
     github: `${GITHUB_URL}/BikeBuddy`,
     liveUrl: "https://nobuddy.org/BikeBuddy",
     status: "ready",
