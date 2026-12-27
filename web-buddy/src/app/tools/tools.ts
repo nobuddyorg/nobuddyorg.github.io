@@ -282,7 +282,7 @@ export const tools: Tool[] = [
       "TypeScript",
     ],
     github: `${GITHUB_URL}/DiceBuddy`,
-    liveUrl: "https://nobuddy.org/DiceBuddy",
+    liveUrl: "https://dice.nobuddy.org",
     status: "ready",
   },
   {
