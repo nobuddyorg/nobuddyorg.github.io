@@ -362,7 +362,7 @@ export const tools: Tool[] = [
       "Tools",
     ],
     github: `${GITHUB_URL}/GameGalleryBuddy`,
-    liveUrl: "https://gamegallerybuddy.nobuddy.org",
+    liveUrl: "https://gamegallery.nobuddy.org",
     status: "ready",
   },
   {
