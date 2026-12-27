@@ -216,7 +216,7 @@ export const tools: Tool[] = [
     previewImageHeight: 800,
     tags: ["Cycling", "Motorcycling", "Route planner", "Trip planner", "GPX", "Azure", "Serverless"],
     github: `${GITHUB_URL}/BikeBuddy`,
-    liveUrl: "https://nobuddy.org/BikeBuddy",
+    liveUrl: "https://bike.nobuddy.org",
     status: "ready",
   },
   {
