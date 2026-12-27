@@ -65,6 +65,25 @@ From the repo root, `./build.sh` does a full local sanity check: a clean
 Pushes to `main` automatically build and deploy the site to
 [nobuddy.org](https://nobuddy.org) via `.github/workflows/pages-deploy.yml`.
 
+## DNS
+
+[`dns/main.tf`](dns/main.tf) holds the DNS records of the Buddies that GitHub
+Pages serves at a subdomain, such as `dice.nobuddy.org`. A merge to `main`
+applies it to Cloudflare via `.github/workflows/dns.yml`, with the organisation
+secret `CLOUDFLARE_DNS`. All other records of the zone stay untouched.
+
+To give a Buddy a subdomain:
+
+1. In its repository, set the custom domain under Settings → Pages. This comes
+   first, so that the name never points to GitHub without an owner.
+2. Add one line to `pages_sites` in `dns/main.tf` and merge it.
+3. Once GitHub has issued the certificate, tick "Enforce HTTPS" and deploy the
+   Buddy again.
+
+There is no state file: every run looks up the existing records in Cloudflare
+and imports them. So it never deletes anything. After removing a line, delete
+the record in Cloudflare by hand.
+
 ## Contributing
 
 Every Buddy is a normal open-source repo: fork it, run it locally, send a
