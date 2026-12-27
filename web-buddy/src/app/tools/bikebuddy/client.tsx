@@ -55,7 +55,7 @@ const steps: ToolStep[] = [
   {
     title: "Sign in",
     text: (
-      <>Open <a href="https://nobuddy.org/BikeBuddy" target="_blank" rel="noopener noreferrer">BikeBuddy</a> and click &quot;Sign In&quot;. You can pick the language first.</>
+      <>Open <a href="https://bike.nobuddy.org" target="_blank" rel="noopener noreferrer">BikeBuddy</a> and click &quot;Sign In&quot;. You can pick the language first.</>
     ),
   },
   {
