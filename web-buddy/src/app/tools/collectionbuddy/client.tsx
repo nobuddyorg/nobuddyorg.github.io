@@ -9,19 +9,39 @@ const imageDir = "/images/collection-buddy";
 
 const screenshots: ToolScreenshot[] = [
   {
-    src: "login.webp",
-    alt: "Secure Authentication",
-    text: "Get started with secure authentication powered by Supabase and Google OAuth. Sign up or log in with ease to access your personal collection catalog. Your data is protected and always available when you need it. No need to share any details, just use your existing Google Account",
-  },
-  {
     src: "collection.webp",
     alt: "Collection Overview",
-    text: "View your entire collection at a glance with beautiful card layouts showing title, description, location, and images. Use the search box to instantly filter by any of that, even location and tags, so you can find one item in a collection of hundreds.",
+    text: "Every entry leads with its photos, next to a title, a description, a place and tags. The search box looks through all of that text at once, and a tag on a card lists everything that carries it.",
+  },
+  {
+    src: "lookup.webp",
+    alt: "Do I already have this?",
+    text: "At a flea market, take a photo and see which of your entries look like it, in your own and in shared collections. The photo stays on your device: only a numeric fingerprint of it is compared.",
+  },
+  {
+    src: "suggestions.webp",
+    alt: "AI suggestions from a photo",
+    text: "One press offers a title, a place, tags and the text on the item, each yours to take or leave. Off until you turn it on, and the photo only goes to an AI model at Cloudflare when you press the button.",
+  },
+  {
+    src: "background-removal.webp",
+    alt: "Background removal",
+    text: "See each photo with and without its background before it uploads, and keep the one you like. The model runs entirely in your browser.",
+  },
+  {
+    src: "photo-editing.webp",
+    alt: "Photo editing",
+    text: "Crop, rotate, straighten and adjust a stored photo, one edit after another, with undo. Nothing is stored until you save.",
   },
   {
     src: "map.webp",
     alt: "Location Mapping",
-    text: "Track where your items are located or where you found them with integrated mapping features. Perfect for collectors who want to remember acquisition locations. Especially useful for remembering: 'Hm, I found this at the flea market in 2020.' when you come to the same spot again.",
+    text: "Give an entry a place and see the whole collection on a map. Press a pin to list what is from there.",
+  },
+  {
+    src: "login.webp",
+    alt: "Secure Authentication",
+    text: "Sign in with the Google account you already have. After that, save a passkey and get in with your fingerprint, face or screen lock.",
   },
 ];
 
@@ -30,7 +50,6 @@ const techStack: TechStackItem[] = [
   { name: "React", url: "https://reactjs.org/" },
   { name: "TypeScript", url: "https://www.typescriptlang.org/" },
   { name: "Tailwind CSS", url: "https://tailwindcss.com/" },
-  { name: "Framer Motion", url: "https://www.framer.com/motion/" },
   { name: "Supabase", url: "https://supabase.com/" },
   { name: "PostgreSQL", url: "https://www.postgresql.org/" },
   { name: "Authentication", url: "https://supabase.com/docs/guides/auth" },
@@ -42,7 +61,10 @@ const techStack: TechStackItem[] = [
   { name: "GitHub Pages", url: "https://pages.github.com/" },
   { name: "Collections", url: "https://en.wikipedia.org/wiki/Collecting" },
   { name: "PWA", url: "https://web.dev/progressive-web-apps/" },
+  { name: "Leaflet", url: "https://leafletjs.com/" },
   { name: "Open Street Map", url: "https://www.openstreetmap.org/" },
+  { name: "ONNX Runtime Web", url: "https://onnxruntime.ai/" },
+  { name: "Workers AI", url: "https://developers.cloudflare.com/workers-ai/" },
 ];
 
 const needs: string[] = [
@@ -55,7 +77,7 @@ const steps: ToolStep[] = [
   {
     title: "Sign in with an invited account",
     text: (
-      <>The hosted app only lets in accounts that have been given access. With one, open <a href="https://nobuddy.org/CollectionBuddy" target="_blank" rel="noopener noreferrer">CollectionBuddy</a> and sign in with Google.</>
+      <>The hosted app only lets in accounts that have been given access. With one, open <a href="https://collection.nobuddy.org" target="_blank" rel="noopener noreferrer">CollectionBuddy</a> and sign in with Google.</>
     ),
   },
   {
@@ -64,7 +86,7 @@ const steps: ToolStep[] = [
   },
   {
     title: "Add an item",
-    text: "Click + above the item grid. Only the title is required; description, place and tags are optional.",
+    text: "Click \"New entry\" above the grid. Only the title is required; description, place and tags are optional.",
   },
   {
     title: "Add photos",
@@ -78,16 +100,8 @@ const steps: ToolStep[] = [
 
 const highlights: ToolHighlight[] = [
   {
-    title: "Background removal",
-    text: "Tick \"Remove backgrounds\" and each photo is offered without its background before upload. It is processed in your browser.",
-  },
-  {
-    title: "Do I already have this?",
-    text: "Tick \"Look up by photo\", then take or choose a photo to find entries that look like it, in your own and in shared collections.",
-  },
-  {
-    title: "Photo editing",
-    text: "Crop, rotate, straighten and adjust brightness, contrast and saturation of a stored photo, with undo.",
+    title: "Both sides of a coin",
+    text: "An entry holds any number of photos. Two of them share the card side by side, and each device can choose square, portrait or uncropped.",
   },
   {
     title: "Share a category",
@@ -98,15 +112,25 @@ const highlights: ToolHighlight[] = [
     text: "Export a category you own as a .zip with every item's data and photos. Import makes a new category from it.",
   },
   {
-    title: "Passkey sign-in",
-    text: "After the first Google sign-in, save a passkey and sign in with fingerprint, face or screen lock.",
+    title: "Tags as you type",
+    text: "The tags a collection already has are offered while you type, the most used first, so the spelling stays the same.",
+  },
+  {
+    title: "Undo a delete",
+    text: "Deleted the wrong item, photo or category? Undo is in the confirmation, or press Ctrl+Z.",
+  },
+  {
+    title: "Your look",
+    text: "German or English, light, dark or as your system, and a theme, black or white background behind cut-outs.",
   },
 ];
 
 const notes: string[] = [
   "The hosted app is invite-only. A Google account alone is not enough: the account has to be given access first. Without an invitation you can run your own copy from the code on GitHub.",
   "Every account starts with Google; there is no e-mail and password sign-in.",
-  "Storage is limited per account and for all accounts together. When the shared limit is reached, uploads are refused.",
+  "Each account has room for 512 MiB or 10,000 photos, and the account menu shows how much is used. There is also a limit for all accounts together; when either is reached, uploads are refused.",
+  "Background removal, photo lookup and AI suggestions are optional and off by default. The first two download a model once, about 90 MB and 24 MB.",
+  "AI suggestions are limited to 150 photos a day per account, and can be wrong: check years and names.",
   "\"Delete account\" has no undo and removes every collection, photo and share, so export first.",
 ];
 
@@ -137,7 +161,7 @@ export default function CollectionBuddyClient({
       description={
         <>
           <p><strong>CollectionBuddy</strong> is your elegant solution for cataloging personal collections. Whether you&apos;re organizing stamps, coins, trading cards, or any other collectibles, CollectionBuddy provides a beautiful and intuitive interface to keep track of your treasures.</p>
-          <p>Built with modern web technologies like Next.js, React, and Supabase, it offers a seamless experience for adding, viewing, and managing your collection items. The responsive design works perfectly on desktop and mobile devices and can even be installed as a PWA app on your phone.</p>
+          <p>Built with modern web technologies like Next.js, React, and Supabase, it adds what a collector actually needs: a photo finds the items you have that look like it, backgrounds come off in the browser, and an optional AI suggests title and tags. The responsive design works perfectly on desktop and mobile devices and can even be installed as a PWA app on your phone.</p>
         </>
       }
     />
