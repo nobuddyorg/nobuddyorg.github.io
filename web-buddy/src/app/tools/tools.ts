@@ -85,7 +85,7 @@ export const tools: Tool[] = [
       "Tailwind CSS",
     ],
     github: `${GITHUB_URL}/CollectionBuddy`,
-    liveUrl: "https://nobuddy.org/CollectionBuddy",
+    liveUrl: "https://collection.nobuddy.org",
     status: "ready",
   },
   {
@@ -155,7 +155,7 @@ export const tools: Tool[] = [
       "Outdoor",
     ],
     github: `${GITHUB_URL}/PowerTrailBuddy`,
-    liveUrl: "https://nobuddy.org/PowerTrailBuddy",
+    liveUrl: "https://powertrail.nobuddy.org",
     status: "ready",
   },
   {
@@ -249,7 +249,7 @@ export const tools: Tool[] = [
       "Tools",
     ],
     github: `${GITHUB_URL}/ExposureBuddy`,
-    liveUrl: "https://nobuddy.org/ExposureBuddy",
+    liveUrl: "https://exposure.nobuddy.org",
     status: "ready",
   },
   {
