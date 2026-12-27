@@ -9,17 +9,37 @@ const screenshots: ToolScreenshot[] = [
   {
     src: "trail.webp",
     alt: "A Trail at a Glance",
-    text: "Pick a trail and see its caches on the map in walking order, with the number of caches, the walk's length and time, caches per hour, the nearest parking and a warning for caches with recent DNFs or maintenance requests. Export it as GPX for another navigation app.",
+    text: "Pick a trail and see its caches on the map in walking order, with the walk's length and time, caches per hour, when you are back, the nearest parking and a warning for caches with recent DNFs or maintenance requests. Export it as GPX for another navigation app.",
   },
   {
     src: "trails.webp",
-    alt: "Your Pocket Query, Ranked",
-    text: "Import a Pocket Query .zip or .gpx, or share it to the app from your phone. PowerTrailBuddy links caches that are close to each other, splits long chains into walks of the length you choose and ranks them by caches per hour. Set your own limits for difficulty, terrain, gaps and trail size, or pick a preset.",
+    alt: "Trails That Fit Your Time",
+    text: "PowerTrailBuddy links caches that are close to each other and ranks the trails by caches per hour. Say you have an hour and a half, and long chains are cut into walks that fit, the way back included.",
+  },
+  {
+    src: "daylight.webp",
+    alt: "Back Before Dark",
+    text: "Each trail says when you are back if you start now, when the sun sets there and by when to start to stay in daylight. Walks that would end after sunset are marked in the list. It is all worked out on your device.",
+  },
+  {
+    src: "close-by.webp",
+    alt: "Caches Close By",
+    text: "A trail also lists caches within reach that your settings leave out, each with the detour it costs. Add one and the walk takes it along. A cache on no trail tells you why.",
+  },
+  {
+    src: "routes.webp",
+    alt: "Real Footpaths, If You Want",
+    text: "Turn on walking routes and distances follow real footpaths. Trails split where a motorway or a river lies between two caches. Off by default, because it sends the caches' coordinates to a routing server.",
   },
   {
     src: "walk.webp",
     alt: "Walk It Cache by Cache",
-    text: "Start a guided walk from either end or any cache: the next cache with distance, a compass arrow and a \"you're close\" alert. Mark found, not found or skip, and export field notes to log the whole walk at once. Progress is kept if you close the app, and with walking routes on, distances follow real footpaths.",
+    text: "Start from either end or any cache: the next cache with distance, a compass arrow and a \"you're close\" alert. Mark it found, not found or skip, or tap another cache on the map to go there first.",
+  },
+  {
+    src: "finish.webp",
+    alt: "From Progress to Field Notes",
+    text: "On the way you see how long the rest takes and when you are back. At the end, fetch the caches you skipped, find the way back to the parking and export field notes to log the whole walk at once.",
   },
 ];
 
@@ -74,15 +94,15 @@ const highlights: ToolHighlight[] = [
   },
   {
     title: "Sort, filter, search",
-    text: "Sort by best rate, most caches, nearest or shortest. Filter by distance and time, or find a cache by code or name.",
+    text: "Sort by best rate, most caches, nearest or shortest. Filter to short walks or trails near you, or find a cache by code or name.",
   },
   {
     title: "Cache details and links",
-    text: "Latest logs, the hint (hidden until you ask), and links to the cache page and to your navigation app.",
+    text: "Latest logs, the hint (hidden until you ask), and links to the cache page, your navigation app and walking directions. Mark a cache as found or ignore it, and it leaves every trail.",
   },
   {
-    title: "Trails split at barriers",
-    text: "With walking routes on, a trail splits where no footpath links two caches, such as across a motorway or a river.",
+    title: "Your own limits",
+    text: "Set the highest difficulty and terrain, the largest gap, the trail size, the longest walk and which cache types count, or pick a preset.",
   },
   {
     title: "Other GPX sources",
@@ -92,6 +112,7 @@ const highlights: ToolHighlight[] = [
 
 const notes: string[] = [
   "Walking routes are opt-in. When they are on, the coordinates of caches in candidate trails are sent to routing.openstreetmap.de. The map itself comes from OpenStreetMap.",
+  "The caches in the screenshots are invented and placed along real footpaths near Munich.",
   "Offline, only the map areas you looked at while online are shown.",
   "Sharing a file to the app works on Android after installing it. iOS does not let web apps receive shared files; use Import there.",
 ];
