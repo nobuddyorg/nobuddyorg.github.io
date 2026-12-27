@@ -37,7 +37,7 @@ const screenshots: ToolScreenshot[] = [
   {
     src: "plan.webp",
     alt: "Plan a motorbike route",
-    text: "Search for places or click the map, set how many kilometres of motorway you accept to get out of the city, and ask for curvier roads or a round trip. Save the plan, or take it along as a GPX file.",
+    text: "Search for places, click the map or drag the route to where it should lead. Set how many kilometres of motorway you accept to get out of the city, and ask for curvier roads or a round trip. Save the plan, or take it along as a GPX file.",
   },
   {
     src: "detail.webp",
