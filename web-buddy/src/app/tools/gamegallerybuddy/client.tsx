@@ -46,7 +46,7 @@ const steps: ToolStep[] = [
   {
     title: "Open the site",
     text: (
-      <>Open <a href="https://gamegallerybuddy.nobuddy.org" target="_blank" rel="noopener noreferrer">GameGalleryBuddy</a>.</>
+      <>Open <a href="https://gamegallery.nobuddy.org" target="_blank" rel="noopener noreferrer">GameGalleryBuddy</a>.</>
     ),
   },
   {
