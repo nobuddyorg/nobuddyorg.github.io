@@ -21,7 +21,7 @@ const screenshots: ToolScreenshot[] = [
   {
     src: "suggestions.webp",
     alt: "AI suggestions from a photo",
-    text: "One press offers a title, a place, tags and the text on the item, each yours to take or leave. Off until you turn it on, and the photo only goes to an AI model at Cloudflare when you press the button.",
+    text: "One press offers a title, a place, tags and the text on the item, each yours to take or leave. Off until you turn it on, and the photo only goes to an AI model at Cloudflare when you press the button. The answer in the picture is an example.",
   },
   {
     src: "background-removal.webp",
@@ -131,6 +131,7 @@ const notes: string[] = [
   "Each account has room for 512 MiB or 10,000 photos, and the account menu shows how much is used. There is also a limit for all accounts together; when either is reached, uploads are refused.",
   "Background removal, photo lookup and AI suggestions are optional and off by default. The first two download a model once, about 90 MB and 24 MB.",
   "AI suggestions are limited to 150 photos a day per account, and can be wrong: check years and names.",
+  "The items in the screenshots are public-domain photographs (CC0) from The Met's Open Access collection.",
   "\"Delete account\" has no undo and removes every collection, photo and share, so export first.",
 ];
 
