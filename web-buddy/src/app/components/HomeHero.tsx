@@ -14,7 +14,7 @@ export default function HomeHero() {
         {/* Each phrase is its own inline-block, so the headline breaks
             between phrases first and only wraps inside one when the
             screen is narrower than the phrase itself. The line height
-            keeps the amber box clear of the comma above it. */}
+            keeps the paint stroke clear of the comma above it. */}
         <h1
           id="hero-heading"
           data-testid="hero-heading"
@@ -24,9 +24,7 @@ export default function HomeHero() {
           <span className="inline-block">carefully built,</span>{" "}
           <span className="inline-block">
             made to be{" "}
-            <span className="rounded-md bg-amber px-[0.12em] text-on-amber">
-              useful.
-            </span>
+            <span className="paint-stroke">useful.</span>
           </span>
         </h1>
 
