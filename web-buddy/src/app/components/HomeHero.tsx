@@ -20,9 +20,9 @@ export default function HomeHero() {
           className="mb-4 max-w-[50rem] font-display text-[clamp(1.75rem,9.2vw,3.5rem)] font-extrabold leading-[1.05] tracking-[-0.025em]"
         >
           <span className="inline-block">Open source,</span>{" "}
-          <span className="inline-block">mildly overengineered,</span>{" "}
+          <span className="inline-block">carefully built,</span>{" "}
           <span className="inline-block">
-            built for <span className="text-accent">fun.</span>
+            made to be <span className="text-accent">useful.</span>
           </span>
         </h1>
 
