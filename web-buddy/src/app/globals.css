@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /* The palette comes from the Buddy icons: cream paper, the icons' dark-brown
-   outline, their amber fill, and a rust accent for the wordmark and small
-   labels. Every surface reads these tokens, so the dark theme below is a
+   outline, their amber fill, and an orange accent for the wordmark, the
+   category headers and small labels. Every surface reads these tokens, so the dark theme below is a
    swap of values rather than a second set of utility classes. */
 :root {
   --background: #fbf6ed;
@@ -19,21 +19,35 @@
   --dash: #8a7d68;
   --amber: #f9b62b;
   --amber-soft: #fde9b8;
-  /* Rust. Used as text, so it has to clear 4.5:1 on --background and
-     --surface; #ad5725 (the logo's shade) only just did. */
-  --accent: #9c4a1c;
+  /* The line above each group of the catalog; 3:1 against the page. */
+  --divider: #9a8660;
+  /* The site's orange. Used as text, so it has to clear 4.5:1 on
+     --background and --surface, which the dark theme's brighter shade
+     doesn't on paper. */
+  --accent: #b04c00;
   /* Inverted band ("House rules", "Under the hood"). */
   --panel: #2d2410;
   --panel-ink: #faf3e7;
   --panel-muted: #d9ccb0;
   --panel-line: #5a4d33;
-  /* Tile behind a Buddy icon. The icons carry their own dark outline, so
-     they always sit on a light plate, in both themes. */
-  --plate: #fffaf0;
   --shadow: #2d2410;
   --cta-line: #2d2410;
   /* Text on an amber fill; the same in both themes. */
   --on-amber: #2d2410;
+  /* Text on a fill in an app's colour; the same in both themes. */
+  --on-app: #1c1914;
+}
+
+/* An app's colours, for everything inside the element. The values come from
+   tools.ts through appColor(). --app is the colour itself, for fills and
+   shadows; --app-ink is the shade that is readable as text. */
+[data-app-color] {
+  --app-ink: var(--app-on-light);
+}
+@media (prefers-color-scheme: dark) {
+  [data-app-color] {
+    --app-ink: var(--app);
+  }
 }
 
 @theme inline {
@@ -43,6 +57,9 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-rule: var(--rule);
+  --color-divider: var(--divider);
+  --color-app: var(--app);
+  --color-app-ink: var(--app-ink);
   --color-hairline: var(--hairline);
   --color-dash: var(--dash);
   --color-amber: var(--amber);
@@ -52,7 +69,6 @@
   --color-panel-ink: var(--panel-ink);
   --color-panel-muted: var(--panel-muted);
   --color-panel-line: var(--panel-line);
-  --color-plate: var(--plate);
   --color-cta-line: var(--cta-line);
   --color-on-amber: var(--on-amber);
   --font-sans: var(--font-inter);
@@ -77,13 +93,13 @@
     --hairline: #34312c;
     --dash: #857c6b;
     --amber-soft: #3b2f14;
-    --accent: #e9a070;
+    --divider: #7d7262;
+    --accent: #f2a93b;
     /* One step lighter than the page, so the band still reads as a band. */
     --panel: #282521;
     --panel-ink: #f3e9d6;
     --panel-muted: #c9bda6;
     --panel-line: #454039;
-    --plate: #f6ecd9;
     --shadow: #000000;
     --cta-line: #f9b62b;
   }
@@ -146,6 +162,20 @@ html {
   .btn-primary:active {
     transform: translate(2px, 2px);
     box-shadow: 1px 1px 0 var(--shadow);
+  }
+
+  /* The same button in an app's colour, on that app's page. */
+  .btn-app {
+    border-color: var(--on-app);
+    background: var(--app);
+    color: var(--on-app);
+  }
+
+  /* A screenshot: small corners and a hard shadow in the app's colour. */
+  .app-shot {
+    display: block;
+    border-radius: 4px;
+    box-shadow: 6px 6px 0 var(--app);
   }
 
   .btn-secondary {
@@ -216,7 +246,27 @@ html {
   }
 }
 
-/* A tile in the home page's icon tray. */
+/* For a logo that looks faint on its tile: a dark line around its shape. */
+.logo-outline {
+  filter: drop-shadow(0.75px 0 0 #2d2410) drop-shadow(-0.75px 0 0 #2d2410)
+    drop-shadow(0 0.75px 0 #2d2410) drop-shadow(0 -0.75px 0 #2d2410);
+}
+
+/* The arrow of a collapsible section; the browser's own is switched off. */
+.disclosure > summary {
+  list-style: none;
+}
+.disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.disclosure-arrow {
+  transition: transform 0.12s ease;
+}
+.disclosure[open] > summary .disclosure-arrow {
+  transform: rotate(180deg);
+}
+
+/* A tile in the home page's logo grid. */
 .tray-tile {
   transition: transform 0.12s ease;
 }
@@ -229,6 +279,7 @@ html {
   .btn-primary,
   .btn-secondary,
   .text-link,
+  .disclosure-arrow,
   .tray-tile {
     transition: none;
   }

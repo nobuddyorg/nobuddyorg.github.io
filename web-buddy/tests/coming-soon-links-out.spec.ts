@@ -15,7 +15,7 @@ test("every coming-soon card links out to its GitHub repo", async ({
   for (const tool of comingSoon) {
     const link = page
       .locator(`#${tool.slug}`)
-      .getByRole("link", { name: `Follow ${tool.name} on GitHub` });
+      .getByRole("link", { name: `Follow on GitHub: ${tool.name}` });
     await expect(link).toHaveCount(1);
     await expect(link).toHaveAttribute("href", tool.github);
   }

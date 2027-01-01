@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import {
   tools,
   getCatalogEntries,
-  primaryAction,
+  platformLabel,
 } from "../src/app/tools/tools";
 
 const readyTools = tools.filter((t) => t.status === "ready");
@@ -25,22 +25,19 @@ test.describe("NoBuddy catalog - cards section", () => {
     await expect(readyCards.first()).toBeVisible();
   });
 
-  test("every ready card carries its primary action and a details link", async ({
+  test("every ready card is one link to its details page, with a picture and a status tag", async ({
     page,
   }) => {
     for (const tool of readyTools) {
       const card = page.locator(`#${tool.slug}`);
-      const action = primaryAction(tool);
-
-      const actionLink = card.getByRole("link", {
-        name: `${action.label}: ${tool.name}`,
-      });
-      await expect(actionLink).toHaveAttribute("href", action.href);
-      await expect(actionLink).toHaveAttribute("target", "_blank");
-
-      await expect(
-        card.getByRole("link", { name: `${tool.name} details` })
-      ).toHaveAttribute("href", `/tools/${tool.slug}`);
+      const link = card.getByRole("link");
+      await expect(link).toHaveCount(1);
+      await expect(link).toHaveAccessibleName(tool.name);
+      await expect(link).toHaveAttribute("href", `/tools/${tool.slug}`);
+      await expect(card.getByRole("img", { name: tool.shot!.alt })).toHaveCount(
+        1
+      );
+      await expect(card).toContainText(platformLabel(tool));
     }
   });
 
@@ -76,15 +73,13 @@ test.describe("NoBuddy catalog - cards section", () => {
     );
   });
 
-  test("the first card's details link navigates and shows content", async ({
+  test("a tap anywhere on a large card opens the details page", async ({
     page,
   }) => {
-    const details = page.getByRole("link", {
-      name: `${firstReadyTool.name} details`,
-    });
-    await expect(details).toBeVisible();
-
-    await details.click();
+    // On the picture, away from the link's own text.
+    await page
+      .locator(`#${firstReadyTool.slug}`)
+      .click({ position: { x: 120, y: 60 } });
     await page.waitForLoadState("networkidle");
 
     await expect(page).toHaveURL(new RegExp(`/tools/${firstReadyTool.slug}`));
@@ -113,7 +108,7 @@ test.describe("NoBuddy catalog - cards section", () => {
     const numbers = await page
       .locator("#tools article")
       .evaluateAll((cards) =>
-        cards.map((card) => card.textContent?.match(/No\. (\d\d)/)?.[1])
+        cards.map((card) => card.textContent?.match(/(?:^|No\. |\D)(\d\d)(?: ·|\D)/)?.[1])
       );
     expect(numbers).toEqual(entries.map((e) => e.no));
   });

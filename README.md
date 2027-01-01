@@ -48,6 +48,8 @@ Other useful commands (run from `web-buddy/`):
 npm run lint       # ESLint
 npm run build      # static export to web-buddy/out
 npm run test:e2e   # Playwright e2e tests (requires a prior build; see below)
+npm run test:a11y        # only the axe accessibility checks (same suite)
+npm run test:lighthouse  # Lighthouse scores, limits in lighthouserc.json
 ```
 
 The Playwright suite runs against the static export, so build first:
@@ -56,6 +58,18 @@ The Playwright suite runs against the static export, so build first:
 npm run build
 npx playwright test
 ```
+
+The suite includes [axe](https://github.com/dequelabs/axe-core) checks of
+every page, in light and dark, at phone and desktop width. CI also runs
+[Lighthouse](https://github.com/GoogleChrome/lighthouse-ci) on a few pages and
+keeps the reports as a build artifact.
+
+`prek install` sets up the Git hooks: quick checks on every commit, and the
+axe checks (with a build) before a push.
+
+`npm run build` and `npm run dev` first make smaller copies of the screenshots
+in `public/images/` (`scripts/resize-images.mjs`). They go to
+`public/resized/`, which is not committed.
 
 From the repo root, `./build.sh` does a full local sanity check: a clean
 `npm ci` + `npm run build` of `web-buddy/`, producing `web-buddy/out/`.

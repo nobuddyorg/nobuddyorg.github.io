@@ -88,8 +88,28 @@ jobs:
       # fails loudly if it doesn't come up, instead of a background `&`
       # step exiting 0 regardless and a 30s curl-poll timeout obscuring
       # the real error.
+      # Includes the axe accessibility checks (tests/axe.spec.ts).
       - name: Run Playwright tests
         run: npx playwright test
+
+      # Scores a few representative pages and fails below the limits in
+      # lighthouserc.json. Uses Playwright's Chromium, so the browser version
+      # is pinned like everything else. Reports stay in this run's artifacts;
+      # nothing is uploaded to Google's public storage.
+      - name: Run Lighthouse
+        run: |
+          CHROME_PATH="$(node -p "require('@playwright/test').chromium.executablePath()")"
+          export CHROME_PATH
+          npm run test:lighthouse
+
+      - name: Upload Lighthouse reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-report
+          path: web-buddy/lighthouse-report/
+          if-no-files-found: ignore
+          retention-days: 30
 
       - name: Upload Playwright report
         # Uploaded even on a passing job: a test that fails then passes on

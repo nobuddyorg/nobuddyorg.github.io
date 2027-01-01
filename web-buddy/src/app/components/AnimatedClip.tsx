@@ -7,6 +7,9 @@ interface AnimatedClipProps {
   src: string;
   poster: string;
   label: string;
+  // The clip's own size, so its place on the page is kept while it loads.
+  width: number;
+  height: number;
   className?: string;
 }
 
@@ -20,6 +23,8 @@ export default function AnimatedClip({
   src,
   poster,
   label,
+  width,
+  height,
   className,
 }: AnimatedClipProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -56,6 +61,8 @@ export default function AnimatedClip({
       preload="none"
       poster={poster}
       aria-label={label}
+      width={width}
+      height={height}
       className={className}
     >
       <source src={src} type="video/mp4" />

@@ -1,83 +1,90 @@
 import Link from "next/link";
 import {
+  appColor,
   getCatalog,
   hasOwnPage,
   platformLabel,
-  primaryAction,
   statusLabel,
   type CatalogEntry,
   type CatalogGroup,
 } from "../tools/tools";
-import BuddyIcon from "./BuddyIcon";
+import AppImage from "./AppImage";
 import BuddyName from "./BuddyName";
+import LogoTile from "./LogoTile";
 
-const chip =
-  "rounded-md border-[1.5px] px-2 py-[3px] font-mono text-[0.6875rem] font-medium uppercase leading-snug tracking-[0.06em] text-foreground";
-
-function Card({ tool, no }: CatalogEntry) {
-  const ready = tool.status === "ready";
-  const action = primaryAction(tool);
-  const external = { target: "_blank", rel: "noopener noreferrer" } as const;
+// A tool you can use: its screenshot, its logo over the picture's bottom
+// edge, and what it is. The link is on the name and stretched over the whole
+// card, so a screen reader hears a short link and a thumb gets a big one.
+function ShotCard({ entry, first }: { entry: CatalogEntry; first: boolean }) {
+  const { tool, no } = entry;
 
   return (
     <article
       id={tool.slug}
       data-testid={tool.status}
-      // A grid, so the icon can sit beside the name on a phone without
-      // squeezing the text under it: the icon takes the first two rows
-      // (number and name), and the summary and actions run full width
-      // below. From the small breakpoint up the icon takes every row.
-      className={`grid scroll-mt-6 grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_auto_1fr_auto] gap-x-3.5 gap-y-1.5 rounded-2xl border-2 p-4 sm:gap-x-5 sm:gap-y-2 sm:p-[1.375rem] ${
-        ready
-          ? "border-line bg-surface"
-          : "border-dashed border-dash bg-transparent"
-      }`}
+      className="group relative min-w-0 scroll-mt-6 pr-1.5"
+      {...appColor(tool)}
     >
-      <BuddyIcon
-        src={tool.logo}
-        size={64}
-        sizeClasses={{
-          plate: "size-[3.25rem] sm:size-[4.5rem]",
-          image: "size-11 sm:size-16",
-        }}
-        dimmed={!ready}
-        className="row-span-2 self-center sm:row-span-4 sm:self-start"
-      />
+      {tool.shot && (
+        <AppImage
+          src={tool.shot.src}
+          alt={tool.shot.alt}
+          sizes="(min-width: 1164px) 530px, (min-width: 768px) 46vw, 94vw"
+          eager={first}
+          // Whole on a phone. Side by side, every picture is cut to the same
+          // height, keeping its top left corner.
+          className="app-shot h-auto w-full md:aspect-[5/3] md:object-cover md:object-left-top"
+        />
+      )}
+      <LogoTile tool={tool} size={56} className="relative -mt-7 ml-4" />
+
+      <h3 className="mb-1 mt-3 font-display text-2xl font-extrabold leading-tight tracking-[-0.01em] [overflow-wrap:break-word]">
+        <Link
+          href={`/tools/${tool.slug}`}
+          className="decoration-2 underline-offset-4 after:absolute after:inset-0 after:content-[''] group-hover:underline"
+        >
+          <BuddyName name={tool.name} />
+        </Link>
+      </h3>
+      <p className="mb-1.5 text-[0.9375rem] leading-normal text-muted [overflow-wrap:break-word] text-pretty">
+        {tool.summary}
+      </p>
+      <p className="font-mono text-[0.6875rem] uppercase leading-snug tracking-[0.09em] text-muted">
+        {no} · {platformLabel(tool)}
+      </p>
+    </article>
+  );
+}
+
+// A tool that isn't on offer (yet, or any more): small, dashed, no picture.
+function SmallCard({ tool, no }: CatalogEntry) {
+  return (
+    <article
+      id={tool.slug}
+      data-testid={tool.status}
+      className="grid min-w-0 scroll-mt-6 grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_auto_1fr_auto] gap-x-3.5 gap-y-1.5 rounded border-2 border-dashed border-dash p-4"
+      {...appColor(tool)}
+    >
+      <LogoTile tool={tool} size={46} className="row-span-2 self-center" />
 
       <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <span className="font-mono text-xs text-muted">No. {no}</span>
-        <span
-          className={`${chip} ${
-            ready
-              ? "border-line bg-amber-soft"
-              : "border-dashed border-dash bg-transparent"
-          }`}
-        >
-          {ready ? platformLabel(tool) : statusLabel(tool)}
+        <span className="rounded-md border-[1.5px] border-dashed border-dash px-2 py-[3px] font-mono text-[0.6875rem] font-medium uppercase leading-snug tracking-[0.06em]">
+          {statusLabel(tool)}
         </span>
       </div>
 
       {/* min-w-0 on the text cells lets them shrink below their longest
           word instead of pushing the card wider than the screen. */}
-      <h3 className="min-w-0 self-center font-display text-xl font-extrabold leading-tight tracking-[-0.01em] [overflow-wrap:break-word] sm:text-2xl">
-        <BuddyName name={tool.name} accent />
+      <h3 className="min-w-0 self-center font-display text-xl font-extrabold leading-tight tracking-[-0.01em] [overflow-wrap:break-word]">
+        <BuddyName name={tool.name} />
       </h3>
 
-      <p className="col-span-2 min-w-0 self-start pt-1 text-[0.9375rem] leading-normal text-muted [overflow-wrap:break-word] text-pretty sm:col-span-1 sm:col-start-2 sm:pt-0">
+      <p className="col-span-2 min-w-0 self-start pt-1 text-[0.9375rem] leading-normal text-muted [overflow-wrap:break-word] text-pretty">
         {tool.summary}
       </p>
 
-      <div className="col-span-2 flex min-w-0 flex-wrap items-center gap-x-5 gap-y-1 pt-1 sm:col-span-1 sm:col-start-2 sm:pt-1.5">
-        {ready && (
-          <a
-            href={action.href}
-            {...external}
-            aria-label={`${action.label}: ${tool.name}`}
-            className="btn-primary"
-          >
-            {action.label}
-          </a>
-        )}
+      <div className="col-span-2">
         {hasOwnPage(tool) ? (
           <Link
             href={`/tools/${tool.slug}`}
@@ -89,8 +96,10 @@ function Card({ tool, no }: CatalogEntry) {
         ) : (
           <a
             href={tool.github}
-            {...external}
-            aria-label={`Follow ${tool.name} on GitHub`}
+            target="_blank"
+            rel="noopener noreferrer"
+            // Starts with the visible text, so voice control finds it.
+            aria-label={`Follow on GitHub: ${tool.name}`}
             className="text-link"
           >
             Follow on GitHub
@@ -101,36 +110,48 @@ function Card({ tool, no }: CatalogEntry) {
   );
 }
 
-function Group({ id, title, blurb, entries }: CatalogGroup) {
-  const first = entries[0].no;
-  const last = entries[entries.length - 1].no;
-
+function Group({
+  id,
+  title,
+  blurb,
+  entries,
+  first,
+}: CatalogGroup & { first: boolean }) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className="scroll-mt-4 border-t-2 border-rule"
+      className="mx-auto max-w-[72.75rem] scroll-mt-4 px-4 pb-10 sm:px-8 sm:pb-14"
     >
-      <div className="mx-auto flex max-w-[81.5rem] flex-col gap-x-12 gap-y-5 px-4 py-8 sm:gap-y-6 sm:px-8 sm:py-12 lg:flex-row">
-        <div className="flex flex-col gap-2 lg:w-[15.625rem] lg:shrink-0">
-          <span className="font-mono text-xs uppercase tracking-[0.06em] text-accent">
-            No. {first === last ? first : `${first}–${last}`}
-          </span>
-          <h2
-            id={`${id}-heading`}
-            className="font-display text-[1.625rem] font-extrabold leading-[1.1] tracking-[-0.015em] sm:text-3xl"
-          >
-            {title}
-          </h2>
-          <p className="text-[0.9375rem] leading-normal text-muted">{blurb}</p>
-        </div>
+      <div className="mb-6 border-t-2 border-divider pt-8">
+        <h2
+          id={`${id}-heading`}
+          className="font-display text-[1.75rem] font-extrabold leading-[1.2] tracking-[-0.015em] text-accent md:text-[2.125rem]"
+        >
+          {title}
+        </h2>
+        <p className="mt-1 text-[0.9375rem] leading-normal text-muted">
+          {blurb}
+        </p>
+      </div>
 
-        <div className="grid min-w-0 flex-1 grid-cols-1 gap-3 sm:gap-5 md:grid-cols-2">
+      {id === "offshelf" ? (
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-3 lg:gap-7">
           {entries.map((entry) => (
-            <Card key={entry.tool.slug} {...entry} />
+            <SmallCard key={entry.tool.slug} {...entry} />
           ))}
         </div>
-      </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-x-7 gap-y-10 md:grid-cols-2 md:gap-y-12">
+          {entries.map((entry, i) => (
+            <ShotCard
+              key={entry.tool.slug}
+              entry={entry}
+              first={first && i === 0}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
@@ -140,8 +161,8 @@ function Group({ id, title, blurb, entries }: CatalogGroup) {
 export default function Catalog() {
   return (
     <div id="tools">
-      {getCatalog().map((group) => (
-        <Group key={group.id} {...group} />
+      {getCatalog().map((group, i) => (
+        <Group key={group.id} {...group} first={i === 0} />
       ))}
     </div>
   );

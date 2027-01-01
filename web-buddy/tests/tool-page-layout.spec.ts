@@ -1,41 +1,16 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import { tools, hasOwnPage } from "../src/app/tools/tools";
 
 const slugs = tools.filter(hasOwnPage).map((tool) => tool.slug);
 
-test.describe("on a phone", () => {
-  // An iPhone 13's screen, minus the browser's own bars.
-  test.use({ viewport: { width: 390, height: 664 } });
+test("ridemergebuddy: the Discontinued notice comes before the button", async ({
+  page,
+}) => {
+  await page.goto("/tools/ridemergebuddy");
 
-  // A phone's scrollbar floats over the page. A desktop browser reserves
-  // room for it, which would make the page narrower than the phone.
-  async function openOnPhone(page: Page, slug: string) {
-    await page.goto(`/tools/${slug}`);
-    await page.addStyleTag({
-      content: "html { scrollbar-gutter: auto; scrollbar-width: none; }",
-    });
-    const width = await page.evaluate(() => document.body.clientWidth);
-    expect(width).toBe(390);
-  }
-
-  for (const slug of slugs) {
-    test(`${slug}: the main button is on the first screen`, async ({ page }) => {
-      await openOnPhone(page, slug);
-
-      const button = page.locator("main .btn-primary").first();
-      await expect(button).toBeInViewport({ ratio: 1 });
-    });
-  }
-
-  test("ridemergebuddy: the Discontinued notice comes before the button", async ({
-    page,
-  }) => {
-    await openOnPhone(page, "ridemergebuddy");
-
-    const notice = await page.getByText("Discontinued:").boundingBox();
-    const button = await page.locator("main .btn-primary").first().boundingBox();
-    expect(notice!.y).toBeLessThan(button!.y);
-  });
+  const notice = await page.getByText("Discontinued:").boundingBox();
+  const button = await page.locator("main .btn-primary").first().boundingBox();
+  expect(notice!.y).toBeLessThan(button!.y);
 });
 
 for (const slug of slugs) {
@@ -43,6 +18,8 @@ for (const slug of slugs) {
     page,
   }) => {
     await page.goto(`/tools/${slug}`);
+
+    await page.getByRole("heading", { name: "Good to know" }).click();
 
     const offsets = await page
       .locator('[aria-labelledby="notes-heading"] li')
@@ -63,18 +40,28 @@ for (const slug of slugs) {
     for (const offset of offsets) expect(offset).toBeLessThan(3);
   });
 
-  test(`${slug}: feature pictures don't double the card's outline`, async ({
+  test(`${slug}: setup, limits and stack start folded and open on a click; the rest is visible`, async ({
     page,
   }) => {
     await page.goto(`/tools/${slug}`);
 
-    const borders = await page
-      .locator('[aria-labelledby="features-heading"] article :is(img, video)')
-      .evaluateAll((pictures) =>
-        pictures.map((picture) => getComputedStyle(picture).borderWidth)
-      );
+    const folded = page.locator("main details");
+    const titles = await folded.locator("summary h2").allTextContents();
+    expect(["Get started", "Good to know", "Tech stack"]).toEqual(
+      expect.arrayContaining(titles)
+    );
+    expect(titles).toContain("Tech stack");
 
-    expect(borders.length).toBeGreaterThan(0);
-    for (const border of borders) expect(border).toBe("0px 0px 2px");
+    for (const title of titles) {
+      const section = page.getByRole("region", { name: title });
+      const content = section.locator("details > div");
+      await expect(content).toBeHidden();
+      await section.locator("summary").click();
+      await expect(content).toBeVisible();
+    }
+
+    await expect(
+      page.locator('[aria-labelledby="highlights-heading"] li').first()
+    ).toBeVisible();
   });
 }

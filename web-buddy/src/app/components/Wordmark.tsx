@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 
-// The "buddy" is rust: the same two-tone split the tool names use
-// (PixelBuddy, PeekBuddy, ...).
+// The "buddy" is orange: the same two-tone split the tool names use
+// (PixelBuddy, PeekBuddy, ...), each in its own colour.
 export default function Wordmark() {
   return (
     <Link

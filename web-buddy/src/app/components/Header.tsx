@@ -10,7 +10,7 @@ const navLink =
 export default function Header() {
   return (
     <header className="border-b-2 border-line bg-background">
-      <nav className="mx-auto flex max-w-[81.5rem] flex-wrap items-center justify-between gap-x-4 px-4 py-1 sm:px-8">
+      <nav className="mx-auto flex max-w-[72.75rem] flex-wrap items-center justify-between gap-x-4 px-4 py-1 sm:px-8">
         <Wordmark />
         <div className="flex items-center gap-x-4 text-[0.9375rem] sm:gap-x-7 sm:text-base">
           <Link href="/#tools" className={navLink}>

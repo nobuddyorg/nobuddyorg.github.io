@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { GITHUB_URL } from "../constants";
 
 type Access = "invite" | "limited";
@@ -14,6 +15,15 @@ export interface Tool {
   searchTitle?: string;
   description: string;
   logo: string;
+  // The app's own colour: logo tile, "Buddy" in the name, picture shadow and
+  // main button. This is the only place it is defined; appColor() hands it
+  // to the page. `onLight` is the same hue, dark enough to be read as text
+  // on the light theme's paper (4.5:1); `base` is readable on the dark one.
+  color: { base: string; onLight: string };
+  // Draws an extra dark line around a logo that looks faint on its tile.
+  logoOutline?: boolean;
+  // The picture on the home page's card. Tools without one get a small card.
+  shot?: { src: string; alt: string };
   previewImage?: string;
   // Real pixel dimensions of previewImage, used for the og:image /
   // twitter:image width and height. Omit when previewImage is unset (the
@@ -54,9 +64,30 @@ export function hasOwnPage(tool: Tool): boolean {
   return tool.status === "ready" || tool.status === "discontinued";
 }
 
+// Spread onto an element to give everything inside it the app's colours
+// (see [data-app-color] in globals.css).
+export function appColor(tool: Tool): {
+  "data-app-color": string;
+  style: CSSProperties;
+} {
+  return {
+    "data-app-color": tool.slug,
+    style: {
+      "--app": tool.color.base,
+      "--app-on-light": tool.color.onLight,
+    } as CSSProperties,
+  };
+}
+
+// In catalog order: within a group, the home page shows them as listed here.
 export const tools: Tool[] = [
   {
     slug: "collectionbuddy",
+    color: { base: "#ff9f66", onLight: "#ae5615" },
+    shot: {
+      src: "/images/collection-buddy/showcase.webp",
+      alt: "Collection grid, map and photo lookup",
+    },
     summary: "A catalog for the things you collect: stamps, coins, anything.",
     runs: "browser",
     platform: "Web app",
@@ -89,7 +120,42 @@ export const tools: Tool[] = [
     status: "ready",
   },
   {
+    slug: "bikebuddy",
+    color: { base: "#4db8ff", onLight: "#0474ae" },
+    shot: {
+      src: "/images/bike-buddy/trip.webp",
+      alt: "Five day motorbike trip through the Dolomites",
+    },
+    summary: "Your GPX tours and photos on a map, plus a planner for motorbike routes and trips.",
+    runs: "browser",
+    platform: "Web app",
+    access: "limited",
+    facts: [
+      { label: "Sign-in", value: "Microsoft account" },
+      { label: "Your data", value: "Export it, or delete your account" },
+      { label: "Languages", value: "English, German + 5 more" },
+    ],
+    name: "BikeBuddy",
+    searchTitle: "GPX Ride Map & Route Planner",
+    tagline: "Your ride, your routes, your memories",
+    description:
+      "Upload GPX tours, see them on a map with your photos, and plan motorbike routes and multi-day trips with weather. Powered by Azure Functions and Cosmos DB.",
+    logo: "/logos/bike.svg",
+    previewImage: "/logos/bike_preview.webp",
+    previewImageWidth: 1280,
+    previewImageHeight: 800,
+    tags: ["Cycling", "Motorcycling", "Route planner", "Trip planner", "GPX", "Azure", "Serverless"],
+    github: `${GITHUB_URL}/BikeBuddy`,
+    liveUrl: "https://bike.nobuddy.org",
+    status: "ready",
+  },
+  {
     slug: "pixelbuddy",
+    color: { base: "#b18cff", onLight: "#7f58c6" },
+    shot: {
+      src: "/images/pixel-buddy/home.webp",
+      alt: "Three pixel art home screens",
+    },
     summary:
       "An Android launcher that turns your home screen into a calm pixel-art game, with retro worlds and a pet.",
     runs: "device",
@@ -127,6 +193,11 @@ export const tools: Tool[] = [
   },
   {
     slug: "powertrailbuddy",
+    color: { base: "#5ccf7a", onLight: "#018038" },
+    shot: {
+      src: "/images/powertrail-buddy/trail.webp",
+      alt: "Power trail on a map with walk details",
+    },
     summary:
       "Finds geocache power trails in your Pocket Query and guides you along one.",
     runs: "browser",
@@ -160,6 +231,11 @@ export const tools: Tool[] = [
   },
   {
     slug: "peekbuddy",
+    color: { base: "#8ea6ff", onLight: "#5569bc" },
+    shot: {
+      src: "/images/peek-buddy/grid-light.png",
+      alt: "Log of file changes",
+    },
     summary: "Watches your folders and logs every change in real time.",
     runs: "device",
     platform: "Windows 11",
@@ -195,32 +271,12 @@ export const tools: Tool[] = [
     status: "ready",
   },
   {
-    slug: "bikebuddy",
-    summary: "Your GPX tours and photos on a map, plus a planner for motorbike routes and trips.",
-    runs: "browser",
-    platform: "Web app",
-    access: "limited",
-    facts: [
-      { label: "Sign-in", value: "Microsoft account" },
-      { label: "Your data", value: "Export it, or delete your account" },
-      { label: "Languages", value: "English, German + 5 more" },
-    ],
-    name: "BikeBuddy",
-    searchTitle: "GPX Ride Map & Route Planner",
-    tagline: "Your ride, your routes, your memories",
-    description:
-      "Upload GPX tours, see them on a map with your photos, and plan motorbike routes and multi-day trips with weather. Powered by Azure Functions and Cosmos DB.",
-    logo: "/logos/bike.svg",
-    previewImage: "/logos/bike_preview.webp",
-    previewImageWidth: 1280,
-    previewImageHeight: 800,
-    tags: ["Cycling", "Motorcycling", "Route planner", "Trip planner", "GPX", "Azure", "Serverless"],
-    github: `${GITHUB_URL}/BikeBuddy`,
-    liveUrl: "https://bike.nobuddy.org",
-    status: "ready",
-  },
-  {
     slug: "exposurebuddy",
+    color: { base: "#4fd6f0", onLight: "#01798b" },
+    shot: {
+      src: "/images/exposure-buddy/before-after.webp",
+      alt: "Ice rink before and after stacking",
+    },
     summary:
       "Stacks a burst of phone photos into one long exposure, right in your browser.",
     runs: "browser",
@@ -254,6 +310,11 @@ export const tools: Tool[] = [
   },
   {
     slug: "dicebuddy",
+    color: { base: "#4fe0b0", onLight: "#047d5d" },
+    shot: {
+      src: "/images/dice-buddy/desktop-roll.webp",
+      alt: "Dice roll with odds",
+    },
     summary:
       "Rolls dice and shows the exact odds of every result, with luck and fairness stats.",
     runs: "browser",
@@ -287,6 +348,11 @@ export const tools: Tool[] = [
   },
   {
     slug: "thrashbuddy",
+    color: { base: "#ff6b6b", onLight: "#c9393f" },
+    shot: {
+      src: "/images/thrash-buddy/dashboard.webp",
+      alt: "Load test dashboard",
+    },
     summary: "Load-tests your apps at scale with k6, Grafana and Prometheus.",
     runs: "selfhost",
     platform: "Kubernetes",
@@ -311,6 +377,12 @@ export const tools: Tool[] = [
   },
   {
     slug: "procrastinationbuddy",
+    color: { base: "#c6e05a", onLight: "#657600" },
+    logoOutline: true,
+    shot: {
+      src: "/images/procrastination-buddy/frontend-dark.webp",
+      alt: "List of useless tasks",
+    },
     summary:
       "Generates delightfully useless tasks, so you can avoid the real ones.",
     runs: "selfhost",
@@ -335,6 +407,11 @@ export const tools: Tool[] = [
   },
   {
     slug: "gamegallerybuddy",
+    color: { base: "#ff7fc4", onLight: "#b93f86" },
+    shot: {
+      src: "/images/gamegallery-buddy/wall-by-plays.webp",
+      alt: "Wallpaper of board game covers",
+    },
     summary: "Turns a BoardGameGeek collection into a wallpaper for your screen.",
     runs: "browser",
     platform: "Web app",
@@ -367,6 +444,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "ridemergebuddy",
+    color: { base: "#c4ac9c", onLight: "#806a5c" },
     summary: "Merged several Strava activities into one new activity.",
     runs: "browser",
     platform: "Web app",
@@ -389,6 +467,8 @@ export const tools: Tool[] = [
   },
   {
     slug: "karmabuddy",
+    color: { base: "#e28cf2", onLight: "#9f4cae" },
+    logoOutline: true,
     summary: "Track karma points and compete with friends for the highest score.",
     runs: "device",
     platform: "Mobile",
@@ -411,6 +491,8 @@ export const tools: Tool[] = [
   },
   {
     slug: "fairbuddy",
+    color: { base: "#e8c95a", onLight: "#846c02" },
+    logoOutline: true,
     summary: "Split costs with friends, effortlessly and fairly.",
     runs: "device",
     platform: "Mobile",

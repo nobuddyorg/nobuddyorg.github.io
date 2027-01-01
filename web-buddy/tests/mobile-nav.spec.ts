@@ -25,12 +25,12 @@ test.describe("mobile viewport: nav and tool list stay usable", () => {
     await expect(lastCard.getByRole("link")).toHaveCount(1);
   });
 
-  test("catalog cards keep the icon beside the name, not on a row of its own", async ({
+  test("small cards keep the logo beside the name, not on a row of its own", async ({
     page,
   }) => {
     await page.goto("/");
 
-    for (const tool of [firstTool, lastTool]) {
+    for (const tool of tools.filter((t) => t.status !== "ready")) {
       const card = page.locator(`#${tool.slug}`);
       const icon = await card.locator("img").first().boundingBox();
       const name = await card.locator("h3").boundingBox();

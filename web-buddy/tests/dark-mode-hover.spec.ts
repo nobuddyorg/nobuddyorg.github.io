@@ -21,10 +21,12 @@ test.describe("dark mode hover contrast", () => {
     await page.emulateMedia({ colorScheme: "dark" });
   });
 
-  test("hero CTA stays readable on hover in dark mode", async ({ page }) => {
-    await page.goto("/");
+  test("a tool page's main button stays readable on hover in dark mode", async ({
+    page,
+  }) => {
+    await page.goto("/tools/bikebuddy");
 
-    const { bg, color } = await hoverColors(page, 'a[href="#tools"]');
+    const { bg, color } = await hoverColors(page, "a.btn-primary");
     expect(await contrastRatio(page, bg, color)).toBeGreaterThanOrEqual(4.5);
   });
 
