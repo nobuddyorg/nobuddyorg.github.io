@@ -16,7 +16,7 @@
     "check:image-budget": "node scripts/check-image-budget.js"
   },
   "dependencies": {
-    "next": "16.4.6",
+    "next": "16.5.3",
     "postcss": "^8.5.23",
     "react": "^19.2.8",
     "react-dom": "^19.3.1"
@@ -28,7 +28,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10.16.0",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.3",
     "espree": "^11.2.0",
     "image-size": "^2.2.0",
     "serve": "^14.2.8",
