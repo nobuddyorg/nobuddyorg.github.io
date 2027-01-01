@@ -22,7 +22,7 @@ repos:
         args: ["--branch", "main"]
 
   - repo: https://github.com/crate-ci/typos
-    rev: v1.52.2
+    rev: v1.53.0
     hooks:
       - id: typos
 
@@ -39,7 +39,7 @@ repos:
         args: ["--severity=warning"]
 
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.24.2
+    rev: v0.25.0
     hooks:
       - id: markdownlint-cli2
 
