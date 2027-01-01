@@ -278,7 +278,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "exposurebuddy",
-    color: { base: "#bac4ff", onLight: "#656da2" },
+    color: { base: "#d44ff0", onLight: "#b62cd2" },
     shot: {
       src: "/images/exposure-buddy/before-after.webp",
       alt: "Ice rink before and after stacking",
@@ -475,7 +475,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "karmabuddy",
-    color: { base: "#d44ff0", onLight: "#b62cd2" },
+    color: { base: "#bac4ff", onLight: "#656da2" },
     logoOutline: true,
     summary: "Track karma points and compete with friends for the highest score.",
     runs: "device",
