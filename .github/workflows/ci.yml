@@ -37,11 +37,24 @@ jobs:
 
   build_and_test:
     needs: prek
+    # This is the required check. A job that is merely skipped because prek
+    # failed does not block merging, so it always runs and fails by itself.
+    if: ${{ always() }}
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: ./web-buddy
     steps:
+      - name: Require a passing prek
+        if: needs.prek.result != 'success'
+        # Runs before the checkout, so web-buddy does not exist yet.
+        working-directory: .
+        env:
+          PREK_RESULT: ${{ needs.prek.result }}
+        run: |
+          echo "::error::prek did not succeed (result: $PREK_RESULT)"
+          exit 1
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
