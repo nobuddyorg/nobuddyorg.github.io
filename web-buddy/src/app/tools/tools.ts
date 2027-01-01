@@ -198,7 +198,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "powertrailbuddy",
-    color: { base: "#46c255", onLight: "#008323" },
+    color: { base: "#34ab45", onLight: "#098226" },
     shot: {
       src: "/images/powertrail-buddy/trail.webp",
       alt: "Power trail on a map with walk details",
@@ -237,7 +237,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "peekbuddy",
-    color: { base: "#bac4ff", onLight: "#656da2" },
+    color: { base: "#2a9db0", onLight: "#0d7c8d" },
     shot: {
       src: "/images/peek-buddy/grid-light.png",
       alt: "Log of file changes",
@@ -278,7 +278,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "exposurebuddy",
-    color: { base: "#4fd6f0", onLight: "#01798b" },
+    color: { base: "#bac4ff", onLight: "#656da2" },
     shot: {
       src: "/images/exposure-buddy/before-after.webp",
       alt: "Ice rink before and after stacking",
@@ -475,7 +475,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "karmabuddy",
-    color: { base: "#f2a6ff", onLight: "#9c55a8" },
+    color: { base: "#d44ff0", onLight: "#b62cd2" },
     logoOutline: true,
     summary: "Track karma points and compete with friends for the highest score.",
     runs: "device",
