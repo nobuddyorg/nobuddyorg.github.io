@@ -1,6 +1,6 @@
 const rules = [
   {
-    title: "Useful first, weird second.",
+    title: "Useful first, fun second.",
     body: "Every Buddy solves a real problem. If the interface makes you smile, that is a bonus.",
   },
   {
@@ -8,8 +8,8 @@ const rules = [
     body: "Next.js, Kotlin, Rust, k6, even Groovy. If it is fun to build with, it is fair game.",
   },
   {
-    title: "Fork it, run it, make it weird.",
-    body: "Everything is self-contained and the code is on GitHub. No lock-in, no tracking. Fork it and make it yours.",
+    title: "Fork it, run it, make it yours.",
+    body: "Everything is self-contained and the code is on GitHub. No lock-in, no tracking.",
   },
   {
     title: "Still a hobby.",
