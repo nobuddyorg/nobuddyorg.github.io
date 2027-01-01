@@ -127,7 +127,7 @@ export default function ToolClientPage({
         <h1
           id="tool-heading"
           data-testid="tool-heading"
-          className="mb-3.5 font-display text-[clamp(2.25rem,10.6vw,3.75rem)] font-extrabold leading-none tracking-[-0.03em] [overflow-wrap:break-word]"
+          className="mb-4 font-display text-[clamp(2.25rem,10.6vw,3.75rem)] font-extrabold leading-[1.15] tracking-[-0.03em] [overflow-wrap:break-word]"
         >
           <BuddyName name={title} />
         </h1>

@@ -104,18 +104,20 @@ for (const width of widths) {
 
       const broken = await page.evaluate(() => {
         const found: string[] = [];
-        for (const heading of document.querySelectorAll("#tools h3")) {
-          // BuddyName renders "<stem><wbr><span>Buddy</span>": the stem is
-          // the first text node. If it spans more than one line, the name
-          // was broken inside a word.
-          const stem = heading.firstChild;
-          if (!stem || stem.nodeType !== Node.TEXT_NODE) continue;
+        const breaks = document.querySelectorAll("#tools h3 wbr");
+        if (breaks.length === 0) found.push("no tool names found");
+        for (const wbr of breaks) {
+          // BuddyName renders "<span>stem</span><wbr><span>Buddy</span>". If
+          // the stem spans more than one line, the name was broken inside a
+          // word.
+          const stem = wbr.previousSibling;
+          if (!stem) continue;
           const range = document.createRange();
           range.selectNodeContents(stem);
           const lines = new Set(
             [...range.getClientRects()].map((rect) => Math.round(rect.top))
           );
-          if (lines.size > 1) found.push(heading.textContent ?? "");
+          if (lines.size > 1) found.push(stem.textContent ?? "");
         }
         return found;
       });
