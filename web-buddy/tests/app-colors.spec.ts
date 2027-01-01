@@ -20,12 +20,23 @@ for (const colorScheme of ["light", "dark"] as const) {
           const read = (name: string) =>
             getComputedStyle(card).getPropertyValue(name).trim();
           return {
-            ink: getComputedStyle(card.querySelector("h3 span")!).color,
+            ink: getComputedStyle(card.querySelector("h3 .text-app-ink")!).color,
             onApp: read("--on-app"),
             page: read("--background"),
             surface: read("--surface"),
           };
         });
+      // The colour of "Buddy", not of the name's dark first half.
+      expect(ink, tool.name).toBe(
+        await page.evaluate((hex) => {
+          const probe = document.createElement("i");
+          probe.style.color = hex;
+          document.body.append(probe);
+          const { color } = getComputedStyle(probe);
+          probe.remove();
+          return color;
+        }, colorScheme === "light" ? tool.color.onLight : tool.color.base)
+      );
       for (const background of [paper, surface]) {
         expect(
           await contrastRatio(page, ink, background),

@@ -125,7 +125,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "bikebuddy",
-    color: { base: "#4db8ff", onLight: "#0474ae" },
+    color: { base: "#3d91f5", onLight: "#1570d1" },
     shot: {
       src: "/images/bike-buddy/trip.webp",
       alt: "Five day motorbike trip through the Dolomites",
@@ -198,7 +198,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "powertrailbuddy",
-    color: { base: "#5ccf7a", onLight: "#018038" },
+    color: { base: "#46c255", onLight: "#008323" },
     shot: {
       src: "/images/powertrail-buddy/trail.webp",
       alt: "Power trail on a map with walk details",
@@ -237,7 +237,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "peekbuddy",
-    color: { base: "#8ea6ff", onLight: "#5569bc" },
+    color: { base: "#bac4ff", onLight: "#656da2" },
     shot: {
       src: "/images/peek-buddy/grid-light.png",
       alt: "Log of file changes",
@@ -475,7 +475,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "karmabuddy",
-    color: { base: "#e28cf2", onLight: "#9f4cae" },
+    color: { base: "#f2a6ff", onLight: "#9c55a8" },
     logoOutline: true,
     summary: "Track karma points and compete with friends for the highest score.",
     runs: "device",
@@ -499,7 +499,7 @@ export const tools: Tool[] = [
   },
   {
     slug: "fairbuddy",
-    color: { base: "#e8c95a", onLight: "#846c02" },
+    color: { base: "#ffc933", onLight: "#8b6b0a" },
     logoOutline: true,
     summary: "Split costs with friends, effortlessly and fairly.",
     runs: "device",
