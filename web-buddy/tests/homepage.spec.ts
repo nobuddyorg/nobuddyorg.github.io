@@ -88,6 +88,26 @@ test.describe("homepage: hero, catalog and house rules", () => {
     }
   });
 
+  test("says that most browser apps can also be installed on a phone", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(
+      page.getByText("Most can also be installed on your phone as an app")
+    ).toBeVisible();
+
+    await page.goto("/tools/dicebuddy");
+    await expect(
+      page.getByText("Optional, on your phone")
+    ).toBeVisible();
+
+    // No web app manifest, so a phone can't install it.
+    await page.goto("/tools/gamegallerybuddy");
+    await expect(
+      page.getByText("Optional, on your phone")
+    ).toHaveCount(0);
+  });
+
   test("renders the house rules", async ({ page }) => {
     await page.goto("/");
 
