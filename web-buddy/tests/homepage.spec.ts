@@ -108,6 +108,38 @@ test.describe("homepage: hero, catalog and house rules", () => {
     ).toHaveCount(0);
   });
 
+  test("names are underlined up to \"Buddy\", like in the apps, and fully on hover", async ({
+    page,
+  }) => {
+    const visibleLine = (el: Element) => {
+      const { borderBottomWidth, borderBottomColor } = getComputedStyle(el);
+      return (
+        parseFloat(borderBottomWidth) >= 2 &&
+        borderBottomColor !== "rgba(0, 0, 0, 0)"
+      );
+    };
+
+    await page.goto("/");
+    const names = page.locator("#tools h3");
+    await expect(names).toHaveCount(tools.length);
+    for (const name of await names.all()) {
+      const [stem, buddy] = await name.locator("span").all();
+      expect(await stem.evaluate(visibleLine)).toBe(true);
+      expect(await buddy.evaluate(visibleLine)).toBe(false);
+    }
+
+    const card = page.locator("#dicebuddy");
+    await card.hover();
+    expect(
+      await card.locator("h3 span").last().evaluate(visibleLine)
+    ).toBe(true);
+
+    await page.goto("/tools/dicebuddy");
+    const [stem, buddy] = await page.locator("h1 span").all();
+    expect(await stem.evaluate(visibleLine)).toBe(true);
+    expect(await buddy.evaluate(visibleLine)).toBe(false);
+  });
+
   test("renders the house rules", async ({ page }) => {
     await page.goto("/");
 

@@ -38,10 +38,10 @@ function ShotCard({ entry, first }: { entry: CatalogEntry; first: boolean }) {
       )}
       <LogoTile tool={tool} size={56} className="relative -mt-7 ml-4" />
 
-      <h3 className="mb-1 mt-3 font-display text-2xl font-extrabold leading-tight tracking-[-0.01em] [overflow-wrap:break-word]">
+      <h3 className="mb-1.5 mt-3 font-display text-2xl font-extrabold leading-tight tracking-[-0.01em] [overflow-wrap:break-word]">
         <Link
           href={`/tools/${tool.slug}`}
-          className="decoration-2 underline-offset-4 after:absolute after:inset-0 after:content-[''] group-hover:underline"
+          className="after:absolute after:inset-0 after:content-['']"
         >
           <BuddyName name={tool.name} />
         </Link>
