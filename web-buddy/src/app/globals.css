@@ -135,6 +135,22 @@ html {
 }
 
 @layer components {
+  /* A word painted over with a broad amber brush: seven overlapping strokes
+     with uneven ends, stretched to the word. The colour is --amber, which
+     an image can't read, so it is repeated here. */
+  .paint-stroke {
+    margin-left: -0.02em;
+    padding: 0.02em 0.24em 0.04em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23f9b62b' stroke-linecap='round'%3E%3Cpath stroke-width='9' d='M16 10C60 7 130 9 184 6'/%3E%3Cpath stroke-width='11' d='M7 17C60 14 130 15 194 12'/%3E%3Cpath stroke-width='12' d='M11 25C60 22 130 24 190 21'/%3E%3Cpath stroke-width='12' d='M3 33C60 30 130 32 197 29'/%3E%3Cpath stroke-width='12' d='M9 41C60 38 130 41 188 38'/%3E%3Cpath stroke-width='10' d='M5 48C60 45 130 49 193 46'/%3E%3Cpath stroke-width='7' d='M18 54C60 51 130 56 176 53'/%3E%3C/g%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+    color: var(--on-amber);
+  }
+  @media (forced-colors: active) {
+    .paint-stroke {
+      background: none;
+    }
+  }
+
   /* The one filled button per screen: amber, outlined, hard offset shadow. */
   .btn-primary {
     display: inline-flex;

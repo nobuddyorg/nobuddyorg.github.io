@@ -191,7 +191,7 @@ export default function AboutPage() {
           </h1>
           <p className="mb-10 max-w-[38.75rem] text-[1.0625rem] leading-normal text-muted text-pretty sm:text-[1.1875rem]">
             nobuddy.org is a private hobby project: small open-source tools,
-            built out of curiosity and shipped when they are fun.
+            built out of curiosity and shipped when they are ready.
           </p>
           <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
             <EnglishSection />

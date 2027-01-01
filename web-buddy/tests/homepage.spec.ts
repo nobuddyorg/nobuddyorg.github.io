@@ -8,7 +8,7 @@ test.describe("homepage: hero, catalog and house rules", () => {
     await page.goto("/");
 
     await expect(page.getByTestId("hero-heading")).toContainText(
-      "mildly overengineered"
+      "carefully built"
     );
     await expect(page.getByTestId("hero-subtitle")).toBeVisible();
 
@@ -88,6 +88,58 @@ test.describe("homepage: hero, catalog and house rules", () => {
     }
   });
 
+  test("says that most browser apps can also be installed on a phone", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(
+      page.getByText("Most can also be installed on your phone as an app")
+    ).toBeVisible();
+
+    await page.goto("/tools/dicebuddy");
+    await expect(
+      page.getByText("Optional, on your phone")
+    ).toBeVisible();
+
+    // No web app manifest, so a phone can't install it.
+    await page.goto("/tools/gamegallerybuddy");
+    await expect(
+      page.getByText("Optional, on your phone")
+    ).toHaveCount(0);
+  });
+
+  test("names are underlined up to \"Buddy\", like in the apps, and fully on hover", async ({
+    page,
+  }) => {
+    const visibleLine = (el: Element) => {
+      const { borderBottomWidth, borderBottomColor } = getComputedStyle(el);
+      return (
+        parseFloat(borderBottomWidth) >= 2 &&
+        borderBottomColor !== "rgba(0, 0, 0, 0)"
+      );
+    };
+
+    await page.goto("/");
+    const names = page.locator("#tools h3");
+    await expect(names).toHaveCount(tools.length);
+    for (const name of await names.all()) {
+      const [stem, buddy] = await name.locator("span").all();
+      expect(await stem.evaluate(visibleLine)).toBe(true);
+      expect(await buddy.evaluate(visibleLine)).toBe(false);
+    }
+
+    const card = page.locator("#dicebuddy");
+    await card.hover();
+    expect(
+      await card.locator("h3 span").last().evaluate(visibleLine)
+    ).toBe(true);
+
+    await page.goto("/tools/dicebuddy");
+    const [stem, buddy] = await page.locator("h1 span").all();
+    expect(await stem.evaluate(visibleLine)).toBe(true);
+    expect(await buddy.evaluate(visibleLine)).toBe(false);
+  });
+
   test("renders the house rules", async ({ page }) => {
     await page.goto("/");
 
@@ -95,7 +147,7 @@ test.describe("homepage: hero, catalog and house rules", () => {
       page.getByRole("heading", { name: "House rules" })
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: "Still a hobby." })
+      page.getByRole("heading", { name: "Still a hobby, taken seriously." })
     ).toBeVisible();
   });
 

@@ -1,18 +1,18 @@
 const rules = [
   {
-    title: "Useful first, weird second.",
+    title: "Useful comes first.",
     body: "Every Buddy solves a real problem. If the interface makes you smile, that is a bonus.",
   },
   {
-    title: "The stack follows the mood.",
-    body: "Next.js, Kotlin, Rust, k6, even Groovy. If it is fun to build with, it is fair game.",
+    title: "The right stack for the job.",
+    body: "Next.js, Kotlin, Rust, k6, Groovy. Each Buddy gets the one that suits it.",
   },
   {
-    title: "Fork it, run it, make it weird.",
-    body: "Everything is self-contained and the code is on GitHub. No lock-in, no tracking. Fork it and make it yours.",
+    title: "Fork it, run it, make it yours.",
+    body: "Everything is self-contained and the code is on GitHub. No lock-in, no tracking.",
   },
   {
-    title: "Still a hobby.",
+    title: "Still a hobby, taken seriously.",
     body: "No investors, no deadlines. Just less duct tape than it used to be.",
   },
 ];
