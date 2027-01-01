@@ -44,6 +44,9 @@ export interface Tool {
   runs: "browser" | "device" | "selfhost";
   // Short platform label for the card chip and the tool page's fact strip.
   platform: string;
+  // A web app with a manifest and a service worker: it runs in the browser as
+  // it is, and a phone can also install it.
+  installable?: true;
   // Overrides the default primary action (liveUrl -> "Open app", otherwise
   // "View on GitHub") for tools that are downloaded rather than opened.
   action?: { label: string; href: string };
@@ -91,6 +94,7 @@ export const tools: Tool[] = [
     summary: "A catalog for the things you collect: stamps, coins, anything.",
     runs: "browser",
     platform: "Web app",
+    installable: true,
     access: "invite",
     facts: [
       { label: "Sign-in", value: "Google, then a passkey" },
@@ -129,6 +133,7 @@ export const tools: Tool[] = [
     summary: "Your GPX tours and photos on a map, plus a planner for motorbike routes and trips.",
     runs: "browser",
     platform: "Web app",
+    installable: true,
     access: "limited",
     facts: [
       { label: "Sign-in", value: "Microsoft account" },
@@ -202,6 +207,7 @@ export const tools: Tool[] = [
       "Finds geocache power trails in your Pocket Query and guides you along one.",
     runs: "browser",
     platform: "Web app · offline",
+    installable: true,
     facts: [
       { label: "Privacy", value: "No login, no server, no tracking" },
       { label: "Network", value: "Map tiles; routing only if you turn it on" },
@@ -281,6 +287,7 @@ export const tools: Tool[] = [
       "Stacks a burst of phone photos into one long exposure, right in your browser.",
     runs: "browser",
     platform: "Web app · no upload",
+    installable: true,
     facts: [
       { label: "Privacy", value: "No upload, no account, no analytics" },
       { label: "Network", value: "Offline after the first visit" },
@@ -319,6 +326,7 @@ export const tools: Tool[] = [
       "Rolls dice and shows the exact odds of every result, with luck and fairness stats.",
     runs: "browser",
     platform: "Web app · offline",
+    installable: true,
     facts: [
       { label: "Privacy", value: "No account, nothing leaves the device" },
       { label: "Network", value: "Offline after the first visit" },
@@ -565,7 +573,7 @@ export function getCatalog(): CatalogGroup[] {
     const members = tools.filter((tool) => groupOf(tool) === id);
     const blurb =
       id === "browser"
-        ? "Nothing to install."
+        ? "Just open and use them. Most can also be installed on your phone as an app."
         : id === "device"
           ? "Download it and run it locally."
           : id === "selfhost"

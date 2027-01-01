@@ -91,6 +91,9 @@ export default function ToolClientPage({
 
   const facts = [
     { label: "Works on", value: tool.platform },
+    ...(tool.installable
+      ? [{ label: "Install", value: "Optional, on your phone" }]
+      : []),
     { label: "Status", value: statusLabel(tool) },
     ...(tool.access
       ? [{ label: "Access", value: accessLabels[tool.access] }]
