@@ -49,10 +49,11 @@ test.describe("/tools forwards to the catalog on the home page", () => {
   }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
-    // Hold the page still: stop the document before the refresh can fire.
+    // Hold the page still: a 204 leaves the browser where it is. An aborted
+    // request can replace the page with the browser's own error page.
     await page.route("**/*", (route) =>
       new URL(route.request().url()).pathname === "/"
-        ? route.abort()
+        ? route.fulfill({ status: 204 })
         : route.continue()
     );
     await page.goto("/tools", { waitUntil: "commit" });

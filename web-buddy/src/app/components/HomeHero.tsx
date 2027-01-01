@@ -13,16 +13,18 @@ export default function HomeHero() {
 
         {/* Each phrase is its own inline-block, so the headline breaks
             between phrases first and only wraps inside one when the
-            screen is narrower than the phrase itself. */}
+            screen is narrower than the phrase itself. The line height
+            keeps the paint stroke clear of the comma above it. */}
         <h1
           id="hero-heading"
           data-testid="hero-heading"
-          className="mb-4 max-w-[50rem] font-display text-[clamp(1.75rem,9.2vw,3.5rem)] font-extrabold leading-[1.05] tracking-[-0.025em]"
+          className="mb-4 max-w-[50rem] font-display text-[clamp(1.75rem,9.2vw,3.5rem)] font-extrabold leading-[1.14] tracking-[-0.025em]"
         >
           <span className="inline-block">Open source,</span>{" "}
-          <span className="inline-block">mildly overengineered,</span>{" "}
+          <span className="inline-block">carefully built,</span>{" "}
           <span className="inline-block">
-            built for <span className="text-accent">fun.</span>
+            made to be{" "}
+            <span className="paint-stroke">useful.</span>
           </span>
         </h1>
 
