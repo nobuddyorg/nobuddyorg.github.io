@@ -8,7 +8,7 @@ test.describe("homepage: hero, catalog and house rules", () => {
     await page.goto("/");
 
     await expect(page.getByTestId("hero-heading")).toContainText(
-      "mildly overengineered"
+      "carefully built"
     );
     await expect(page.getByTestId("hero-subtitle")).toBeVisible();
 
@@ -95,7 +95,7 @@ test.describe("homepage: hero, catalog and house rules", () => {
       page.getByRole("heading", { name: "House rules" })
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: "Still a hobby." })
+      page.getByRole("heading", { name: "Still a hobby, taken seriously." })
     ).toBeVisible();
   });
 
