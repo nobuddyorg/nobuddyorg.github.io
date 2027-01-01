@@ -1,3 +1,7 @@
+# `prek install` sets up both; the pre-push stage holds what is too slow for
+# every commit.
+default_install_hook_types: [pre-commit, pre-push]
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -63,3 +67,15 @@ repos:
         pass_filenames: false
         files: ^web-buddy/src/.*\.(ts|tsx)$
         stages: [pre-commit]
+
+  # Needs a full build and a browser, so it runs on push, not on commit. CI
+  # runs the same checks as part of the Playwright suite, plus Lighthouse.
+  - repo: local
+    hooks:
+      - id: axe
+        name: Accessibility (axe)
+        entry: bash -c 'cd web-buddy && npm run build && npm run test:a11y'
+        language: system
+        pass_filenames: false
+        files: ^web-buddy/(src/|public/|tests/axe\.spec\.ts|package(-lock)?\.json)
+        stages: [pre-push]

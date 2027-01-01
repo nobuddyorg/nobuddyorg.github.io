@@ -179,7 +179,7 @@ export default function AboutPage() {
     <>
       <JsonLd id="jsonld-about" data={jsonLd} />
       <main>
-        <div className="mx-auto max-w-[81.5rem] px-4 pb-14 pt-10 sm:px-8 sm:pb-[4.5rem] sm:pt-14">
+        <div className="mx-auto max-w-[72.75rem] px-4 pb-14 pt-10 sm:px-8 sm:pb-[4.5rem] sm:pt-14">
           <p className="mb-4 font-mono text-[0.8125rem] uppercase tracking-[0.08em] text-accent">
             Who is behind this
           </p>

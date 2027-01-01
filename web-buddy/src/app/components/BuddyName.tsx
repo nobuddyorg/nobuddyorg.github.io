@@ -4,14 +4,9 @@
 // element, not a character, so the text search engines and copy-paste see
 // stays the plain name ("PowerTrailBuddy"); a zero-width space here used to
 // split the name in two for crawlers.
-// With `accent`, the "Buddy" half takes the rust colour, like the wordmark.
-export default function BuddyName({
-  name,
-  accent = false,
-}: {
-  name: string;
-  accent?: boolean;
-}) {
+// The "Buddy" half takes the app's colour, so this has to sit inside an
+// element with appColor(tool).
+export default function BuddyName({ name }: { name: string }) {
   const splitAt = name.length - "Buddy".length;
   if (!name.endsWith("Buddy") || splitAt <= 0) return <>{name}</>;
 
@@ -19,7 +14,7 @@ export default function BuddyName({
     <>
       {name.slice(0, splitAt)}
       <wbr />
-      {accent ? <span className="text-accent">Buddy</span> : "Buddy"}
+      <span className="text-app-ink">Buddy</span>
     </>
   );
 }

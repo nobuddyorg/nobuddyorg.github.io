@@ -24,11 +24,13 @@ test.describe("prefers-reduced-motion", () => {
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
+    await page.goto("/tools/bikebuddy");
 
-    const cta = page.getByRole("link", { name: "Pick a Buddy" });
-    await cta.hover();
-    await expect(cta).toHaveCSS("transform", "none");
+    const button = page.locator("main .btn-primary").first();
+    await button.hover();
+    await expect(button).toHaveCSS("transform", "none");
+
+    await page.goto("/");
 
     const tile = page
       .getByRole("navigation", { name: "All Buddies" })

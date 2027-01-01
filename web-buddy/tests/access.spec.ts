@@ -53,6 +53,7 @@ for (const tool of limited) {
     const main = page.locator("main");
 
     await expect(main.getByText("Limited accounts", { exact: true })).toBeVisible();
+    await main.getByRole("heading", { name: "Good to know" }).click();
     await expect(
       main.getByRole("link", { name: "host your own copy" }),
     ).toHaveAttribute("href", /\/docs\/how-to\/host-your-own\.md$/);

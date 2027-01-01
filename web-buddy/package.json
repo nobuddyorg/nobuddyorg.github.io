@@ -8,11 +8,16 @@
     "node": ">=22"
   },
   "scripts": {
+    "images": "node scripts/resize-images.mjs",
+    "predev": "npm run images",
     "dev": "next dev",
+    "prebuild": "npm run images",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
     "test:e2e": "playwright test",
+    "test:a11y": "playwright test tests/axe.spec.ts --project=chromium",
+    "test:lighthouse": "lhci autorun",
     "check:image-budget": "node scripts/check-image-budget.js"
   },
   "dependencies": {
@@ -22,6 +27,8 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.18.0",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26",
@@ -32,6 +39,7 @@
     "espree": "^11.2.0",
     "image-size": "^2.4.0",
     "serve": "^14.2.8",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "6.0.3"
   },
@@ -39,6 +47,6 @@
     "brace-expansion": "^5.0.12",
     "nanoid": "^3.3.18",
     "postcss": "$postcss",
-    "sharp": "^0.35.5"
+    "sharp": "$sharp"
   }
 }

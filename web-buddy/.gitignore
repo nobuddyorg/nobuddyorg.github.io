@@ -43,3 +43,10 @@ next-env.d.ts
 # playwright
 test-results
 playwright-report
+
+# smaller copies of public/images, made by scripts/resize-images.mjs
+/public/resized/
+
+# Lighthouse CI
+/.lighthouseci/
+/lighthouse-report/

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex max-w-[81.5rem] flex-col items-start px-4 py-16 sm:px-8 sm:py-24">
+    <main className="mx-auto flex max-w-[72.75rem] flex-col items-start px-4 py-16 sm:px-8 sm:py-24">
       <p className="mb-5 font-mono text-[0.8125rem] text-muted [overflow-wrap:anywhere]">
         <span className="text-accent">$</span> nobuddy open this-page
         <br />

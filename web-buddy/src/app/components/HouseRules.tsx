@@ -23,7 +23,7 @@ export default function HouseRules() {
       aria-labelledby="house-rules-heading"
       className="on-panel bg-panel text-panel-ink"
     >
-      <div className="mx-auto max-w-[81.5rem] px-4 py-14 sm:px-8 sm:py-[4.5rem]">
+      <div className="mx-auto max-w-[72.75rem] px-4 py-14 sm:px-8 sm:py-[4.5rem]">
         <h2
           id="house-rules-heading"
           className="mb-9 font-display text-[2rem] font-extrabold leading-[1.1] tracking-[-0.02em] sm:text-[2.5rem]"

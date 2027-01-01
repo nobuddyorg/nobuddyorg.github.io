@@ -24,7 +24,7 @@ export default function ToolsMovedPage() {
   return (
     <>
       <meta httpEquiv="refresh" content={`0; url=${CATALOG_PATH}`} />
-      <main className="mx-auto flex max-w-[81.5rem] flex-col items-start px-4 py-16 sm:px-8 sm:py-24">
+      <main className="mx-auto flex max-w-[72.75rem] flex-col items-start px-4 py-16 sm:px-8 sm:py-24">
         <p className="mb-4 font-mono text-[0.8125rem] uppercase tracking-[0.08em] text-accent">
           Moved
         </p>
